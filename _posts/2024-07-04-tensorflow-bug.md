@@ -9,9 +9,11 @@ categories: study
 This is a temporary fix.
 
 I need `python 3.11` or `lower version`
+
 [tf 2.15](https://stackoverflow.com/questions/73496946/vscode-autocomplete-and-suggestion-intellisense-doesnt-work-for-tensorflow-an) 
 
 I need `python 3.12` or `higher version`
+
 [tf 2.16](https://stackoverflow.com/questions/78419755/tensorflow-keras-namespace-not-recognized-by-pylance-in-visual-studio-code) 
 
 <div class="row mt-3">
