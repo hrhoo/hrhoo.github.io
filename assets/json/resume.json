@@ -69,11 +69,25 @@
   ],
   "awards": [
     {
-      "title": "Nobel Prize in Physics",
-      "date": "1921-11-01",
-      "awarder": "Royal Swedish Academy of Sciences",
-      "url": "https://www.nobelprize.org/prizes/physics/1921/einstein/biographical/",
-      "summary": "The Nobel Prizes are five separate prizes that, according to Alfred Nobel's will of 1895, are awarded to 'those who, during the preceding year, have conferred the greatest benefit to humankind.'"
+      "title": "the Dean's Honor Roll",
+      "date": "2024-06-01",
+      "awarder": "University of Alberta",
+      "url": "",
+      "summary": ""
+    },
+    {
+      "title": "Outstanding Story Award",
+      "date": "2024-04-25",
+      "awarder": "University of Alberta",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7194088207586582529/",
+      "summary": "Our unity project was selected as the outstanding story project in the class."
+    },
+    {
+      "title": "the Dean's Honor Roll",
+      "date": "2023-06-01",
+      "awarder": "University of Alberta",
+      "url": "",
+      "summary": ""
     }
   ],
   // "certificates": [
@@ -143,18 +157,20 @@
   //     "summary": "The publication of the theory of general relativity made him internationally famous. He was professor of physics at the universities of Zurich (1909–1911) and Prague (1911–1912), before he returned to ETH Zurich (1912–1914)."
   //   }
   // ],
-  "skills": [
+  "Skills": [
     {
-      "name": "Physics",
-      "level": "Master",
+      "name": "Computing Science",
+      "level": "",
       "icon": "fa-solid fa-hashtag",
       "keywords": [
-        "Quantum Mechanics",
-        "Quantum Computing",
-        "Quantum Information",
-        "Quantum Cryptography",
-        "Quantum Communication",
-        "Quantum Teleportation"
+        "C",
+        "C#",
+        "Python",
+        "R",
+        "SQL",
+        "MongoDB",
+        "Unity",
+        "Tableau"
       ]
     }
   ],
@@ -172,15 +188,23 @@
   ],
   "interests": [
     {
-      "name": "Physics",
+      "name": "Computing Science",
       "icon": "fa-solid fa-tag",
       "keywords": [
-        "Quantum Mechanics",
-        "Quantum Computing",
-        "Quantum Information",
-        "Quantum Cryptography",
-        "Quantum Communication",
-        "Quantum Teleportation"
+        "Game Development",
+        "Parallel Computing",
+        "Cryptography",
+        "Machine Learning"
+      ]
+    },
+    {
+      "name": "Hobby",
+      "icon": "fa-solid fa-tag",
+      "keywords": [
+        "Swimming",
+        "Acoustic Guitar",
+        "Cooking",
+        "Vidoe games"
       ]
     }
   ],
@@ -198,12 +222,20 @@
   // ],
   "projects": [
     {
-      "name": "Quantum Computing",
-      "summary": "Quantum computing is the use of quantum-mechanical phenomena such as superposition and entanglement to perform computation. Computers that perform quantum computations are known as quantum computers.",
-      "highlights": ["Quantum Teleportation", "Quantum Cryptography"],
-      "startDate": "2018-01-01",
-      "endDate": "2018-01-01",
-      "url": "https://example.com"
+      "name": "Unity Game Development",
+      "summary": "Developed an immersive adventure, narrative, and interactive game using Unity and C# during CMPUT 250 course.",
+      "highlights": ["Unity", "Narrative"],
+      "startDate": "2024-01-01",
+      "endDate": "2024-04-30",
+      "url": "https://lnkd.in/gNPKFYd7"
+    },
+    {
+      "name": "Database Management System",
+      "summary": "Developed a versatile application such as ”Twitter/X” exploring various database technologies, including MongoDB and SQLite, using Python.",
+      "highlights": ["SQL", "MongoDB", "SQLite"],
+      "startDate": "2023-09-01",
+      "endDate": "2013-12-31",
+      "url": ""
     }
   ]
 }
