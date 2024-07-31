@@ -72,7 +72,7 @@
       "title": "the Dean's Honor Roll",
       "date": "2024-06-01",
       "awarder": "University of Alberta",
-      "url": "",
+      // "url": "",
       "summary": ""
     },
     {
@@ -86,7 +86,7 @@
       "title": "the Dean's Honor Roll",
       "date": "2023-06-01",
       "awarder": "University of Alberta",
-      "url": "",
+      // "url": "",
       "summary": ""
     }
   ],
@@ -227,15 +227,15 @@
       "highlights": ["Unity", "Narrative"],
       "startDate": "2024-01-01",
       "endDate": "2024-04-30",
-      "url": "https://lnkd.in/gNPKFYd7"
+      "url": "https://liamhouston.itch.io/missing-or-dead"
     },
     {
       "name": "Database Management System",
       "summary": "Developed a versatile application such as ”Twitter/X” exploring various database technologies, including MongoDB and SQLite, using Python.",
       "highlights": ["SQL", "MongoDB", "SQLite"],
       "startDate": "2023-09-01",
-      "endDate": "2013-12-31",
-      "url": ""
+      "endDate": "2013-12-31"
+      // "url": ""
     }
   ]
 }
