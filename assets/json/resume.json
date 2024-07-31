@@ -41,7 +41,6 @@
       "summary": "Managed the organization’s intranet and maintained security measures to protect the internal network from cyber threats, including firewalls, intrusion detection/prevention systems, antivirus software, and encryption protocols.",
       "highlights": ["Confidentiality", "DataManagement", "Security"]
     }
-
   ],
   // "volunteer": [
   //   // {
@@ -200,12 +199,7 @@
     {
       "name": "Hobby",
       "icon": "fa-solid fa-tag",
-      "keywords": [
-        "Swimming",
-        "Acoustic Guitar",
-        "Cooking",
-        "Vidoe games"
-      ]
+      "keywords": ["Swimming", "Acoustic Guitar", "Cooking", "Vidoe games"]
     }
   ],
   // "references": [
