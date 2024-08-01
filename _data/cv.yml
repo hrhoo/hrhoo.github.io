@@ -2,11 +2,11 @@
   type: map
   contents:
     - name: Full Name
-      value: Albert Einstein
+      value: Hyunsung Rho
     - name: Date of Birth
-      value: 14th March 1879
+      value: 21st October 1994
     - name: Languages
-      value: English, German
+      value: English, Korean
 
 - title: Education
   type: time_table
