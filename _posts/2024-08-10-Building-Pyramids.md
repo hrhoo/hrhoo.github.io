@@ -106,10 +106,10 @@ Note that MathJax 3 is [a major re-write of MathJax](https://docs.mathjax.org/en
 ## Code
 
 ```c++
-{% highlight c++ linenos %}
 #include <iostream>
 
-int main() {
+int main()
+{
 
     // number of blocks given
     int y;
@@ -135,7 +135,6 @@ int main() {
     std::cout << layer << std::endl;
     return 0;
 }
-{% endhighlight %}
 ```
 
 ---
