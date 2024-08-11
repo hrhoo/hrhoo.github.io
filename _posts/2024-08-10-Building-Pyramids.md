@@ -84,12 +84,12 @@ It is fine if you have leftover blocks, as long as you build a complete pyramid.
 
 <div class="row mt-3">
     <div class="col-sm mt-3 mt-md-0">
-      <p>**Input**
-      $$ 1 \leq N \leq 10,000,000 $$</p>
+      <p><b>Input</b></p>
+      <p>$$ 1 \leq N \leq 10,000,000 $$</p>
     </div>
-    <div class="fake-img l-body">
-      <p>**Output**
-      Number of layers</p>
+    <div class="col-sm mt-3 mt-md-0">
+      <p><b>Ouput</b></p>
+      <p>$$ Number of layers $$</p>
     </div>
 </div>
 
@@ -137,36 +137,36 @@ Note that MathJax 3 is [a major re-write of MathJax](https://docs.mathjax.org/en
 ## Code
 
 <d-code block language="cpp">
-#include <iostream>
+  #include <iostream>
 
-int main()
-{
+  int main()
+  {
 
-    // number of blocks given
-    int y;
-    std::cin >> y;
+      // number of blocks given
+      int y;
+      std::cin >> y;
 
-    int layer = 0, sum = 0, odd = 1;
-    while (sum < y)
-    {
-        int tmp = odd*odd;
+      int layer = 0, sum = 0, odd = 1;
+      while (sum < y)
+      {
+          int tmp = odd*odd;
 
-        // check if adding the next layer will exceed the limit
-        if (sum + tmp <= y)
-        {
-            sum += tmp;
-            layer++;
-            odd += 2;
-        }
-        else
-        {
-            break;
-        }
-    }
-    std::cout << layer << std::endl;
-    return 0;
+          // check if adding the next layer will exceed the limit
+          if (sum + tmp <= y)
+          {
+              sum += tmp;
+              layer++;
+              odd += 2;
+          }
+          else
+          {
+              break;
+          }
+      }
+      std::cout << layer << std::endl;
+      return 0;
 
-}
+  }
 </d-code>
 
 ---
