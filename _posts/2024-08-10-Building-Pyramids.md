@@ -1,7 +1,7 @@
 ---
 layout: distill
 title: Building Pyramids - kattis
-description: Attemp to mathematical approach to the question 
+description: Attemp to mathematical approach to the question
 tags: math, coding interview, c++
 giscus_comments: true
 date: 2024-08-10
@@ -31,35 +31,35 @@ thumbnail: assets/img/coding/pyramids.png
 #   - we may want to automate TOC generation in the future using
 #     jekyll-toc plugin (https://github.com/toshimaru/jekyll-toc).
 toc:
-  - name: Building Pyramids Question
-    # if a section has subsections, you can add them as follows:
-    # subsections:
-    #   - name: Example Child Subsection 1
-    #   - name: Example Child Subsection 2
-  - name: Code
-  - name: Footnotes
-  - name: Code Blocks
-  - name: Interactive Plots
-  - name: Layouts
-  - name: Other Typography?
+    - name: Building Pyramids Question
+      # if a section has subsections, you can add them as follows:
+      # subsections:
+      #   - name: Example Child Subsection 1
+      #   - name: Example Child Subsection 2
+    - name: Code
+    - name: Footnotes
+    - name: Code Blocks
+    - name: Interactive Plots
+    - name: Layouts
+    - name: Other Typography?
 
 # Below is an example of injecting additional post-specific styles.
 # If you use this post as a template, delete this _styles block.
 _styles: >
-  .fake-img {
-    background: #bbb;
-    border: 1px solid rgba(0, 0, 0, 0.1);
-    box-shadow: 0 0px 4px rgba(0, 0, 0, 0.1);
-    margin-bottom: 12px;
-  }
-  .fake-img p {
-    font-family: monospace;
-    color: white;
-    text-align: left;
-    margin: 12px 0;
-    text-align: center;
-    font-size: 16px;
-  }
+    .fake-img {
+      background: #bbb;
+      border: 1px solid rgba(0, 0, 0, 0.1);
+      box-shadow: 0 0px 4px rgba(0, 0, 0, 0.1);
+      margin-bottom: 12px;
+    }
+    .fake-img p {
+      font-family: monospace;
+      color: white;
+      text-align: left;
+      margin: 12px 0;
+      text-align: center;
+      font-size: 16px;
+    }
 ---
 
 ## Building Pyramids Question
@@ -273,11 +273,11 @@ Strikethrough uses two tildes. ~~Scratch this.~~
 ⋅⋅⋅Note that this line is separate, but within the same paragraph.⋅⋅
 ⋅⋅⋅(This is contrary to the typical GFM line break behaviour, where trailing spaces are not required.)
 
-- Unordered list can use asterisks
+-   Unordered list can use asterisks
 
-* Or minuses
+*   Or minuses
 
-- Or pluses
+-   Or pluses
 
 [I'm an inline-style link](https://www.google.com)
 
@@ -302,17 +302,17 @@ Some text to show that the reference links can follow later.
 Here's our logo (hover to see the title text):
 
 Inline-style:
-![alt text](https://github.com/adam-p/markdown-here/raw/master/src/common/images/icon48.png "Logo Title Text 1")
+![alt text](https://github.com/adam-p/markdown-here/raw/master/src/common/images/icon48.png 'Logo Title Text 1')
 
 Reference-style:
 ![alt text][logo]
 
-[logo]: https://github.com/adam-p/markdown-here/raw/master/src/common/images/icon48.png "Logo Title Text 2"
+[logo]: https://github.com/adam-p/markdown-here/raw/master/src/common/images/icon48.png 'Logo Title Text 2'
 
 Inline `code` has `back-ticks around` it.
 
 ```javascript
-var s = "JavaScript syntax highlighting";
+var s = 'JavaScript syntax highlighting';
 alert(s);
 ```
 
