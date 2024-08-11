@@ -1,5 +1,5 @@
 ---
-layout: post
+layout: distill
 title: Building Pyramids - kattis
 description: Attemp to mathematically approach to the question
 tags: math, coding interview, c++
