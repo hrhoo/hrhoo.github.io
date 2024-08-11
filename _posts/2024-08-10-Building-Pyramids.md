@@ -85,23 +85,22 @@ It is fine if you have leftover blocks, as long as you build a complete pyramid.
 
 <div class="row mt-3">
     <div class="col-sm mt-3 mt-md-0" style="border: 0px solid #001; padding: 10px; border-radius: 5px;">
-        <p>Input</p>
+        <p><b>Input</b></p>
         <p>$$ 1 \leq N \leq 10,000,000 $$</p>
     </div>
-    <h3>Output</h3>
     <div class="col-sm mt-3 mt-md-0" style="border: 0px solid #001; padding: 10px; border-radius: 5px;">
-        <p>Output</p>
+        <p><b>Output</b></p>
         <p>$$ \text{Number of layers} $$</p>
     </div>
 </div>
 
 <div class="row mt-3">
     <div class="col-sm mt-3 mt-md-0" style="border: 0px solid #001; padding: 10px; border-radius: 5px;">
-        <p>Sample Input</p>
+        <p><b>Sample Input</b>></p>
         <p>$$ 83 $$</p>
     </div>
     <div class="col-sm mt-3 mt-md-0" style="border: 0px solid #001; padding: 10px; border-radius: 5px;">
-        <p>Sample Input</p>
+        <p><b>Sample Output</b></p>
         <p>$$ 3 $$</p>
     </div>
 </div>
@@ -160,7 +159,7 @@ Note that MathJax 3 is [a major re-write of MathJax](https://docs.mathjax.org/en
   }
 ```
 
-## Footnotes
+<!-- ## Footnotes
 
 Just wrap the text you would like to show up in a footnote in a `<d-footnote>` tag.
 The number of the footnote will be automatically generated.<d-footnote>This will become a hoverable footnote.</d-footnote>
@@ -223,7 +222,7 @@ fig.show()
 fig.write_html('assets/plotly/demo.html')
 {% endhighlight %}
 
----
+--- -->
 
 ## Details boxes
 
@@ -235,7 +234,7 @@ Additional details, where math $$ 2x - 1 $$ and `code` is rendered correctly.
 
 ---
 
-## Layouts
+<!-- ## Layouts
 
 The main text column is referred to as the body.
 It is the assumed layout of any direct descendants of the `d-article` element.
@@ -279,7 +278,7 @@ It does not interrupt the normal flow of `.l-body` sized text except on mobile s
   <p>.l-gutter</p>
 </div>
 
----
+--- -->
 
 ## Other Typography?
 
