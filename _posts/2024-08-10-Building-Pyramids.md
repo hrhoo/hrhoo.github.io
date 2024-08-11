@@ -87,6 +87,8 @@ It is fine if you have leftover blocks, as long as you build a complete pyramid.
   <p>$$ 1 \leq N \leq 10,000,000 $$</p>
 </div>
 
+<d-code language="html">$$ 1 \leq N \leq 10,000,000 $$</d-code>
+
 **Output**
 <div class="fake-img l-body">
   <p>`Number of layers`</p>
@@ -103,7 +105,7 @@ It is fine if you have leftover blocks, as long as you build a complete pyramid.
 </div>
 
 $$
-\left( \sum_{k=1}^n k \right)^2 \eq 1 + 2 + 3 + 4 ... + n
+\left\sum_{k=1}^n k \right = \left 1 + 2 + 3 + \dots + n \right
 $$
 
 This theme supports rendering beautiful math in inline and display modes using [MathJax 3](https://www.mathjax.org/) engine.
