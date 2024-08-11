@@ -83,29 +83,33 @@ We assume that the pyramid to be built is compact, i.e. there are no cavities in
 It is fine if you have leftover blocks, as long as you build a complete pyramid.
 
 **Input**
+
 <div class="fake-img l-body">
   <p>$$ 1 \leq N \leq 10,000,000 $$</p>
 </div>
 
-<d-code language="html">$$ 1 \leq N \leq 10,000,000 $$</d-code>
+<d-code language="">$$ 1 \leq N \leq 10,000,000 $$</d-code>
 
 **Output**
+
 <div class="fake-img l-body">
-  <p>`Number of layers`</p>
+  <p>Number of layers</p>
 </div>
 
 **Sample Input**
+
 <div class="fake-img l-body">
   <p>83</p>
 </div>
 
 **Sample output**
+
 <div class="fake-img l-body">
   <p>3</p>
 </div>
 
 $$
-\left\sum_{k=1}^n k \right = \left 1 + 2 + 3 + \dots + n \right
+\sum_{k=1}^n k = 1 + 2 + 3 + \dots + n
 $$
 
 This theme supports rendering beautiful math in inline and display modes using [MathJax 3](https://www.mathjax.org/) engine.
@@ -125,7 +129,7 @@ Note that MathJax 3 is [a major re-write of MathJax](https://docs.mathjax.org/en
 
 ## Code
 
-```cpp
+{% highlight cpp %}
 #include <iostream>
 
 int main()
@@ -156,7 +160,7 @@ int main()
     return 0;
 
 }
-```
+{% endhighlight %}
 
 ---
 
