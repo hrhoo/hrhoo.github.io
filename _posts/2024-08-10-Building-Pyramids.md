@@ -82,11 +82,18 @@ We assume that the pyramid to be built is compact, i.e. there are no cavities in
 
 It is fine if you have leftover blocks, as long as you build a complete pyramid.
 
-**Input**
-
-<div class="fake-img l-body">
-  <p>$$ 1 \leq N \leq 10,000,000 $$</p>
+<div class="row mt-3">
+    <div class="col-sm mt-3 mt-md-0">
+      <p>**Input**
+      $$ 1 \leq N \leq 10,000,000 $$</p>
+    </div>
+    <div class="fake-img l-body">
+      <p>**Output**
+      Number of layers</p>
+    </div>
 </div>
+
+
 
 <d-code language="HTML">$$ 1 \leq N \leq 10,000,000 $$</d-code>
 
