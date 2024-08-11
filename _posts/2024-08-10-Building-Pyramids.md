@@ -112,7 +112,7 @@ Note that MathJax 3 is [a major re-write of MathJax](https://docs.mathjax.org/en
 
 <!-- ```c++ -->
 
-{% highlight c++ %}
+{% highlight cpp %}
 #include <iostream>
 
 int main()
