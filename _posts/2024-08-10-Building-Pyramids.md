@@ -82,11 +82,16 @@ We assume that the pyramid to be built is compact, i.e. there are no cavities in
 
 It is fine if you have leftover blocks, as long as you build a complete pyramid.
 
-`Input\n 1 <= N <= 10,000,000`
-`Output\n Number of layers`
+@Input
+$$1 <= N <= 10,000,000$$
 
-`Sample input 83`
-`Sample output 3`
+@Output
+`Number of layers`
+
+`Sample input`
+`83`
+`Sample output`
+`3`
 
 This theme supports rendering beautiful math in inline and display modes using [MathJax 3](https://www.mathjax.org/) engine.
 You just need to surround your math expression with `$$`, like `$$ E = mc^2 $$`.
@@ -105,7 +110,9 @@ Note that MathJax 3 is [a major re-write of MathJax](https://docs.mathjax.org/en
 
 ## Code
 
-```c++
+<!-- ```c++ -->
+
+{% highlight c++ %}
 #include <iostream>
 
 int main()
@@ -134,8 +141,11 @@ int main()
     }
     std::cout << layer << std::endl;
     return 0;
+
 }
-```
+{% endhighlight %}
+
+<!-- ``` -->
 
 ---
 
