@@ -1,21 +1,21 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en"><generator uri="https://jekyllrb.com/" version="4.3.3">Jekyll</generator><link href="https://hrhoo.github.io/feed.xml" rel="self" type="application/atom+xml"/><link href="https://hrhoo.github.io/" rel="alternate" type="text/html" hreflang="en"/><updated>2024-08-11T10:56:27+00:00</updated><id>https://hrhoo.github.io/feed.xml</id><title type="html">blank</title><subtitle>A simple, whitespace theme for academics. Based on [*folio](https://github.com/bogoli/-folio) design. </subtitle><entry><title type="html">Building Pyramids - kattis</title><link href="https://hrhoo.github.io/blog/2024/Building-Pyramids/" rel="alternate" type="text/html" title="Building Pyramids - kattis"/><published>2024-08-10T00:00:00+00:00</published><updated>2024-08-10T00:00:00+00:00</updated><id>https://hrhoo.github.io/blog/2024/Building-Pyramids</id><content type="html" xml:base="https://hrhoo.github.io/blog/2024/Building-Pyramids/"><![CDATA[<p>This is still under construction ::smile::</p> <h2 id="question">Question</h2> <div class="row mt-3"> <div class="col-sm mt-3 mt-md-0"> <figure> <picture> <source class="responsive-img-srcset" srcset="/assets/img/pyramids-480.webp 480w,/assets/img/pyramids-800.webp 800w,/assets/img/pyramids-1400.webp 1400w," sizes="95vw" type="image/webp"/> <img src="/assets/img/pyramids.png" class="img-fluid rounded z-depth-1" width="100%" height="auto" loading="eager" onerror="this.onerror=null; $('.responsive-img-srcset').remove();"/> </picture> </figure> </div> </div> <div class="caption"> Figure 1: An example pyramid of height 3 with 35 blocks from kattis. </div> <p><a href="https://open.kattis.com/problems/pyramids?editresubmit=14000117">Pyramids</a></p> <p>When initiating a larger project, like building a pyramid, it’s best to think twice. Your task today is to write a program that computes how high a pyramid can be built given a certain number of blocks of stone.</p> <p>We assume that the pyramid to be built is compact, i.e. there are no cavities inside. Furthermore, we assume it is built according to the principle in Figure 1. Each layer is square, with a side length that is two less than the one below it. The top layer always consist of a single block.</p> <p>It is fine if you have leftover blocks, as long as you build a complete pyramid.</p> <div class="row mt-3"> <div class="col-sm mt-3 mt-md-0" style="border: 0px solid #001; padding: 10px; border-radius: 5px;"> <p><b>Input</b></p> <p>$$ 1 \leq N \leq 10,000,000 $$</p> </div> <div class="col-sm mt-3 mt-md-0" style="border: 0px solid #001; padding: 10px; border-radius: 5px;"> <p><b>Output</b></p> <p>$$ \text{Number of layers} $$</p> </div> </div> <div class="row mt-3"> <div class="col-sm mt-3 mt-md-0" style="border: 0px solid #001; padding: 10px; border-radius: 5px;"> <p><b>Sample Input</b></p> <p>$$ 83 $$</p> </div> <div class="col-sm mt-3 mt-md-0" style="border: 0px solid #001; padding: 10px; border-radius: 5px;"> <p><b>Sample Output</b></p> <p>$$ 3 $$</p> </div> </div> <hr/> <h2 id="code">Code</h2> <div class="language-cpp highlighter-rouge"><div class="highlight"><pre class="highlight"><code>  <span class="cp">#include</span> <span class="cpf">&lt;iostream&gt;</span><span class="cp">
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en"><generator uri="https://jekyllrb.com/" version="4.3.3">Jekyll</generator><link href="https://hrhoo.github.io/feed.xml" rel="self" type="application/atom+xml"/><link href="https://hrhoo.github.io/" rel="alternate" type="text/html" hreflang="en"/><updated>2024-08-11T11:03:05+00:00</updated><id>https://hrhoo.github.io/feed.xml</id><title type="html">blank</title><subtitle>A simple, whitespace theme for academics. Based on [*folio](https://github.com/bogoli/-folio) design. </subtitle><entry><title type="html">Building Pyramids - kattis</title><link href="https://hrhoo.github.io/blog/2024/Building-Pyramids/" rel="alternate" type="text/html" title="Building Pyramids - kattis"/><published>2024-08-10T00:00:00+00:00</published><updated>2024-08-10T00:00:00+00:00</updated><id>https://hrhoo.github.io/blog/2024/Building-Pyramids</id><content type="html" xml:base="https://hrhoo.github.io/blog/2024/Building-Pyramids/"><![CDATA[<p>This is still under construction ::smile::</p> <h2 id="question">Question</h2> <div class="row mt-3"> <div class="col-sm mt-3 mt-md-0"> <figure> <picture> <source class="responsive-img-srcset" srcset="/assets/img/pyramids-480.webp 480w,/assets/img/pyramids-800.webp 800w,/assets/img/pyramids-1400.webp 1400w," sizes="95vw" type="image/webp"/> <img src="/assets/img/pyramids.png" class="img-fluid rounded z-depth-1" width="100%" height="auto" loading="eager" onerror="this.onerror=null; $('.responsive-img-srcset').remove();"/> </picture> </figure> </div> </div> <div class="caption"> Figure 1: An example pyramid of height 3 with 35 blocks from kattis. </div> <p><a href="https://open.kattis.com/problems/pyramids?editresubmit=14000117">Pyramids</a></p> <p>When initiating a larger project, like building a pyramid, it’s best to think twice. Your task today is to write a program that computes how high a pyramid can be built given a certain number of blocks of stone.</p> <p>We assume that the pyramid to be built is compact, i.e. there are no cavities inside. Furthermore, we assume it is built according to the principle in Figure 1. Each layer is square, with a side length that is two less than the one below it. The top layer always consist of a single block.</p> <p>It is fine if you have leftover blocks, as long as you build a complete pyramid.</p> <div class="row mt-3"> <div class="col-sm mt-3 mt-md-0" style="border: 0px solid #001; padding: 10px; border-radius: 5px;"> <p><b>Input</b></p> <p>$$ 1 \leq N \leq 10,000,000 $$</p> </div> <div class="col-sm mt-3 mt-md-0" style="border: 0px solid #001; padding: 10px; border-radius: 5px;"> <p><b>Output</b></p> <p>$$ \text{Number of layers} $$</p> </div> </div> <div class="row mt-3"> <div class="col-sm mt-3 mt-md-0" style="border: 0px solid #001; padding: 10px; border-radius: 5px;"> <p><b>Sample Input</b></p> <p>$$ 83 $$</p> </div> <div class="col-sm mt-3 mt-md-0" style="border: 0px solid #001; padding: 10px; border-radius: 5px;"> <p><b>Sample Output</b></p> <p>$$ 3 $$</p> </div> </div> <hr/> <h2 id="code">Code</h2> <div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code>  <span class="c1">#include &lt;iostream&gt;
 </span>
-  <span class="kt">int</span> <span class="nf">main</span><span class="p">()</span>
+  <span class="nb">int</span> <span class="nf">main</span><span class="p">()</span>
   <span class="p">{</span>
 
-      <span class="c1">// number of blocks given</span>
-      <span class="kt">int</span> <span class="n">y</span><span class="p">;</span>
-      <span class="n">std</span><span class="o">::</span><span class="n">cin</span> <span class="o">&gt;&gt;</span> <span class="n">y</span><span class="p">;</span>
+      <span class="o">//</span> <span class="n">number</span> <span class="n">of</span> <span class="n">blocks</span> <span class="n">given</span>
+      <span class="nb">int</span> <span class="n">y</span><span class="p">;</span>
+      <span class="n">std</span><span class="p">::</span><span class="n">cin</span> <span class="o">&gt;&gt;</span> <span class="n">y</span><span class="p">;</span>
 
-      <span class="kt">int</span> <span class="n">layer</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="n">sum</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="n">odd</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span>
-      <span class="k">while</span> <span class="p">(</span><span class="n">sum</span> <span class="o">&lt;</span> <span class="n">y</span><span class="p">)</span>
+      <span class="nb">int</span> <span class="n">layer</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="nb">sum</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="n">odd</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span>
+      <span class="nf">while </span><span class="p">(</span><span class="nb">sum</span> <span class="o">&lt;</span> <span class="n">y</span><span class="p">)</span>
       <span class="p">{</span>
-          <span class="kt">int</span> <span class="n">tmp</span> <span class="o">=</span> <span class="n">odd</span><span class="o">*</span><span class="n">odd</span><span class="p">;</span>
+          <span class="nb">int</span> <span class="n">tmp</span> <span class="o">=</span> <span class="n">odd</span><span class="o">*</span><span class="n">odd</span><span class="p">;</span>
 
-          <span class="c1">// check if adding the next layer will exceed the limit</span>
-          <span class="k">if</span> <span class="p">(</span><span class="n">sum</span> <span class="o">+</span> <span class="n">tmp</span> <span class="o">&lt;=</span> <span class="n">y</span><span class="p">)</span>
+          <span class="o">//</span> <span class="n">check</span> <span class="k">if</span> <span class="n">adding</span> <span class="n">the</span> <span class="nb">next</span> <span class="n">layer</span> <span class="n">will</span> <span class="n">exceed</span> <span class="n">the</span> <span class="n">limit</span>
+          <span class="nf">if </span><span class="p">(</span><span class="nb">sum</span> <span class="o">+</span> <span class="n">tmp</span> <span class="o">&lt;=</span> <span class="n">y</span><span class="p">)</span>
           <span class="p">{</span>
-              <span class="n">sum</span> <span class="o">+=</span> <span class="n">tmp</span><span class="p">;</span>
+              <span class="nb">sum</span> <span class="o">+=</span> <span class="n">tmp</span><span class="p">;</span>
               <span class="n">layer</span><span class="o">++</span><span class="p">;</span>
               <span class="n">odd</span> <span class="o">+=</span> <span class="mi">2</span><span class="p">;</span>
           <span class="p">}</span>
@@ -24,98 +24,11 @@
               <span class="k">break</span><span class="p">;</span>
           <span class="p">}</span>
       <span class="p">}</span>
-      <span class="n">std</span><span class="o">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="n">layer</span> <span class="o">&lt;&lt;</span> <span class="n">std</span><span class="o">::</span><span class="n">endl</span><span class="p">;</span>
+      <span class="n">std</span><span class="p">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="n">layer</span> <span class="o">&lt;&lt;</span> <span class="n">std</span><span class="p">::</span><span class="n">endl</span><span class="p">;</span>
       <span class="k">return</span> <span class="mi">0</span><span class="p">;</span>
 
   <span class="p">}</span>
-</code></pre></div></div> <figure class="highlight"><pre><code class="language-c--" data-lang="c++">  <span class="cp">#include</span> <span class="cpf">&lt;iostream&gt;</span><span class="cp">
-</span>
-  <span class="kt">int</span> <span class="nf">main</span><span class="p">()</span>
-  <span class="p">{</span>
-
-      <span class="c1">// number of blocks given</span>
-      <span class="kt">int</span> <span class="n">y</span><span class="p">;</span>
-      <span class="n">std</span><span class="o">::</span><span class="n">cin</span> <span class="o">&gt;&gt;</span> <span class="n">y</span><span class="p">;</span>
-
-      <span class="kt">int</span> <span class="n">layer</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="n">sum</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="n">odd</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span>
-      <span class="k">while</span> <span class="p">(</span><span class="n">sum</span> <span class="o">&lt;</span> <span class="n">y</span><span class="p">)</span>
-      <span class="p">{</span>
-          <span class="kt">int</span> <span class="n">tmp</span> <span class="o">=</span> <span class="n">odd</span><span class="o">*</span><span class="n">odd</span><span class="p">;</span>
-
-          <span class="c1">// check if adding the next layer will exceed the limit</span>
-          <span class="k">if</span> <span class="p">(</span><span class="n">sum</span> <span class="o">+</span> <span class="n">tmp</span> <span class="o">&lt;=</span> <span class="n">y</span><span class="p">)</span>
-          <span class="p">{</span>
-              <span class="n">sum</span> <span class="o">+=</span> <span class="n">tmp</span><span class="p">;</span>
-              <span class="n">layer</span><span class="o">++</span><span class="p">;</span>
-              <span class="n">odd</span> <span class="o">+=</span> <span class="mi">2</span><span class="p">;</span>
-          <span class="p">}</span>
-          <span class="k">else</span>
-          <span class="p">{</span>
-              <span class="k">break</span><span class="p">;</span>
-          <span class="p">}</span>
-      <span class="p">}</span>
-      <span class="n">std</span><span class="o">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="n">layer</span> <span class="o">&lt;&lt;</span> <span class="n">std</span><span class="o">::</span><span class="n">endl</span><span class="p">;</span>
-      <span class="k">return</span> <span class="mi">0</span><span class="p">;</span>
-
-  <span class="p">}</span></code></pre></figure> <figure class="highlight"><pre><code class="language-c" data-lang="c">  <span class="cp">#include</span> <span class="cpf">&lt;iostream&gt;</span><span class="cp">
-</span>
-  <span class="kt">int</span> <span class="nf">main</span><span class="p">()</span>
-  <span class="p">{</span>
-
-      <span class="c1">// number of blocks given</span>
-      <span class="kt">int</span> <span class="n">y</span><span class="p">;</span>
-      <span class="n">std</span><span class="o">::</span><span class="n">cin</span> <span class="o">&gt;&gt;</span> <span class="n">y</span><span class="p">;</span>
-
-      <span class="kt">int</span> <span class="n">layer</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="n">sum</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="n">odd</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span>
-      <span class="k">while</span> <span class="p">(</span><span class="n">sum</span> <span class="o">&lt;</span> <span class="n">y</span><span class="p">)</span>
-      <span class="p">{</span>
-          <span class="kt">int</span> <span class="n">tmp</span> <span class="o">=</span> <span class="n">odd</span><span class="o">*</span><span class="n">odd</span><span class="p">;</span>
-
-          <span class="c1">// check if adding the next layer will exceed the limit</span>
-          <span class="k">if</span> <span class="p">(</span><span class="n">sum</span> <span class="o">+</span> <span class="n">tmp</span> <span class="o">&lt;=</span> <span class="n">y</span><span class="p">)</span>
-          <span class="p">{</span>
-              <span class="n">sum</span> <span class="o">+=</span> <span class="n">tmp</span><span class="p">;</span>
-              <span class="n">layer</span><span class="o">++</span><span class="p">;</span>
-              <span class="n">odd</span> <span class="o">+=</span> <span class="mi">2</span><span class="p">;</span>
-          <span class="p">}</span>
-          <span class="k">else</span>
-          <span class="p">{</span>
-              <span class="k">break</span><span class="p">;</span>
-          <span class="p">}</span>
-      <span class="p">}</span>
-      <span class="n">std</span><span class="o">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="n">layer</span> <span class="o">&lt;&lt;</span> <span class="n">std</span><span class="o">::</span><span class="n">endl</span><span class="p">;</span>
-      <span class="k">return</span> <span class="mi">0</span><span class="p">;</span>
-
-  <span class="p">}</span></code></pre></figure> <figure class="highlight"><pre><code class="language-c" data-lang="c">  <span class="cp">#include</span> <span class="cpf">&lt;iostream&gt;</span><span class="cp">
-</span>
-  <span class="kt">int</span> <span class="nf">main</span><span class="p">()</span>
-  <span class="p">{</span>
-
-      <span class="c1">// number of blocks given</span>
-      <span class="kt">int</span> <span class="n">y</span><span class="p">;</span>
-      <span class="n">std</span><span class="o">::</span><span class="n">cin</span> <span class="o">&gt;&gt;</span> <span class="n">y</span><span class="p">;</span>
-
-      <span class="kt">int</span> <span class="n">layer</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="n">sum</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="n">odd</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span>
-      <span class="k">while</span> <span class="p">(</span><span class="n">sum</span> <span class="o">&lt;</span> <span class="n">y</span><span class="p">)</span>
-      <span class="p">{</span>
-          <span class="kt">int</span> <span class="n">tmp</span> <span class="o">=</span> <span class="n">odd</span><span class="o">*</span><span class="n">odd</span><span class="p">;</span>
-
-          <span class="c1">// check if adding the next layer will exceed the limit</span>
-          <span class="k">if</span> <span class="p">(</span><span class="n">sum</span> <span class="o">+</span> <span class="n">tmp</span> <span class="o">&lt;=</span> <span class="n">y</span><span class="p">)</span>
-          <span class="p">{</span>
-              <span class="n">sum</span> <span class="o">+=</span> <span class="n">tmp</span><span class="p">;</span>
-              <span class="n">layer</span><span class="o">++</span><span class="p">;</span>
-              <span class="n">odd</span> <span class="o">+=</span> <span class="mi">2</span><span class="p">;</span>
-          <span class="p">}</span>
-          <span class="k">else</span>
-          <span class="p">{</span>
-              <span class="k">break</span><span class="p">;</span>
-          <span class="p">}</span>
-      <span class="p">}</span>
-      <span class="n">std</span><span class="o">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="n">layer</span> <span class="o">&lt;&lt;</span> <span class="n">std</span><span class="o">::</span><span class="n">endl</span><span class="p">;</span>
-      <span class="k">return</span> <span class="mi">0</span><span class="p">;</span>
-
-  <span class="p">}</span></code></pre></figure> <figure class="highlight"><pre><code class="language-python" data-lang="python">  <span class="c1">#include &lt;iostream&gt;
+</code></pre></div></div> <figure class="highlight"><pre><code class="language-python" data-lang="python">  <span class="c1">#include &lt;iostream&gt;
 </span>
   <span class="nb">int</span> <span class="nf">main</span><span class="p">()</span>
   <span class="p">{</span>
