@@ -96,7 +96,7 @@ It is fine if you have leftover blocks, as long as you build a complete pyramid.
 
 <div class="row mt-3">
     <div class="col-sm mt-3 mt-md-0" style="border: 0px solid #001; padding: 10px; border-radius: 5px;">
-        <p><b>Sample Input</b>></p>
+        <p><b>Sample Input</b></p>
         <p>$$ 83 $$</p>
     </div>
     <div class="col-sm mt-3 mt-md-0" style="border: 0px solid #001; padding: 10px; border-radius: 5px;">
@@ -159,7 +159,106 @@ Note that MathJax 3 is [a major re-write of MathJax](https://docs.mathjax.org/en
   }
 ```
 
-{% highlight cpp %}
+{% highlight c++ %}
+  #include <iostream>
+
+  int main()
+  {
+
+      // number of blocks given
+      int y;
+      std::cin >> y;
+
+      int layer = 0, sum = 0, odd = 1;
+      while (sum < y)
+      {
+          int tmp = odd*odd;
+
+          // check if adding the next layer will exceed the limit
+          if (sum + tmp <= y)
+          {
+              sum += tmp;
+              layer++;
+              odd += 2;
+          }
+          else
+          {
+              break;
+          }
+      }
+      std::cout << layer << std::endl;
+      return 0;
+
+  }
+{% endhighlight %}
+
+{% highlight c %}
+  #include <iostream>
+
+  int main()
+  {
+
+      // number of blocks given
+      int y;
+      std::cin >> y;
+
+      int layer = 0, sum = 0, odd = 1;
+      while (sum < y)
+      {
+          int tmp = odd*odd;
+
+          // check if adding the next layer will exceed the limit
+          if (sum + tmp <= y)
+          {
+              sum += tmp;
+              layer++;
+              odd += 2;
+          }
+          else
+          {
+              break;
+          }
+      }
+      std::cout << layer << std::endl;
+      return 0;
+
+  }
+{% endhighlight %}
+
+{% highlight C %}
+  #include <iostream>
+
+  int main()
+  {
+
+      // number of blocks given
+      int y;
+      std::cin >> y;
+
+      int layer = 0, sum = 0, odd = 1;
+      while (sum < y)
+      {
+          int tmp = odd*odd;
+
+          // check if adding the next layer will exceed the limit
+          if (sum + tmp <= y)
+          {
+              sum += tmp;
+              layer++;
+              odd += 2;
+          }
+          else
+          {
+              break;
+          }
+      }
+      std::cout << layer << std::endl;
+      return 0;
+
+  }
+{% endhighlight %}
+
+{% highlight python %}
   #include <iostream>
 
   int main()
