@@ -82,10 +82,10 @@ We assume that the pyramid to be built is compact, i.e. there are no cavities in
 
 It is fine if you have leftover blocks, as long as you build a complete pyramid.
 
-@Input
+# Input
 $$1 <= N <= 10,000,000$$
 
-@Output
+# Output
 `Number of layers`
 
 `Sample input`
