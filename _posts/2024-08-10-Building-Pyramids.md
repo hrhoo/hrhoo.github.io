@@ -1,12 +1,12 @@
 ---
 layout: distill
 title: Building Pyramids - kattis
-description: Mathematical approach to the question? 
+description: Attemp to mathematical approach to the question 
 tags: math, coding interview, c++
 giscus_comments: true
 date: 2024-08-10
 featured: true
-thumbnail: assets/img/9.jpg
+thumbnail: assets/img/coding/pyramids.png
 
 # authors:
 #   - name: Albert Einstein
@@ -66,11 +66,11 @@ _styles: >
 
 <div class="row mt-3">
     <div class="col-sm mt-3 mt-md-0">
-        {% include figure.liquid loading="eager" path="assets/img/coding/pyramid.png" class="img-fluid rounded z-depth-1" %}
+        {% include figure.liquid loading="eager" path="assets/img/coding/pyramids.png" class="img-fluid rounded z-depth-1" %}
     </div>
 </div>
 <div class="caption">
-    Figure 1: An example pyramid of height 3 with 35 blocks from [kattis](https://open.kattis.com/problems/pyramids?editresubmit=14000117).
+    Figure 1: An example pyramid of height 3 with 35 blocks from kattis.
 </div>
 
 When initiating a larger project, like building a pyramid, it’s best to think twice. Your task today is to write a program that computes how high a pyramid can be built given a certain number of blocks of stone.
@@ -78,15 +78,6 @@ When initiating a larger project, like building a pyramid, it’s best to think 
 We assume that the pyramid to be built is compact, i.e. there are no cavities inside. Furthermore, we assume it is built according to the principle in Figure 1. Each layer is square, with a side length that is two less than the one below it. The top layer always consist of a single block.
 
 It is fine if you have leftover blocks, as long as you build a complete pyramid.
-
-Input
-The first and only line of input contains an integer 
- (
-), the number of blocks you have available.
-
-Output
-Output a single integer – the maximum height of a pyramid that can be built with at least 
- blocks.
 
 This theme supports rendering beautiful math in inline and display modes using [MathJax 3](https://www.mathjax.org/) engine.
 You just need to surround your math expression with `$$`, like `$$ E = mc^2 $$`.
