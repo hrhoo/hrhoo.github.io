@@ -38,11 +38,11 @@ toc:
       #   - name: Example Child Subsection 2
     - name: Code
     - name: Mathematical Approach
-    # - name: Footnotes
-    # - name: Code Blocks
-    # - name: Interactive Plots
-    # - name: Layouts
-    # - name: Other Typography?
+    - name: Footnotes
+    - name: Code Blocks
+    - name: Interactive Plots
+    - name: Layouts
+    - name: Other Typography?
 
 # Below is an example of injecting additional post-specific styles.
 # If you use this post as a template, delete this _styles block.
@@ -132,7 +132,7 @@ Note that MathJax 3 is [a major re-write of MathJax](https://docs.mathjax.org/en
 
 ## Code
 
-<d-code block language="c++">
+```cpp  
   #include <iostream>
 
   int main()
@@ -162,8 +162,8 @@ Note that MathJax 3 is [a major re-write of MathJax](https://docs.mathjax.org/en
       std::cout << layer << std::endl;
       return 0;
 
-  }
-</d-code>
+  }```
+
 
 ```javascript
 var s = 'JavaScript syntax highlighting';
