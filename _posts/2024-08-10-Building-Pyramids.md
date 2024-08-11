@@ -89,13 +89,9 @@ It is fine if you have leftover blocks, as long as you build a complete pyramid.
     </div>
     <div class="col-sm mt-3 mt-md-0">
       <p><b>Ouput</b></p>
-      <p>$$ Number of layers $$</p>
+      <p>$$ `Number of layers` $$</p>
     </div>
 </div>
-
-
-
-<d-code language="HTML">$$ 1 \leq N \leq 10,000,000 $$</d-code>
 
 **Output**
 
@@ -136,7 +132,7 @@ Note that MathJax 3 is [a major re-write of MathJax](https://docs.mathjax.org/en
 
 ## Code
 
-<d-code block language="cpp">
+<d-code block language="c++">
   #include <iostream>
 
   int main()
@@ -168,6 +164,30 @@ Note that MathJax 3 is [a major re-write of MathJax](https://docs.mathjax.org/en
 
   }
 </d-code>
+
+```javascript
+var s = 'JavaScript syntax highlighting';
+alert(s);
+```
+
+```python
+s = "Python syntax highlighting"
+print s
+```
+
+<d-code block language="javascript">
+  var x = 25;
+  function(x) {
+    return x * x;
+  }
+</d-code>
+
+{% highlight javascript %}
+var x = 25;
+function(x) {
+return x \* x;
+}
+{% endhighlight %}
 
 ---
 
