@@ -1,9 +1,9 @@
 ---
 layout: distill
 title: Building Pyramids - kattis
-description: Attemp to mathematical approach to the question
+description: Attemp to mathematically approach to the question
 tags: math, coding interview, c++
-giscus_comments: true
+giscus_comments: false
 date: 2024-08-10
 featured: true
 thumbnail: assets/img/coding/pyramids.png
@@ -31,17 +31,18 @@ thumbnail: assets/img/coding/pyramids.png
 #   - we may want to automate TOC generation in the future using
 #     jekyll-toc plugin (https://github.com/toshimaru/jekyll-toc).
 toc:
-    - name: Building Pyramids Question
+    - name: Question
       # if a section has subsections, you can add them as follows:
       # subsections:
       #   - name: Example Child Subsection 1
       #   - name: Example Child Subsection 2
     - name: Code
-    - name: Footnotes
-    - name: Code Blocks
-    - name: Interactive Plots
-    - name: Layouts
-    - name: Other Typography?
+    - name: Mathematical Approach
+    # - name: Footnotes
+    # - name: Code Blocks
+    # - name: Interactive Plots
+    # - name: Layouts
+    # - name: Other Typography?
 
 # Below is an example of injecting additional post-specific styles.
 # If you use this post as a template, delete this _styles block.
@@ -62,7 +63,7 @@ _styles: >
     }
 ---
 
-## Building Pyramids Question
+## Question
 
 <div class="row mt-3">
     <div class="col-sm mt-3 mt-md-0">
@@ -105,6 +106,7 @@ Note that MathJax 3 is [a major re-write of MathJax](https://docs.mathjax.org/en
 ## Code
 
 ```c++
+{% highlight c++ linenos %}
 #include <iostream>
 
 int main() {
@@ -133,6 +135,7 @@ int main() {
     std::cout << layer << std::endl;
     return 0;
 }
+{% endhighlight %}
 ```
 
 ---
