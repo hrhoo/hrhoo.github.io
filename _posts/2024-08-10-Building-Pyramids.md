@@ -62,6 +62,7 @@ _styles: >
       font-size: 16px;
     }
 ---
+This is still under construction ::smile::
 
 ## Question
 
@@ -83,23 +84,24 @@ We assume that the pyramid to be built is compact, i.e. there are no cavities in
 It is fine if you have leftover blocks, as long as you build a complete pyramid.
 
 <div class="row mt-3">
-    <h3>Input</h3>
-    <div class="col-sm mt-3 mt-md-0" style="border: 2px solid #000; padding: 1px; border-radius: 1px;">
+    <div class="col-sm mt-3 mt-md-0" style="border: 0px solid #001; padding: 10px; border-radius: 5px;">
+        <p>Input</p>
         <p>$$ 1 \leq N \leq 10,000,000 $$</p>
     </div>
     <h3>Output</h3>
-    <div class="col-sm mt-3 mt-md-0" style="border: 2px solid #000; padding: 1px; border-radius: 1px;">
+    <div class="col-sm mt-3 mt-md-0" style="border: 0px solid #001; padding: 10px; border-radius: 5px;">
+        <p>Output</p>
         <p>$$ \text{Number of layers} $$</p>
     </div>
 </div>
 
 <div class="row mt-3">
-    <h3>Sample Input</h3>
-    <div class="col-sm mt-3 mt-md-0" style="border: 2px solid #000; padding: 1px; border-radius: 1px;">
+    <div class="col-sm mt-3 mt-md-0" style="border: 0px solid #001; padding: 10px; border-radius: 5px;">
+        <p>Sample Input</p>
         <p>$$ 83 $$</p>
     </div>
-    <h3>Sample Output</h3>
-    <div class="col-sm mt-3 mt-md-0" style="border: 2px solid #000; padding: 1px; border-radius: 1px;">
+    <div class="col-sm mt-3 mt-md-0" style="border: 0px solid #001; padding: 10px; border-radius: 5px;">
+        <p>Sample Input</p>
         <p>$$ 3 $$</p>
     </div>
 </div>
@@ -124,74 +126,6 @@ Note that MathJax 3 is [a major re-write of MathJax](https://docs.mathjax.org/en
 ---
 
 ## Code
-
-<d-code language="html">let x = 10;</d-code>
-
-```c
-  #include <iostream>
-
-  int main()
-  {
-
-      // number of blocks given
-      int y;
-      std::cin >> y;
-
-      int layer = 0, sum = 0, odd = 1;
-      while (sum < y)
-      {
-          int tmp = odd*odd;
-
-          // check if adding the next layer will exceed the limit
-          if (sum + tmp <= y)
-          {
-              sum += tmp;
-              layer++;
-              odd += 2;
-          }
-          else
-          {
-              break;
-          }
-      }
-      std::cout << layer << std::endl;
-      return 0;
-
-  }
-```
-
-```c++
-  #include <iostream>
-
-  int main()
-  {
-
-      // number of blocks given
-      int y;
-      std::cin >> y;
-
-      int layer = 0, sum = 0, odd = 1;
-      while (sum < y)
-      {
-          int tmp = odd*odd;
-
-          // check if adding the next layer will exceed the limit
-          if (sum + tmp <= y)
-          {
-              sum += tmp;
-              layer++;
-              odd += 2;
-          }
-          else
-          {
-              break;
-          }
-      }
-      std::cout << layer << std::endl;
-      return 0;
-
-  }
-```
 
 ```cpp
   #include <iostream>
@@ -225,98 +159,6 @@ Note that MathJax 3 is [a major re-write of MathJax](https://docs.mathjax.org/en
 
   }
 ```
-
-{% highlight cpp %}
-  #include <iostream>
-
-  int main()
-  {
-
-      // number of blocks given
-      int y;
-      std::cin >> y;
-
-      int layer = 0, sum = 0, odd = 1;
-      while (sum < y)
-      {
-          int tmp = odd*odd;
-
-          // check if adding the next layer will exceed the limit
-          if (sum + tmp <= y)
-          {
-              sum += tmp;
-              layer++;
-              odd += 2;
-          }
-          else
-          {
-              break;
-          }
-      }
-      std::cout << layer << std::endl;
-      return 0;
-
-  }
-{% endhighlight %}
-
-{% highlight c++ %}
-  #include <iostream>
-
-  int main()
-  {
-
-      // number of blocks given
-      int y;
-      std::cin >> y;
-
-      int layer = 0, sum = 0, odd = 1;
-      while (sum < y)
-      {
-          int tmp = odd*odd;
-
-          // check if adding the next layer will exceed the limit
-          if (sum + tmp <= y)
-          {
-              sum += tmp;
-              layer++;
-              odd += 2;
-          }
-          else
-          {
-              break;
-          }
-      }
-      std::cout << layer << std::endl;
-      return 0;
-
-  }
-{% endhighlight %}
-
-```javascript
-var s = 'JavaScript syntax highlighting';
-alert(s);
-```
-
-```python
-s = "Python syntax highlighting"
-print s
-```
-
-<d-code block language="javascript">
-  var x = 25;
-  function(x) {
-    return x * x;
-  }
-</d-code>
-
-{% highlight javascript %}
-var x = 25;
-function(x) {
-return x \* x;
-}
-{% endhighlight %}
-
----
 
 ## Footnotes
 
