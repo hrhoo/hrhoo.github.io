@@ -1,12 +1,12 @@
 ---
-layout: distill
+layout: post
 title: Building Pyramids - kattis
 description: Attemp to mathematically approach to the question
 tags: math, coding interview, c++
 giscus_comments: false
 date: 2024-08-10
 featured: true
-thumbnail: assets/img/coding/pyramids.png
+thumbnail: assets/img/pyramids.png
 
 # authors:
 #   - name: Albert Einstein
