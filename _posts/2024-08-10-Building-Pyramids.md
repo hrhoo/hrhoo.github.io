@@ -82,15 +82,21 @@ We assume that the pyramid to be built is compact, i.e. there are no cavities in
 
 It is fine if you have leftover blocks, as long as you build a complete pyramid.
 
-# Input
-$$1 <= N <= 10,000,000$$
-
-# Output
-`Number of layers`
+<div class="fake-img l-body">
+  <p>Input
+$$1 <= N <= 10,000,000$$</p>
+</div>
+<div class="fake-img l-body">
+  <p>Output
+`Number of layers`</p>
+</div>
 
 `Sample input`
+
 `83`
+
 `Sample output`
+
 `3`
 
 This theme supports rendering beautiful math in inline and display modes using [MathJax 3](https://www.mathjax.org/) engine.
