@@ -83,35 +83,28 @@ We assume that the pyramid to be built is compact, i.e. there are no cavities in
 It is fine if you have leftover blocks, as long as you build a complete pyramid.
 
 <div class="row mt-3">
-    <div class="col-sm mt-3 mt-md-0">
-      <p><b>Input</b></p>
-      <p>$$ 1 \leq N \leq 10,000,000 $$</p>
+    <h3>Input</h3>
+    <div class="col-sm mt-3 mt-md-0" style="border: 2px solid #000; padding: 1px; border-radius: 1px;">
+        <p>$$ 1 \leq N \leq 10,000,000 $$</p>
     </div>
-    <div class="col-sm mt-3 mt-md-0">
-      <p><b>Ouput</b></p>
-      <p>$$ \text{Number of layers} $$</p>
+    <h3>Output</h3>
+    <div class="col-sm mt-3 mt-md-0" style="border: 2px solid #000; padding: 1px; border-radius: 1px;">
+        <p>$$ \text{Number of layers} $$</p>
     </div>
 </div>
 
-**Output**
-
-<div class="fake-img l-body">
-  <p>Number of layers</p>
+<div class="row mt-3">
+    <h3>Sample Input</h3>
+    <div class="col-sm mt-3 mt-md-0" style="border: 2px solid #000; padding: 1px; border-radius: 1px;">
+        <p>$$ 83 $$</p>
+    </div>
+    <h3>Sample Output</h3>
+    <div class="col-sm mt-3 mt-md-0" style="border: 2px solid #000; padding: 1px; border-radius: 1px;">
+        <p>$$ 3 $$</p>
+    </div>
 </div>
 
-**Sample Input**
-
-<div class="fake-img l-body">
-  <p>83</p>
-</div>
-
-**Sample output**
-
-<div class="fake-img l-body">
-  <p>3</p>
-</div>
-
-$$
+<!-- $$
 \sum_{k=1}^n k = 1 + 2 + 3 + \dots + n
 $$
 
@@ -126,13 +119,15 @@ $$
 \left( \sum_{k=1}^n a_k b_k \right)^2 \leq \left( \sum_{k=1}^n a_k^2 \right) \left( \sum_{k=1}^n b_k^2 \right)
 $$
 
-Note that MathJax 3 is [a major re-write of MathJax](https://docs.mathjax.org/en/latest/upgrading/whats-new-3.0.html) that brought a significant improvement to the loading and rendering speed, which is now [on par with KaTeX](http://www.intmath.com/cg5/katex-mathjax-comparison.php).
+Note that MathJax 3 is [a major re-write of MathJax](https://docs.mathjax.org/en/latest/upgrading/whats-new-3.0.html) that brought a significant improvement to the loading and rendering speed, which is now [on par with KaTeX](http://www.intmath.com/cg5/katex-mathjax-comparison.php). -->
 
 ---
 
 ## Code
 
-```cpp  
+<d-code language="html">let x = 10;</d-code>
+
+```c
   #include <iostream>
 
   int main()
@@ -162,8 +157,140 @@ Note that MathJax 3 is [a major re-write of MathJax](https://docs.mathjax.org/en
       std::cout << layer << std::endl;
       return 0;
 
-  }```
+  }
+```
 
+```c++
+  #include <iostream>
+
+  int main()
+  {
+
+      // number of blocks given
+      int y;
+      std::cin >> y;
+
+      int layer = 0, sum = 0, odd = 1;
+      while (sum < y)
+      {
+          int tmp = odd*odd;
+
+          // check if adding the next layer will exceed the limit
+          if (sum + tmp <= y)
+          {
+              sum += tmp;
+              layer++;
+              odd += 2;
+          }
+          else
+          {
+              break;
+          }
+      }
+      std::cout << layer << std::endl;
+      return 0;
+
+  }
+```
+
+```cpp
+  #include <iostream>
+
+  int main()
+  {
+
+      // number of blocks given
+      int y;
+      std::cin >> y;
+
+      int layer = 0, sum = 0, odd = 1;
+      while (sum < y)
+      {
+          int tmp = odd*odd;
+
+          // check if adding the next layer will exceed the limit
+          if (sum + tmp <= y)
+          {
+              sum += tmp;
+              layer++;
+              odd += 2;
+          }
+          else
+          {
+              break;
+          }
+      }
+      std::cout << layer << std::endl;
+      return 0;
+
+  }
+```
+
+{% highlight cpp %}
+  #include <iostream>
+
+  int main()
+  {
+
+      // number of blocks given
+      int y;
+      std::cin >> y;
+
+      int layer = 0, sum = 0, odd = 1;
+      while (sum < y)
+      {
+          int tmp = odd*odd;
+
+          // check if adding the next layer will exceed the limit
+          if (sum + tmp <= y)
+          {
+              sum += tmp;
+              layer++;
+              odd += 2;
+          }
+          else
+          {
+              break;
+          }
+      }
+      std::cout << layer << std::endl;
+      return 0;
+
+  }
+{% endhighlight %}
+
+{% highlight c++ %}
+  #include <iostream>
+
+  int main()
+  {
+
+      // number of blocks given
+      int y;
+      std::cin >> y;
+
+      int layer = 0, sum = 0, odd = 1;
+      while (sum < y)
+      {
+          int tmp = odd*odd;
+
+          // check if adding the next layer will exceed the limit
+          if (sum + tmp <= y)
+          {
+              sum += tmp;
+              layer++;
+              odd += 2;
+          }
+          else
+          {
+              break;
+          }
+      }
+      std::cout << layer << std::endl;
+      return 0;
+
+  }
+{% endhighlight %}
 
 ```javascript
 var s = 'JavaScript syntax highlighting';
