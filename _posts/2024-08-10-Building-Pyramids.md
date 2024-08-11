@@ -127,36 +127,36 @@ Note that MathJax 3 is [a major re-write of MathJax](https://docs.mathjax.org/en
 ## Code
 
 ```java
-  #include <iostream>
+#include <iostream>
 
-  int main()
+int main()
+{
+
+  // number of blocks given
+  int y;
+  std::cin >> y;
+
+  int layer = 0, sum = 0, odd = 1;
+  while (sum < y)
   {
+      int tmp = odd*odd;
 
-      // number of blocks given
-      int y;
-      std::cin >> y;
-
-      int layer = 0, sum = 0, odd = 1;
-      while (sum < y)
+      // check if adding the next layer will exceed the limit
+      if (sum + tmp <= y)
       {
-          int tmp = odd*odd;
-
-          // check if adding the next layer will exceed the limit
-          if (sum + tmp <= y)
-          {
-              sum += tmp;
-              layer++;
-              odd += 2;
-          }
-          else
-          {
-              break;
-          }
+          sum += tmp;
+          layer++;
+          odd += 2;
       }
-      std::cout << layer << std::endl;
-      return 0;
-
+      else
+      {
+          break;
+      }
   }
+  std::cout << layer << std::endl;
+  return 0;
+
+}
 ```
 
 ```c++
