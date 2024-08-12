@@ -63,6 +63,7 @@ _styles: >
       font-size: 16px;
     }
 ---
+
 This is still under construction ::smile::
 
 ## Question
@@ -139,7 +140,7 @@ Note that MathJax 3 is [a major re-write of MathJax](https://docs.mathjax.org/en
 
 {% details Click here to see code %}
 ```python
-include <iostream>
+#include <iostream>
 int main()
 {
   // number of blocks given
@@ -305,9 +306,9 @@ Strikethrough uses two tildes. ~~Scratch this.~~
 
 1. First ordered list item
 2. Another item
-   ⋅⋅\* Unordered sub-list.
+  \* Unordered sub-list.
 3. Actual numbers don't matter, just that it's a number
-   ⋅⋅1. Ordered sub-list
+  1. Ordered sub-list
 4. And another item.
 
 ⋅⋅⋅You can have properly indented paragraphs within list items. Notice the blank line above, and the leading spaces (at least one, but we'll use three here to also align the raw Markdown).
