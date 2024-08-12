@@ -38,7 +38,7 @@ toc:
       #   - name: Example Child Subsection 2
     - name: Mathematical Approach
     - name: Code
-    
+
     # - name: Footnotes
     # - name: Code Blocks
     # - name: Interactive Plots
@@ -96,6 +96,8 @@ It is fine if you have leftover blocks, as long as you build a complete pyramid.
     </div>
 </div>
 
+##
+
 <div class="row mt-3">
     <div class="col-sm mt-3 mt-md-0" style="border: 0px solid #001; padding: 10px; border-radius: 5px;">
         <p><b>Sample Input</b></p>
@@ -128,23 +130,34 @@ Note that MathJax 3 is [a major re-write of MathJax](https://docs.mathjax.org/en
 
 ## Mathematical Approach
 
-
 <div class="row mt-3">
     <div class="col-sm mt-3 mt-md-0">
-        1st layer has 1 block<br><br>
-        2nd layer has 9 blocks<br><br>
-        3rd layer has 25 blocks
+        1st layer has 1 block<br>
+        2nd layer has 9 blocks<br>
+        3rd layer has 25 blocks<br>
+        <br>
+        It seems like there is a pattern. The number of blocks for (k + 1)th layer follows formula (2k + 1)^2 where k ≥ 0, k is Natural Number<br>
+        According to this, the number of blocks for 4th layer would be 49 blocks. Then, I can calculate how many layers I can build with the given number of blocks.
     </div>
     <div class="col-sm mt-3 mt-md-0">
         {% include figure.liquid loading="eager" path="assets/img/pyramids.png" class="img-fluid rounded z-depth-1" %}
     </div>
 </div>
 
+<p>Let's make this more clear!</p>
+<p>The number of blocks in the \( (k+1) \)-th layer is given by:</p>
+$$
+    [
+    \text{Number of blocks} = (2k + 1)^2 \quad \text{where } k \in \mathbb{N}
+    \]
+$$
+
 ---
 
 ## Code
 
 {% details Click here to see code %}
+
 ```python
 #include <iostream>
 int main()
@@ -174,8 +187,8 @@ int main()
   return 0;
 }
 ```
-{% enddetails %}
 
+{% enddetails %}
 
 ---
 
@@ -312,17 +325,16 @@ Strikethrough uses two tildes. ~~Scratch this.~~
 
 1. First ordered list item
 2. Another item
-    * Unordered sub-list.
+    - Unordered sub-list.
 3. Actual numbers don't matter, just that it's a number
     1. Ordered sub-list
 4. And another item.
 
-   test line!!!!
-   You can have properly indented paragraphs within list items. Notice the blank line above, and the leading spaces (at least one, but we'll use three here to also align the raw Markdown).
+⋅⋅⋅You can have properly indented paragraphs within list items. Notice the blank line above, and the leading spaces (at least one, but we'll use three here to also align the raw Markdown).
 
-   To have a line break without a paragraph, you will need to use two trailing spaces.  
-   Note that this line is separate, but within the same paragraph.  
-   (This is contrary to the typical GFM line break behaviour, where trailing spaces are not required.)
+⋅⋅⋅To have a line break without a paragraph, you will need to use two trailing spaces.⋅⋅
+⋅⋅⋅Note that this line is separate, but within the same paragraph.⋅⋅
+⋅⋅⋅(This is contrary to the typical GFM line break behaviour, where trailing spaces are not required.)
 
 -   Unordered list can use asterisks
 
@@ -407,4 +419,3 @@ This line is separated from the one above by two newlines, so it will be a _sepa
 
 This line is also a separate paragraph, but...
 This line is only separated by a single newline, so it's a separate line in the _same paragraph_.
-
