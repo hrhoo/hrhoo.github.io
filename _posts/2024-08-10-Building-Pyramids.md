@@ -36,8 +36,9 @@ toc:
       # subsections:
       #   - name: Example Child Subsection 1
       #   - name: Example Child Subsection 2
-    - name: Code
     - name: Mathematical Approach
+    - name: Code
+    
     # - name: Footnotes
     # - name: Code Blocks
     # - name: Interactive Plots
@@ -131,8 +132,6 @@ Note that MathJax 3 is [a major re-write of MathJax](https://docs.mathjax.org/en
 2nd layer
 
 3rd layer
-
----
 
 ---
 
@@ -238,7 +237,7 @@ fig.write_html('assets/plotly/demo.html')
 
 --- -->
 
-## Details boxes
+<!-- ## Details boxes
 
 Details boxes are collapsible boxes which hide additional information from the user. They can be added with the `details` liquid tag:
 
@@ -246,7 +245,7 @@ Details boxes are collapsible boxes which hide additional information from the u
 Additional details, where math $$ 2x - 1 $$ and `code` is rendered correctly.
 {% enddetails %}
 
----
+--- -->
 
 <!-- ## Layouts
 
