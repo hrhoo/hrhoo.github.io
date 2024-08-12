@@ -96,7 +96,7 @@ It is fine if you have leftover blocks, as long as you build a complete pyramid.
     </div>
 </div>
 
-##
+##  
 
 <div class="row mt-3">
     <div class="col-sm mt-3 mt-md-0" style="border: 0px solid #001; padding: 10px; border-radius: 5px;">
@@ -146,10 +146,9 @@ Note that MathJax 3 is [a major re-write of MathJax](https://docs.mathjax.org/en
 
 <p>Let's make this more clear!</p>
 <p>The number of blocks in the \( (k+1) \)-th layer is given by:</p>
+
 $$
-    [
-    \text{Number of blocks} = (2k + 1)^2 \quad \text{where } k \in \mathbb{N}
-    \]
+    text{Number of blocks} = (2k + 1)^2 \quad \text{where } k \in \mathbb{N}
 $$
 
 ---
