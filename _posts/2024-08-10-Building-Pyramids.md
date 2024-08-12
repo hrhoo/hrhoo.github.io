@@ -96,7 +96,7 @@ It is fine if you have leftover blocks, as long as you build a complete pyramid.
     </div>
 </div>
 
-##  
+-
 
 <div class="row mt-3">
     <div class="col-sm mt-3 mt-md-0" style="border: 0px solid #001; padding: 10px; border-radius: 5px;">
