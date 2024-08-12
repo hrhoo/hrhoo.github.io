@@ -128,11 +128,18 @@ Note that MathJax 3 is [a major re-write of MathJax](https://docs.mathjax.org/en
 
 ## Mathematical Approach
 
-1st layer
 
-2nd layer
+<div class="row mt-3">
+    <div class="col-sm mt-3 mt-md-0">
+        1st layer has 1 block
+        2nd layer has 9 blocks
+        3rd layer has 25 blocks
+    </div>
+    <div class="col-sm mt-3 mt-md-0">
+        {% include figure.liquid loading="eager" path="assets/img/pyramids.png" class="img-fluid rounded z-depth-1" %}
+    </div>
+</div>
 
-3rd layer
 
 ---
 
