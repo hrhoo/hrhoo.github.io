@@ -49,7 +49,6 @@ toc:
 # If you use this post as a template, delete this _styles block.
 _styles: >
       .example {
-            border-left: 5px solid #007BFF;
             padding: 10px;
             margin-top: 10px;
         }
@@ -156,16 +155,17 @@ Note that MathJax 3 is [a major re-write of MathJax](https://docs.mathjax.org/en
 </div>
 <br>
 
+{% details Click here to example %}
 <div class="example">
-  <h2>Example Calculation</h2>
-        <p>To find the number of blocks in the 4<sup>th</sup> layer:</p>
-        <p>Let <strong>k</strong> = 3 (since the 4<sup>th</sup> layer corresponds to k = 3).</p>
-        <p>Using the formula:</p>
-        <p class="formula">
-            Number of blocks = (2 × 3 + 1)<sup>2</sup> = 7<sup>2</sup> = 49
-        </p>
-        <p>Thus, the number of blocks for the 4<sup>th</sup> layer is 49 blocks.</p>
+  <p>To find the number of blocks in the 4<sup>th</sup> layer:</p>
+  <p>Let <strong>k</strong> = 3 (since the 4<sup>th</sup> layer corresponds to k = 3).</p>
+  <p>Using the formula:</p>
+  <p class="formula">
+      Number of blocks = (2 × 3 + 1)<sup>2</sup> = 7<sup>2</sup> = 49
+  </p>
+  <p>Thus, the number of blocks for the 4<sup>th</sup> layer is 49 blocks.</p>
 </div>
+{% enddetails %}
 
 Let's make this more clear!
 
