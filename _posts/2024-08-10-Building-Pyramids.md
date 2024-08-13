@@ -207,6 +207,9 @@ $$
 = n + 1 + 4 \cdot \frac{n \cdot(n + 1)(2n + 1)}{6} + 4 \cdot \frac{n \cdot (n + 1)}{2}
 $$
 
+$$
+= \frac{1}{3} \cdot (4n^3 + 12n^2 + 11n) + 1
+$$
 
 
 {% details Click here to example %}
