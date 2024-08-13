@@ -131,11 +131,11 @@ Note that MathJax 3 is [a major re-write of MathJax](https://docs.mathjax.org/en
 ## Mathematical Approach
 
 <div class="row mt-3">
-    <pre>
-        1st layer has 1 block
-        2nd layer has 9 blocks
-        3rd layer has 25 blocks
-    </pre>
+    <code>
+        `1st` layer has 1 block
+        `2nd` layer has 9 blocks
+        `3rd` layer has 25 blocks
+    </code>
     <div class="col-sm mt-3 mt-md-0">
         1st layer has 1 block<br>
         2nd layer has 9 blocks<br>
@@ -193,36 +193,37 @@ int main()
   return 0;
 }
 ```
-
+<pre>
 <code>
-#include <iostream>
-int main()
-{
-  // number of blocks given
-  int y;
-  std::cin >> y;
-
-  int layer = 0, sum = 0, odd = 1;
-  while (sum < y)
+  #include <iostream>
+  int main()
   {
-      int tmp = odd*odd;
+    // number of blocks given
+    int y;
+    std::cin >> y;
 
-      // check if adding the next layer will exceed the limit
-      if (sum + tmp <= y)
-      {
-          sum += tmp;
-          layer++;
-          odd += 2;
-      }
-      else
-      {
-          break;
-      }
+    int layer = 0, sum = 0, odd = 1;
+    while (sum < y)
+    {
+        int tmp = odd*odd;
+
+        // check if adding the next layer will exceed the limit
+        if (sum + tmp <= y)
+        {
+            sum += tmp;
+            layer++;
+            odd += 2;
+        }
+        else
+        {
+            break;
+        }
+    }
+    std::cout << layer << std::endl;
+    return 0;
   }
-  std::cout << layer << std::endl;
-  return 0;
-}
 </code>
+</pre>
 
 {% enddetails %}
 
