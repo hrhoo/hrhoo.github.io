@@ -218,7 +218,7 @@ $$
 $$
 
 $$
-= n + 4 \cdot \sum_{i=0}^n\left(i^2\right) + 4 \cdot \sum_{i=0}^n\left(i\right)
+= n + 1 + 4 \cdot \sum_{i=0}^n\left(i^2\right) + 4 \cdot \frac{n \cdot (n + 1)}{2}
 $$
 
 
