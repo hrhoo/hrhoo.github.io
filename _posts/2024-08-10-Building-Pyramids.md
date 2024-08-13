@@ -87,7 +87,7 @@ It is fine if you have leftover blocks, as long as you build a complete pyramid.
 
 <div class="row mt-3">
     <div class="col-sm mt-3 mt-md-0" style="border: 0px solid #001; padding: 10px; border-radius: 5px;">
-        <p><b>Input</b></p>
+        <h5><b>Input</b></h5>
         <p>$$ 1 \leq N \leq 10,000,000 $$</p>
     </div>
     <div class="col-sm mt-3 mt-md-0" style="border: 0px solid #001; padding: 10px; border-radius: 5px;">
@@ -98,6 +98,7 @@ It is fine if you have leftover blocks, as long as you build a complete pyramid.
 
 |          |
 ||
+|
 
 <div class="row mt-3">
     <div class="col-sm mt-3 mt-md-0" style="border: 0px solid #001; padding: 10px; border-radius: 5px;">
