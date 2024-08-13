@@ -131,7 +131,6 @@ Note that MathJax 3 is [a major re-write of MathJax](https://docs.mathjax.org/en
 ## Mathematical Approach
 
 <div class="row mt-3">
-    <span style="display:block" class="note">It **works!**</span>
     <div class="col-sm mt-3 mt-md-0">
         `1st` layer has 1 block<br>
         `2nd` layer has 9 blocks<br>
