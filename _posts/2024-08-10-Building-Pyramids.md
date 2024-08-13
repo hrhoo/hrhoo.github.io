@@ -87,24 +87,24 @@ It is fine if you have leftover blocks, as long as you build a complete pyramid.
 
 <div class="row mt-3">
     <div class="col-sm mt-3 mt-md-0" style="border: 0px solid #001; padding: 10px; border-radius: 5px;">
-        <h5><b>Input</b></h5>
+        <h4><b>Input</b></h4>
         <p>$$ 1 \leq N \leq 10,000,000 $$</p>
     </div>
     <div class="col-sm mt-3 mt-md-0" style="border: 0px solid #001; padding: 10px; border-radius: 5px;">
-        <p><b>Output</b></p>
+        <h4><b>Output</b></h4>
         <p>$$ \text{Number of layers} $$</p>
     </div>
 </div>
 
-|
+||
 
 <div class="row mt-3">
     <div class="col-sm mt-3 mt-md-0" style="border: 0px solid #001; padding: 10px; border-radius: 5px;">
-        <p><b>Sample Input</b></p>
+        <h4><b>Sample Input</b></h4>
         <p>$$ 83 $$</p>
     </div>
     <div class="col-sm mt-3 mt-md-0" style="border: 0px solid #001; padding: 10px; border-radius: 5px;">
-        <p><b>Sample Output</b></p>
+        <h4><b>Sample Output</b></h4>
         <p>$$ 3 $$</p>
     </div>
 </div>
