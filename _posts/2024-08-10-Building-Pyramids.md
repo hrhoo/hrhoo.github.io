@@ -194,13 +194,18 @@ S = S_1 + S_2 + S_3
   = S_1 + S_2 + 8 * 2 + 8 * 1 + 8 * 0
 
   = 1 + 1 + 1 + 8 * 1 + 8 * 1 + 8 * 2
-  
+
   = 35
 
 I can write this as below
 
 $$
-\sum _{i=0}^n\left(1+8\cdot \left(\sum _{j=0}^i j\:\right)\right)
+\sum_{i=0}^n\left(1+8\cdot \left(\sum_{j=0}^i j\:\right)\right)
+= \sum_{i=0}^n\left(1+8\cdot \left(i\cdot(i+1) / 2\right)\right)
+$$
+
+$$
+= \sum_{i=0}^n\left(1+8\cdot \left(i\cdot(i+1) / 2\right)\right)
 $$
 
 $$
