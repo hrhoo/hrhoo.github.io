@@ -147,7 +147,7 @@ Note that MathJax 3 is [a major re-write of MathJax](https://docs.mathjax.org/en
         3rd layer has 25 blocks<br>
         <br>
         It seems like there is a pattern.<br>
-        The number of blocks for <strong>(k + 1)th layer</strong> follows formula (2k + 1)<sup>2</sup> where k ≥ 0, <strong>k</strong> is Natural Number.
+        The number of blocks for <strong>(k + 1)th layer</strong> follows formula (2k + 1)<sup>2</sup> where <strong>k ≥ 0</strong>, k is Natural Number.
     </div>
     <div class="col-sm mt-3 mt-md-0">
         {% include figure.liquid loading="eager" path="assets/img/pyramids.png" class="img-fluid rounded z-depth-1" %}
@@ -179,6 +179,7 @@ $$
 Function CalculateLayerBlocks(k: Integer) -> Integer:
     # Calculate the number of blocks for the (k + 1)-th layer
     Return (2 * k + 1) ^ 2
+```
 
 ---
 
