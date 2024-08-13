@@ -137,8 +137,8 @@ Note that MathJax 3 is [a major re-write of MathJax](https://docs.mathjax.org/en
         3rd layer has 25 blocks<br>
         <br>
         It seems like there is a pattern.<br>
-        The number of blocks for $$(k + 1)$$th layer follows formula $$(2k + 1)^2$$ where k ≥ 0, k is Natural Number
-        According to this, the number of blocks for 4th layer would be 49 blocks. Then, I can calculate how many layers I can build with the given number of blocks.
+        The number of blocks for (k + 1)th layer follows formula (2k + 1)^2 where k ≥ 0, k is Natural Number
+        According to this, the number of blocks for 4th layer would be 49 blocks.
     </div>
     <div class="col-sm mt-3 mt-md-0">
         {% include figure.liquid loading="eager" path="assets/img/pyramids.png" class="img-fluid rounded z-depth-1" %}
@@ -147,19 +147,12 @@ Note that MathJax 3 is [a major re-write of MathJax](https://docs.mathjax.org/en
 <br>
 
 Let's make this more clear!
-The number of blocks in the \( (k+1) \)-th layer is given by:
+
+The number of blocks in the $$ (k+1) text{-th }$$ layer is given by:
 
 $$
     \text{Number of blocks} = (2k + 1)^2 \quad \text{where } k \in \mathbb{N}
 $$
-
-|1st layer has 1 block
-2nd layer has 9 blocks
-3rd layer has 25 blocks
-
-It seems like there is a pattern.
-The number of blocks for $$(k + 1)$$th layer follows formula $$(2k + 1)^2$$ where k ≥ 0, k is Natural Number
-According to this, the number of blocks for 4th layer would be 49 blocks. Then, I can calculate how many layers I can build with the given number of blocks.|{% include figure.liquid loading="eager" path="assets/img/pyramids.png" class="img-fluid rounded z-depth-1" %}
 
 ---
 
