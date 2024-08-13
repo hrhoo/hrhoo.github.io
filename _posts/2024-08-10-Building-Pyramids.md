@@ -147,7 +147,7 @@ Note that MathJax 3 is [a major re-write of MathJax](https://docs.mathjax.org/en
         3rd layer has 25 blocks<br>
         <br>
         It seems like there is a pattern.<br>
-        The number of blocks for <strong>(k + 1)th layer</strong> follows formula (2k + 1)<sup>2</sup> where k ≥ 0, <strong>k</strong> is Natural Number
+        The number of blocks for <strong>(k + 1)th layer</strong> follows formula (2k + 1)<sup>2</sup> where k ≥ 0, <strong>k</strong> is Natural Number.
     </div>
     <div class="col-sm mt-3 mt-md-0">
         {% include figure.liquid loading="eager" path="assets/img/pyramids.png" class="img-fluid rounded z-depth-1" %}
@@ -157,13 +157,13 @@ Note that MathJax 3 is [a major re-write of MathJax](https://docs.mathjax.org/en
 
 {% details Click here to example %}
 <div class="example">
-  <p>To find the number of blocks in the 4<sup>th</sup> layer:</p>
+  <p>To find the number of blocks in the <strong>4<sup>th</sup> layer</strong>:</p>
   <p>Let <strong>k</strong> = 3 (since the 4<sup>th</sup> layer corresponds to k = 3).</p>
   <p>Using the formula:</p>
   <p class="formula">
       Number of blocks = (2 × 3 + 1)<sup>2</sup> = 7<sup>2</sup> = 49
   </p>
-  <p>Thus, the number of blocks for the 4<sup>th</sup> layer is 49 blocks.</p>
+  <p>Thus, the number of blocks for the <strong>4<sup>th</sup> layer</strong> is <strong>49 blocks</strong></p>
 </div>
 {% enddetails %}
 
