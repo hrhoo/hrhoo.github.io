@@ -175,6 +175,10 @@ $$
     \text{Number of blocks} = (2k + 1)^2 \quad \text{where } k \in \mathbb{N}
 $$
 
+Now all I have to do is calculate the number of blocks for each layer. As long as the sum of blocks from each layer is not beyond the given number of blocks, it continues.
+
+This was not too hard...
+>And this came to my mind, can I know how many layers I can build without calculating from the 1st layer?
 
 ``
 Function CalculateLayerBlocks(k: Integer) -> Integer:
