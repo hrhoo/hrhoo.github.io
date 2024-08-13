@@ -230,16 +230,6 @@ $$
 $$
 {% enddetails %}
 
-
-
-``
-Function CalculateLayerBlocks(k: Integer) -> Integer:
-    # Calculate the number of blocks for the (k + 1)-th layer
-    Return (2 * k + 1) ^ 2
-``
-
-`hellu`
-
 ---
 
 ## Code
