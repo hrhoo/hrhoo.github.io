@@ -175,6 +175,11 @@ $$
     \text{Number of blocks} = (2k + 1)^2 \quad \text{where } k \in \mathbb{N}
 $$
 
+```pseudocode 
+Function CalculateLayerBlocks(k: Integer) -> Integer:
+    # Calculate the number of blocks for the (k + 1)-th layer
+    Return (2 * k + 1) ^ 2
+
 ---
 
 ## Code
@@ -336,7 +341,7 @@ It does not interrupt the normal flow of `.l-body` sized text except on mobile s
 
 --- -->
 
-## Other Typography?
+<!-- ## Other Typography?
 
 Emphasis, aka italics, with _asterisks_ (`*asterisks*`) or _underscores_ (`_underscores_`).
 
@@ -441,4 +446,4 @@ Here's a line for us to start with.
 This line is separated from the one above by two newlines, so it will be a _separate paragraph_.
 
 This line is also a separate paragraph, but...
-This line is only separated by a single newline, so it's a separate line in the _same paragraph_.
+This line is only separated by a single newline, so it's a separate line in the _same paragraph_. -->
