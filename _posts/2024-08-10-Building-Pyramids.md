@@ -184,12 +184,17 @@ This was not too hard...
 After the first layer, each subsequent layer contains all the blocks from the previous layer plus additional blocks.
 
 Let S_1 = 1 + 8 * 0
+
 S_2 = S_1 + 8 * 1 + 8 * 0
+
 S_3 = S_2 + 8 * 2 + 8 * 1 + 8 * 0
 
 S = S_1 + S_2 + S_3
+
   = S_1 + S_2 + 8 * 2 + 8 * 1 + 8 * 0
+
   = 1 + 1 + 1 + 8 * 1 + 8 * 1 + 8 * 2
+  
   = 35
 
 I can write this as below
