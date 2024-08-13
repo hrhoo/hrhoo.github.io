@@ -48,20 +48,32 @@ toc:
 # Below is an example of injecting additional post-specific styles.
 # If you use this post as a template, delete this _styles block.
 _styles: >
-    .fake-img {
-      background: #bbb;
-      border: 1px solid rgba(0, 0, 0, 0.1);
-      box-shadow: 0 0px 4px rgba(0, 0, 0, 0.1);
-      margin-bottom: 12px;
-    }
-    .fake-img p {
-      font-family: monospace;
-      color: white;
-      text-align: left;
-      margin: 12px 0;
-      text-align: center;
-      font-size: 16px;
-    }
+      .example {
+            background-color: #f9f9f9;
+            border-left: 5px solid #007BFF;
+            padding: 10px;
+            margin-top: 10px;
+        }
+      .formula {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #007BFF;
+        }
+
+# .fake-img {
+#   background: #bbb;
+#   border: 1px solid rgba(0, 0, 0, 0.1);
+#   box-shadow: 0 0px 4px rgba(0, 0, 0, 0.1);
+#   margin-bottom: 12px;
+# }
+# .fake-img p {
+#   font-family: monospace;
+#   color: white;
+#   text-align: left;
+#   margin: 12px 0;
+#   text-align: center;
+#   font-size: 16px;
+# }
 ---
 
 This is still under construction ::smile::
@@ -86,12 +98,12 @@ We assume that the pyramid to be built is compact, i.e. there are no cavities in
 It is fine if you have leftover blocks, as long as you build a complete pyramid.
 
 <div class="row mt-3">
-    <div class="col-sm mt-3 mt-md-0" style="border: 0px solid #001; padding: 10px; border-radius: 5px;">
-        <h4><b>Input</b></h4>
+    <div class="col-sm mt-3 mt-md-0" style="border: 0px solid #f9f9f9; padding: 10px; border-radius: 5px;">
+        <p><b>Input</b></p>
         <p>$$ 1 \leq N \leq 10,000,000 $$</p>
     </div>
-    <div class="col-sm mt-3 mt-md-0" style="border: 0px solid #001; padding: 10px; border-radius: 5px;">
-        <h4><b>Output</b></h4>
+    <div class="col-sm mt-3 mt-md-0" style="border: 0px solid #f9f9f9; padding: 10px; border-radius: 5px;">
+        <p><b>Output</b></p>
         <p>$$ \text{Number of layers} $$</p>
     </div>
 </div>
@@ -99,12 +111,12 @@ It is fine if you have leftover blocks, as long as you build a complete pyramid.
 ||
 
 <div class="row mt-3">
-    <div class="col-sm mt-3 mt-md-0" style="border: 0px solid #001; padding: 10px; border-radius: 5px;">
-        <h4><b>Sample Input</b></h4>
+    <div class="col-sm mt-3 mt-md-0" style="border: 0px solid #f9f9f9; padding: 10px; border-radius: 5px;">
+        <p><b>Sample Input</b></p>
         <p>$$ 83 $$</p>
     </div>
-    <div class="col-sm mt-3 mt-md-0" style="border: 0px solid #001; padding: 10px; border-radius: 5px;">
-        <h4><b>Sample Output</b></h4>
+    <div class="col-sm mt-3 mt-md-0" style="border: 0px solid #f9f9f9; padding: 10px; border-radius: 5px;">
+        <p><b>Sample Output</b></p>
         <p>$$ 3 $$</p>
     </div>
 </div>
@@ -137,14 +149,24 @@ Note that MathJax 3 is [a major re-write of MathJax](https://docs.mathjax.org/en
         3rd layer has 25 blocks<br>
         <br>
         It seems like there is a pattern.<br>
-        The number of blocks for (k + 1)th layer follows formula (2k + 1)^2 where k ≥ 0, k is Natural Number
-        According to this, the number of blocks for 4th layer would be 49 blocks.
+        The number of blocks for <strong>(k + 1)th layer</strong> follows formula (2k + 1)<sup>2</sup> where k ≥ 0, <strong>k</strong> is Natural Number
     </div>
     <div class="col-sm mt-3 mt-md-0">
         {% include figure.liquid loading="eager" path="assets/img/pyramids.png" class="img-fluid rounded z-depth-1" %}
     </div>
 </div>
 <br>
+
+<div class="example">
+  <h2>Example Calculation</h2>
+        <p>To find the number of blocks in the 4<sup>th</sup> layer:</p>
+        <p>Let <strong>k</strong> = 3 (since the 4<sup>th</sup> layer corresponds to k = 3).</p>
+        <p>Using the formula:</p>
+        <p class="formula">
+            Number of blocks = (2 × 3 + 1)<sup>2</sup> = 7<sup>2</sup> = 49
+        </p>
+        <p>Thus, the number of blocks for the 4<sup>th</sup> layer is 49 blocks.</p>
+</div>
 
 Let's make this more clear!
 
