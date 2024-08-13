@@ -204,7 +204,7 @@ $$
 $$
 
 $$
-= \sum_{i=0}^n\left(1+8\cdot \left(i\cdot(i+1)\frac 2:\right)\right)
+= \sum_{i=0}^n\left(1+8\cdot \left(i\cdot(i+1)2\frac :\right)\right)
 $$
 
 $$
