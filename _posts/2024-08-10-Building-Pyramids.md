@@ -181,6 +181,27 @@ This was not too hard...
 >And this came to my mind...
 >Maybe there is a way to know how many layers I can build **without calculating from the 1st layer**.
 
+After the first layer, each subsequent layer contains all the blocks from the previous layer plus additional blocks.
+
+Let S_1 = 1 + 8 * 0
+S_2 = S_1 + 8 * 1 + 8 * 0
+S_3 = S_2 + 8 * 2 + 8 * 1 + 8 * 0
+
+S = S_1 + S_2 + S_3
+  = S_1 + S_2 + 8 * 2 + 8 * 1 + 8 * 0
+  = 1 + 1 + 1 + 8 * 1 + 8 * 1 + 8 * 2
+  = 35
+
+I can write this as below
+
+$$
+\sum _{i=0}^n\left(1+8\cdot \left(\sum _{j=1}^i j\:\right)\right)
+$$
+
+$$
+\sum_{k=1}^n k = 1 + 2 + 3 + \dots + n
+$$
+
 
 
 
@@ -191,10 +212,6 @@ Function CalculateLayerBlocks(k: Integer) -> Integer:
 ``
 
 `hellu`
-
-
-'hellu'
-"hellu"
 
 ---
 
