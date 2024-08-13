@@ -211,6 +211,13 @@ $$
 = \frac{1}{3} \cdot (4n^3 + 12n^2 + 11n) + 1
 $$
 
+Let's replace n with x.
+
+$$
+= \frac{1}{3} \cdot (4x^3 + 12x^2 + 11x) + 1
+$$
+
+This equation tells us the number of y blocks I need to build <strong>(x + 1) layer</strong> where <strong>x ≥ 0</strong>, x is Natural Number.
 
 {% details Click here to example %}
 $$
