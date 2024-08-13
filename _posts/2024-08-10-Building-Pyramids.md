@@ -217,7 +217,11 @@ $$
 = \frac{1}{3} \cdot (4x^3 + 12x^2 + 11x) + 1
 $$
 
-This equation tells us the number of y blocks I need to build <strong>(x + 1) layer</strong> where <strong>x ≥ 0</strong>, x is Natural Number.
+This equation tells of <strong>the number of y blocks</strong> I need to build <strong>(x + 1) layer</strong> where <strong>x ≥ 0</strong>, x is Natural Number.
+
+However, the problem is that in this case, I am not given with the number of layers I want to build. I am only given with the number of available blocks.
+
+> I thought it would be a good idea to reverse 
 
 {% details Click here to example %}
 $$
