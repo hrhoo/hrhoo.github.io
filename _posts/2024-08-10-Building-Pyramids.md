@@ -183,6 +183,7 @@ This was not too hard...
 
 After the first layer, each subsequent layer contains all the blocks from the previous layer plus additional blocks.
 
+```html
 Let S_1 = 1 + 8 * 0
 
 S_2 = S_1 + 8 * 1 + 8 * 0
@@ -196,6 +197,7 @@ S = S_1 + S_2 + S_3
   = 1 + 1 + 1 + 8 * 1 + 8 * 1 + 8 * 2
 
   = 35
+```
 
 I can write this as below
 
@@ -215,6 +217,9 @@ $$
 = \sum_{i=0}^n\left(1\right) + 4 \cdot \sum_{i=0}^n\left(i^2\right) + 4 \cdot \sum_{i=0}^n\left(i\right)
 $$
 
+$$
+= n + 4 \cdot \sum_{i=0}^n\left(i^2\right) + 4 \cdot \sum_{i=0}^n\left(i\right)
+$$
 
 
 
