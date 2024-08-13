@@ -221,7 +221,8 @@ This equation tells of <strong>the number of y blocks</strong> I need to build <
 
 However, the problem is that in this case, I am not given with the number of layers I want to build. I am only given with the number of available blocks.
 
-> I thought it would be a good idea to reverse 
+> I thought it would be a good idea to find <strong>(x + 1) layer</strong> using <strong>the number of y blocks</strong>.
+> Using <strong>Secant line</strong> would be a nice try.
 
 {% details Click here to example %}
 $$
