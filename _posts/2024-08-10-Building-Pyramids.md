@@ -198,19 +198,30 @@ S = S_1 + S_2 + S_3
   = 35
 
 I can write this as below
+$$
+\sum_{i=0}^n\left(1+8\cdot \left(\sum_{j=0}^i j\\right)\right)
+$$
 
 $$
 \sum_{i=0}^n\left(1+8\cdot \left(\sum_{j=0}^i j\:\right)\right)
 $$
 
+According to $$ \sum_{k=1}^n k = 1 + 2 + 3 + \dots + n $$, I have this
+
 $$
-= \sum_{i=0}^n\left(1+8\cdot \left(i\cdot(i+1)2\frac :\right)\right)
+= \sum_{i=0}^n\left(1 + 8 \cdot \left(\frac{i \cdot (i+1)}{2}\right)\right)
 $$
 
+$$
+= \sum_{i=0}^n\left(1 + 8 \cdot \left(\frac{i \cdot (i+1)}{2}\right)\right)
+$$
+
+
+{% details Click here to example %}
 $$
 \sum_{k=1}^n k = 1 + 2 + 3 + \dots + n
 $$
-
+{% enddetails %}
 
 
 
