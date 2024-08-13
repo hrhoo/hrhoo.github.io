@@ -96,8 +96,6 @@ It is fine if you have leftover blocks, as long as you build a complete pyramid.
     </div>
 </div>
 
-|          |
-||
 |
 
 <div class="row mt-3">
