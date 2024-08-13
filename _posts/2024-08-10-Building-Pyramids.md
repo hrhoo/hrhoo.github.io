@@ -227,7 +227,6 @@ int main()
 
 {% enddetails %}
 
----
 
 <!-- ## Footnotes
 
