@@ -130,7 +130,7 @@ Note that MathJax 3 is [a major re-write of MathJax](https://docs.mathjax.org/en
 
 ## Mathematical Approach
 
-<div class="row mt-3">
+<div class="row mt-3" markdown="1">
     <div class="col-sm mt-3 mt-md-0">
     
         `1st` layer has 1 block
@@ -148,7 +148,7 @@ Note that MathJax 3 is [a major re-write of MathJax](https://docs.mathjax.org/en
         <br>
 
         It seems like there is a pattern.
-        
+
         <br>
 
         The number of blocks for $$(k + 1)$$th layer follows formula $$(2k + 1)^2$$ where k ≥ 0, k is Natural Number
