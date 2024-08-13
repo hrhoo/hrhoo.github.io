@@ -217,8 +217,10 @@ $$
 = \sum_{i=0}^n\left(1\right) + 4 \cdot \sum_{i=0}^n\left(i^2\right) + 4 \cdot \sum_{i=0}^n\left(i\right)
 $$
 
+According to $$ \sum_{k=1}^n k^2 = 1^2 + 2^2 + 3^2 + \dots + n^2 = \frac{n \cdot(n + 1)(2n + 1)}{6} $$
+
 $$
-= n + 1 + 4 \cdot \sum_{i=0}^n\left(i^2\right) + 4 \cdot \frac{n \cdot (n + 1)}{2}
+= n + 1 + 4 \cdot \frac{n \cdot(n + 1)(2n + 1)}{6} + 4 \cdot \frac{n \cdot (n + 1)}{2}
 $$
 
 
