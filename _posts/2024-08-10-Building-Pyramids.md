@@ -201,11 +201,10 @@ I can write this as below
 
 $$
 \sum_{i=0}^n\left(1+8\cdot \left(\sum_{j=0}^i j\:\right)\right)
-= \sum_{i=0}^n\left(1+8\cdot \left(i\cdot(i+1) / 2\right)\right)
 $$
 
 $$
-= \sum_{i=0}^n\left(1+8\cdot \left(i\cdot(i+1) / 2\right)\right)
+= \sum_{i=0}^n\left(1+8\cdot \left(i\cdot(i+1)\frac 2 \right)\right)
 $$
 
 $$
