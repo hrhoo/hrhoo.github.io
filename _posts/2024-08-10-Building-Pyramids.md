@@ -49,7 +49,6 @@ toc:
 # If you use this post as a template, delete this _styles block.
 _styles: >
       .example {
-            background-color: #f9f9f9;
             border-left: 5px solid #007BFF;
             padding: 10px;
             margin-top: 10px;
