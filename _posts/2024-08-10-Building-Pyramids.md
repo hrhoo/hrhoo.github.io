@@ -130,36 +130,20 @@ Note that MathJax 3 is [a major re-write of MathJax](https://docs.mathjax.org/en
 
 ## Mathematical Approach
 
-<div class="row mt-3" markdown="1">
+<div class="row mt-3">
+    <span style="display:block" class="note">It **works!**</span>
     <div class="col-sm mt-3 mt-md-0">
-    
-        `1st` layer has 1 block
-        
+        `1st` layer has 1 block<br>
+        `2nd` layer has 9 blocks<br>
+        3rd layer has 25 blocks<br>
         <br>
-
-        `2nd` layer has 9 blocks
-        
-        <br>
-
-        `3rd` layer has 25 blocks
-        
-        <br>
-
-        <br>
-
-        It seems like there is a pattern.
-
-        <br>
-
+        It seems like there is a pattern.<br>
         The number of blocks for $$(k + 1)$$th layer follows formula $$(2k + 1)^2$$ where k ≥ 0, k is Natural Number
         According to this, the number of blocks for 4th layer would be 49 blocks. Then, I can calculate how many layers I can build with the given number of blocks.
-
     </div>
-
     <div class="col-sm mt-3 mt-md-0">
         {% include figure.liquid loading="eager" path="assets/img/pyramids.png" class="img-fluid rounded z-depth-1" %}
     </div>
-
 </div>
 <br>
 
