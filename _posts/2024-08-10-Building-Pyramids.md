@@ -175,11 +175,19 @@ $$
     \text{Number of blocks} = (2k + 1)^2 \quad \text{where } k \in \mathbb{N}
 $$
 
-```pseudocode 
+Now
+
+``
 Function CalculateLayerBlocks(k: Integer) -> Integer:
     # Calculate the number of blocks for the (k + 1)-th layer
     Return (2 * k + 1) ^ 2
-```
+``
+
+`
+Function CalculateLayerBlocks(k: Integer) -> Integer:
+    # Calculate the number of blocks for the (k + 1)-th layer
+    Return (2 * k + 1) ^ 2
+`
 
 ---
 
