@@ -195,7 +195,7 @@ S = S_1 + S_2 + S_3
 I can write this as below
 
 $$
-\sum _{i=0}^n\left(1+8\cdot \left(\sum _{j=1}^i j\:\right)\right)
+\sum _{i=0}^n\left(1+8\cdot \left(\sum _{j=0}^i j\:\right)\right)
 $$
 
 $$
