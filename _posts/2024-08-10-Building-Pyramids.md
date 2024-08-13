@@ -147,7 +147,7 @@ Note that MathJax 3 is [a major re-write of MathJax](https://docs.mathjax.org/en
         3rd layer has 25 blocks<br>
         <br>
         It seems like there is a pattern.<br>
-        The number of blocks for <strong>(k + 1)th layer</strong> follows formula (2k + 1)<sup>2</sup> where <strong>k ≥ 0</strong>, k is Natural Number.
+        The number of blocks for <strong>(k + 1)-th layer</strong> follows formula (2k + 1)<sup>2</sup> where <strong>k ≥ 0</strong>, k is Natural Number.
     </div>
     <div class="col-sm mt-3 mt-md-0">
         {% include figure.liquid loading="eager" path="assets/img/pyramids.png" class="img-fluid rounded z-depth-1" %}
@@ -182,22 +182,6 @@ This was not too hard...
 >Maybe there is a way to know how many layers I can build **without calculating from the 1st layer**.
 
 After the first layer, each subsequent layer contains all the blocks from the previous layer plus additional blocks.
-
-```html
-Let S_1 = 1 + 8 * 0
-
-S_2 = S_1 + 8 * 1 + 8 * 0
-
-S_3 = S_2 + 8 * 2 + 8 * 1 + 8 * 0
-
-S = S_1 + S_2 + S_3
-
-  = S_1 + S_2 + 8 * 2 + 8 * 1 + 8 * 0
-
-  = 1 + 1 + 1 + 8 * 1 + 8 * 1 + 8 * 2
-
-  = 35
-```
 
 I can write this as below
 
