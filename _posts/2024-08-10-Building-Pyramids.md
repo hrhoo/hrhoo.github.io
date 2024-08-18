@@ -226,7 +226,10 @@ However, the problem is that in this case, I am not given with the number of lay
 > I thought it would be a good idea to find <strong>(x + 1) layer</strong> using <strong>the number of y blocks</strong>.
 > <strong>Approximation (Secent line, Newton's method, Gradient descent)</strong> would be a nice try.
 
-Gradient descent
+||
+
+# Gradient descent
+
 $$
 x_{n+1} = x_n - \eta \cdot \frac{d}{dx} \text{Loss Function}(x_n) \quad \text{where } \eta \text{ is the learning rate}
 $$
@@ -243,7 +246,8 @@ $$
 
 I noticed that it does not work well because of learning rate.
 
-Newton's method
+# Newton's method
+
 $$
 x_{n+1} = x_n - \frac{f(x_n)}{f'(x_n)}
 $$
