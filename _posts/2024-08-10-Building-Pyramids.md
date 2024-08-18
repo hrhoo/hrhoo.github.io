@@ -48,15 +48,15 @@ toc:
 # Below is an example of injecting additional post-specific styles.
 # If you use this post as a template, delete this _styles block.
 _styles: >
-      .example {
-            padding: 10px;
-            margin-top: 10px;
-        }
-      .formula {
-            font-size: 1.2em;
-            font-weight: bold;
-            color: #007BFF;
-        }
+    .example {
+          padding: 10px;
+          margin-top: 10px;
+      }
+    .formula {
+          font-size: 1.2em;
+          font-weight: bold;
+          color: #007BFF;
+      }
 
 # .fake-img {
 #   background: #bbb;
@@ -156,6 +156,7 @@ Note that MathJax 3 is [a major re-write of MathJax](https://docs.mathjax.org/en
 <br>
 
 {% details Click here to example %}
+
 <div class="example">
   <p>To find the number of blocks in the <strong>4<sup>th</sup> layer</strong>:</p>
   <p>Let <strong>k</strong> = 3 (since the 4<sup>th</sup> layer corresponds to k = 3).</p>
@@ -169,7 +170,7 @@ Note that MathJax 3 is [a major re-write of MathJax](https://docs.mathjax.org/en
 
 Let's make this more clear!
 
-The number of blocks in the $$ (k+1) \text{-th layer }$$  is given by:
+The number of blocks in the $$ (k+1) \text{-th layer }$$ is given by:
 
 $$
     \text{Number of blocks} = (2k + 1)^2 \quad \text{where } k \in \mathbb{N}
@@ -178,8 +179,9 @@ $$
 Now all I have to do is calculate the number of blocks for each layer. As long as the sum of blocks from each layer is not beyond the given number of blocks, it continues.
 
 This was not too hard...
->And this came to my mind...
->Maybe there is a way to know how many layers I can build **without calculating from the 1st layer**.
+
+> And this came to my mind...
+> Maybe there is a way to know how many layers I can build **without calculating from the 1st layer**.
 
 After the first layer, each subsequent layer contains all the blocks from the previous layer plus additional blocks.
 
@@ -189,7 +191,7 @@ $$
 \sum_{i=0}^n\left(1+8\cdot \left(\sum_{j=0}^i j\:\right)\right)
 $$
 
-According to $$ \sum_{k=1}^n k = 1 + 2 + 3 + \dots + n = \frac{k \cdot (k+1)}{2} $$
+According to $$ \sum\_{k=1}^n k = 1 + 2 + 3 + \dots + n = \frac{k \cdot (k+1)}{2} $$
 
 $$
 = \sum_{i=0}^n\left(1 + 8 \cdot \left(\frac{i \cdot (i+1)}{2}\right)\right)
@@ -201,7 +203,7 @@ $$
 = \sum_{i=0}^n\left(1\right) + 4 \cdot \sum_{i=0}^n\left(i^2\right) + 4 \cdot \sum_{i=0}^n\left(i\right)
 $$
 
-According to $$ \sum_{k=1}^n k^2 = 1^2 + 2^2 + 3^2 + \dots + n^2 = \frac{n \cdot(n + 1)(2n + 1)}{6} $$
+According to $$ \sum\_{k=1}^n k^2 = 1^2 + 2^2 + 3^2 + \dots + n^2 = \frac{n \cdot(n + 1)(2n + 1)}{6} $$
 
 $$
 = n + 1 + 4 \cdot \frac{n \cdot(n + 1)(2n + 1)}{6} + 4 \cdot \frac{n \cdot (n + 1)}{2}
@@ -222,13 +224,38 @@ This equation tells of <strong>the number of y blocks</strong> I need to build <
 However, the problem is that in this case, I am not given with the number of layers I want to build. I am only given with the number of available blocks.
 
 > I thought it would be a good idea to find <strong>(x + 1) layer</strong> using <strong>the number of y blocks</strong>.
-> Using <strong>Secant line</strong> would be a nice try.
+> <strong>Approximation (Secent line, Newton's method, Gradient descent)</strong> would be a nice try.
 
-{% details Click here to example %}
+Gradient descent
+$$
+x_{n+1} = x_n - \eta \cdot \frac{d}{dx} \text{Loss Function}(x_n) \quad \text{where } \eta \text{ is the learning rate}
+$$
+
+I need this format to try Gradient method
+
+$$
+\text{Loss Function} = (\frac{1}{3} \cdot (4x^3 + 12x^2 + 11x) + 1 - y)^2
+$$
+
+$$
+\frac{d}{dx} \text{Loss Function} = 2 \cdot (\frac{1}{3} \cdot (4x^3 + 12x^2 + 11x) + 1 - y) \cdot (\frac{1}{3} \cdot (4x^2 + 8x + 11x) + 1)
+$$
+
+I noticed that it does not work well because of learning rate.
+
+Newton's method
+$$
+x_{n+1} = x_n - \frac{f(x_n)}{f'(x_n)}
+$$
+
+
+<!-- {% details Click here to example %}
+
 $$
 \sum_{k=1}^n k = 1 + 2 + 3 + \dots + n
 $$
-{% enddetails %}
+
+{% enddetails %} -->
 
 ---
 
@@ -267,7 +294,6 @@ int main()
 ```
 
 {% enddetails %}
-
 
 <!-- ## Footnotes
 
@@ -496,3 +522,38 @@ This line is separated from the one above by two newlines, so it will be a _sepa
 
 This line is also a separate paragraph, but...
 This line is only separated by a single newline, so it's a separate line in the _same paragraph_. -->
+
+Set-StrictMode -Version "2.0"
+Clear-Host
+
+$PathToOneNote = "C:\Program Files\Microsoft Office\root\Office16\ONENOTE.EXE" #OneNote executable
+$BasePath = "D:\Rocky\Canada\studying\onenote" #alternative: $evn:TEMP (for copying and deleting)
+
+echo "Starting OneNote for API access"
+
+Invoke-Item $PathToOneNote
+Start-Sleep -Seconds 5
+
+[void][reflection.assembly]::LoadWithPartialName("Microsoft.Office.Interop.Onenote")
+$OneNote = New-Object Microsoft.Office.Interop.Onenote.ApplicationClass
+
+[Xml]$Xml = $Null
+$OneNote.GetHierarchy($Null, [Microsoft.Office.InterOp.OneNote.HierarchyScope]::hsNotebooks, [ref] $Xml)
+
+$Date = Get-Date -Format "yyyy-MM-dd_HH-mm"
+
+echo ("Starting Backup, date: " + $Date)
+
+ForEach($Notebook in ($Xml.Notebooks.Notebook)) {
+Start-Sleep -Seconds 2
+echo ("Starting export: " + $Notebook.name)
+    $File = $BasePath + "\" + $Date + "\" + $Notebook.name + ".onepkg"
+    $OneNote.Publish($Notebook.ID, $File, 1) #1 = .onepkg
+echo "Finished export"
+
+    #Move to secure location (like ftp ore ssh server)
+
+    #delete file (uncomment if remote backups are implemented)
+    #Remove-Item $File
+
+}
