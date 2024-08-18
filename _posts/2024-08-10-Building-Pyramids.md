@@ -237,11 +237,11 @@ $$
 I need this format to try Gradient method
 
 $$
-L{x} = (\frac{1}{3} \cdot (4x^3 + 12x^2 + 11x) + 1 - y)^2
+L(x) = (\frac{1}{3} \cdot (4x^3 + 12x^2 + 11x) + 1 - y)^2
 $$
 
 $$
-\frac{d}{dx} L{x} = 2 \cdot (\frac{4}{3}x^3 + 4x^2 + \frac{11}{3}x + 1 - y) \cdot (4x^2 + 8x + 11x)
+\frac{d}{dx} L(x) = 2 \cdot (\frac{4}{3}x^3 + 4x^2 + \frac{11}{3}x + 1 - y) \cdot (4x^2 + 8x + 11x)
 $$
 
 I noticed that it does not work well because of learning rate.
