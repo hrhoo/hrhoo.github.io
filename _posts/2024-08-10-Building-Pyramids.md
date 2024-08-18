@@ -231,7 +231,7 @@ However, the problem is that in this case, I am not given with the number of lay
 ### Gradient descent
 
 $$
-x_{n+1} = x_n - \eta \cdot \frac{d}{dx} \text{Loss Function}(x_n) \quad \text{where } \eta \text{ is the learning rate}
+x_{n+1} = x_n - \eta \cdot \frac{d}{dx} \text{Loss Function}{x_n} \quad \text{where } \eta \text{ is the learning rate}
 $$
 
 I need this format to try Gradient method
