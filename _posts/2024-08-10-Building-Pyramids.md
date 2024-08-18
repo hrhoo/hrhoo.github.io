@@ -238,7 +238,7 @@ $$
 $$
 
 $$
-\frac{d}{dx} \text{Loss Function} = 2 \cdot (\frac{4}{3}x^3 + 4x^2 + \frac{11}{3}x + 1 - y) \cdot (4x^2 + 8x + 11x + 1)
+\frac{d}{dx} \text{Loss Function} = 2 \cdot (\frac{4}{3}x^3 + 4x^2 + \frac{11}{3}x + 1 - y) \cdot (4x^2 + 8x + 11x)
 $$
 
 I noticed that it does not work well because of learning rate.
