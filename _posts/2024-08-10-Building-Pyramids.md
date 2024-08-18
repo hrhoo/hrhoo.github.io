@@ -228,7 +228,7 @@ However, the problem is that in this case, I am not given with the number of lay
 
 ||
 
-# Gradient descent
+### Gradient descent
 
 $$
 x_{n+1} = x_n - \eta \cdot \frac{d}{dx} \text{Loss Function}(x_n) \quad \text{where } \eta \text{ is the learning rate}
@@ -237,18 +237,18 @@ $$
 I need this format to try Gradient method
 
 $$
-\text{Loss Function} = (\frac{1}{3} \cdot (4x^3 + 12x^2 + 11x) + 1 - y)^2
+L{x} = (\frac{1}{3} \cdot (4x^3 + 12x^2 + 11x) + 1 - y)^2
 $$
 
 $$
-\frac{d}{dx} \text{Loss Function} = 2 \cdot (\frac{4}{3}x^3 + 4x^2 + \frac{11}{3}x + 1 - y) \cdot (4x^2 + 8x + 11x)
+\frac{d}{dx} L{x} = 2 \cdot (\frac{4}{3}x^3 + 4x^2 + \frac{11}{3}x + 1 - y) \cdot (4x^2 + 8x + 11x)
 $$
 
 I noticed that it does not work well because of learning rate.
 
 ||
 
-# Newton's method
+### Newton's method
 
 $$
 x_{n+1} = x_n - \frac{f(x_n)}{f'(x_n)}
