@@ -246,6 +246,8 @@ $$
 
 I noticed that it does not work well because of learning rate.
 
+||
+
 # Newton's method
 
 $$
