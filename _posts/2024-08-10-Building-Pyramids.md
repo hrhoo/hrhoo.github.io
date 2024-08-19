@@ -291,6 +291,20 @@ $$
 test
 ```
 
+{% highlight c++ linenos %}
+code code code
+{% endhighlight %}
+
+<pre class="highlight">
+  <code>
+    print("test")
+  </code>
+</pre>
+
+<code>
+    print("test")
+</code>
+
 {% details Click here to Simple code %}
 
 ```c++
