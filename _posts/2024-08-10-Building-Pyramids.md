@@ -2,7 +2,7 @@
 layout: distill
 title: Building Pyramids - kattis
 description: Attemp to mathematically approach to the question
-tags: math, coding interview, c++
+tags: math, coding interview, c++, cal, ML
 giscus_comments: false
 date: 2024-08-10
 featured: true
