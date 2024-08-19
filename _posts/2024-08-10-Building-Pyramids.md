@@ -285,7 +285,7 @@ $$
 
 {% details Click here to Simple code %}
 
-```python
+```c++
 #include <iostream>
 int main()
 {
@@ -319,7 +319,7 @@ int main()
 
 {% details Click here to Newton's method code %}
 
-```python
+```c++
 #include <iostream>
 #include <cmath>
 using namespace std;
