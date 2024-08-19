@@ -260,10 +260,12 @@ f(x_n) = \frac{4}{3}x^3 + 4x^2 + \frac{11}{3}x + 1 - y \quad \text{where y is gi
 f'(x_n) = 4x^2 + 8x + 11x
 $$
 
-
 $$
 x_{n+1} = x_n - \frac{\frac{4}{3}x^3 + 4x^2 + \frac{11}{3}x + 1 - y}{4x^2 + 8x + 11x}
 $$
+
+
+
 
 
 
@@ -279,7 +281,7 @@ $$
 
 ## Code
 
-{% details Click here to see code %}
+{% details Click here to Simple code %}
 
 ```python
 #include <iostream>
@@ -309,6 +311,13 @@ int main()
   std::cout << layer << std::endl;
   return 0;
 }
+```
+
+{% enddetails %}
+
+{% details Click here to Newton's method code %}
+
+```python
 ```
 
 {% enddetails %}
