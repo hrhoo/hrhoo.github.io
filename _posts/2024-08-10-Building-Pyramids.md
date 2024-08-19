@@ -283,31 +283,14 @@ $$
 
 ## Code
 
-```c++
-#include <iostream>
-```
 
-```
-test
-```
 
-{% highlight c++ linenos %}
-code code code
-{% endhighlight %}
 
-<pre class="highlight">
-  <code>
-    print("test")
-  </code>
-</pre>
-
-<code>
-    print("test")
-</code>
 
 {% details Click here to Simple code %}
 
-```c++
+<!-- ```c++ -->
+{% highlight c++ linenos %}
 #include <iostream>
 int main()
 {
@@ -335,7 +318,8 @@ int main()
   std::cout << layer << std::endl;
   return 0;
 }
-```
+{% endhighlight %}
+<!-- ``` -->
 
 {% enddetails %}
 
