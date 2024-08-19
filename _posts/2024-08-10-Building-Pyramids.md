@@ -283,6 +283,12 @@ $$
 
 ## Code
 
+Hello world test
+
+```c
+      printf("Hello, World!");
+```
+
 {% details Click here to Simple code %}
 
 ```c++
@@ -341,7 +347,6 @@ int main() {
         // i++;
     }
 
-    
     double nearest_integer = round(x);
     // Define a tolerance for when to floor
     if (abs(x - nearest_integer) >= 0.0001) {
