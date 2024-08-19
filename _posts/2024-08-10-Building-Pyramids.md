@@ -254,6 +254,18 @@ $$
 x_{n+1} = x_n - \frac{f(x_n)}{f'(x_n)}
 $$
 
+$$
+f(x_n) = \frac{4}{3}x^3 + 4x^2 + \frac{11}{3}x + 1 - y \quad \text{where y is given in the question}
+
+f'(x_n) = 4x^2 + 8x + 11x
+$$
+
+
+$$
+x_{n+1} = x_n - \frac{\frac{4}{3}x^3 + 4x^2 + \frac{11}{3}x + 1 - y}{4x^2 + 8x + 11x}
+$$
+
+
 
 <!-- {% details Click here to example %}
 
