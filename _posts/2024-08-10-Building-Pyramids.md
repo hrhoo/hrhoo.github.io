@@ -245,11 +245,12 @@ $$
 $$
 
 > However, I noticed that it does not work well because of learning rate...
-> Let's try Newton's method
 
 ||
 
 ### Newton's method
+
+Newton's method is similar to Secent line method, but Newton's method requires deriviate
 
 $$
 x_{n+1} = x_n - \frac{f(x_n)}{f'(x_n)}
@@ -271,7 +272,7 @@ For this method, I need to guess a good initial x value with the given y.
 
 I can start with $x_0 = sqrt(sqrt(y))$ , which gives me the number very close to the x value I am trying to find. 
 
-
+Iterate the equation until the fraction becomes close to $0$.
 
 <!-- {% details Click here to example %}
 
@@ -322,6 +323,36 @@ int main()
 {% details Click here to Newton's method code %}
 
 ```python
+#include <iostream>
+#include <cmath>
+using namespace std;
+int main() {
+
+    int y;
+    std::cin >> y;
+    float x = sqrt(sqrt(y));
+
+    // define f(x)
+    double f = (4.0/3.0)*pow(x, 3) + 4*pow(x, 2) + (11.0/3.0)*x + 1.0 - y;
+    double f_dx;
+
+    // int i = 0;
+    while (abs(f) > 0.0001) {
+        f = (4.0 / 3.0) * pow(x, 3) + 4.0 * pow(x, 2) + (11.0 / 3.0) * x + 1.0 - y;
+        f_dx = 4.0 * pow(x, 2) + 8.0 * x - (11.0 / 3.0);
+        x = x - f / f_dx;
+        // i++;
+    }
+
+    
+    double nearest_integer = round(x);
+    // Define a tolerance for when to floor
+    if (abs(x - nearest_integer) >= 0.0001) {
+        x = floor(x);
+    }
+    cout << x + 1 << endl;
+    return 0;
+}
 ```
 
 {% enddetails %}
