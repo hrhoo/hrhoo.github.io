@@ -283,6 +283,14 @@ $$
 
 ## Code
 
+```c++
+#include <iostream>
+```
+
+```
+test
+```
+
 {% details Click here to Simple code %}
 
 ```c++
