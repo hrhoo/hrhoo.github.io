@@ -267,8 +267,9 @@ $$
 x_{n+1} = x_n - \frac{\frac{4}{3}x^3 + 4x^2 + \frac{11}{3}x + 1 - y}{4x^2 + 8x + 11x}
 $$
 
+For this method, I need to guess a good initial x value with the given y.
 
-
+I can start with sqrt(sqrt(y)) = x_0, which gives me the number very close to the x value I am trying to find. 
 
 
 
