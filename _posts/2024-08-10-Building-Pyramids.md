@@ -267,7 +267,7 @@ $$
 
 For this method, I need to guess a good initial x value with the given y.
 
-I can start with $$x_0 = \sqrt\sqrt(y)$$, which gives me the number very close to the x value I am trying to find. 
+I can start with $$x_0 = \sqrt(\sqrt(y))$$, which gives me the number very close to the x value I am trying to find. 
 
 Iterate the equation until the fraction becomes close to $$0$$.
 
