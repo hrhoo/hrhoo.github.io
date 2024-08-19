@@ -73,9 +73,6 @@ _styles: >
 #   font-size: 16px;
 # }
 ---
-
-This is still under construction ::smile::
-
 ## Question
 
 <div class="row mt-3">
