@@ -234,7 +234,7 @@ $$
 x_{n+1} = x_n - \eta \cdot \frac{d}{dx} \text{Loss Function}(x_n) \quad \text{where } \eta \text{ is the learning rate}
 $$
 
-I need this format to try Gradient method
+Define the loss function which I would like to minimize
 
 $$
 L(x) = (\frac{1}{3} \cdot (4x^3 + 12x^2 + 11x) + 1 - y)^2
@@ -244,7 +244,8 @@ $$
 \frac{d}{dx} L(x) = 2 \cdot (\frac{4}{3}x^3 + 4x^2 + \frac{11}{3}x + 1 - y) \cdot (4x^2 + 8x + 11x)
 $$
 
-I noticed that it does not work well because of learning rate.
+> However, I noticed that it does not work well because of learning rate...
+> Let's try Newton's method
 
 ||
 
