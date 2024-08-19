@@ -283,12 +283,6 @@ $$
 
 ## Code
 
-Hello world test
-
-```c
-      printf("Hello, World!");
-```
-
 {% details Click here to Simple code %}
 
 ```c++
