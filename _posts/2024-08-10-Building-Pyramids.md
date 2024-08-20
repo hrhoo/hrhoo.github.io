@@ -31,32 +31,32 @@ thumbnail: assets/img/pyramids.png
 #   - we may want to automate TOC generation in the future using
 #     jekyll-toc plugin (https://github.com/toshimaru/jekyll-toc).
 toc:
-    - name: Question
-      # if a section has subsections, you can add them as follows:
-      # subsections:
-      #   - name: Example Child Subsection 1
-      #   - name: Example Child Subsection 2
-    - name: Mathematical Approach
-    - name: Code
+  - name: Question
+    # if a section has subsections, you can add them as follows:
+    # subsections:
+    #   - name: Example Child Subsection 1
+    #   - name: Example Child Subsection 2
+  - name: Mathematical Approach
+  - name: Code
 
-    # - name: Footnotes
-    # - name: Code Blocks
-    # - name: Interactive Plots
-    # - name: Layouts
-    # - name: Other Typography?
+  # - name: Footnotes
+  # - name: Code Blocks
+  # - name: Interactive Plots
+  # - name: Layouts
+  # - name: Other Typography?
 
 # Below is an example of injecting additional post-specific styles.
 # If you use this post as a template, delete this _styles block.
 _styles: >
-    .example {
-          padding: 10px;
-          margin-top: 10px;
-      }
-    .formula {
-          font-size: 1.2em;
-          font-weight: bold;
-          color: #007BFF;
-      }
+  .example {
+        padding: 10px;
+        margin-top: 10px;
+    }
+  .formula {
+        font-size: 1.2em;
+        font-weight: bold;
+        color: #007BFF;
+    }
 
 # .fake-img {
 #   background: #bbb;
@@ -73,6 +73,7 @@ _styles: >
 #   font-size: 16px;
 # }
 ---
+
 ## Question
 
 <div class="row mt-3">
@@ -188,7 +189,7 @@ $$
 \sum_{i=0}^n\left(1+8\cdot \left(\sum_{j=0}^i j\:\right)\right)
 $$
 
-According to $$ \sum_{k=1}^n k = 1 + 2 + 3 + \dots + n = \frac{k \cdot (k+1)}{2} $$
+According to $$ \sum\_{k=1}^n k = 1 + 2 + 3 + \dots + n = \frac{k \cdot (k+1)}{2} $$
 
 $$
 = \sum_{i=0}^n\left(1 + 8 \cdot \left(\frac{i \cdot (i+1)}{2}\right)\right)
@@ -200,7 +201,7 @@ $$
 = \sum_{i=0}^n\left(1\right) + 4 \cdot \sum_{i=0}^n\left(i^2\right) + 4 \cdot \sum_{i=0}^n\left(i\right)
 $$
 
-According to $$ \sum_{k=1}^n k^2 = 1^2 + 2^2 + 3^2 + \dots + n^2 = \frac{n \cdot(n + 1)(2n + 1)}{6} $$
+According to $$ \sum\_{k=1}^n k^2 = 1^2 + 2^2 + 3^2 + \dots + n^2 = \frac{n \cdot(n + 1)(2n + 1)}{6} $$
 
 $$
 = n + 1 + 4 \cdot \frac{n \cdot(n + 1)(2n + 1)}{6} + 4 \cdot \frac{n \cdot (n + 1)}{2}
@@ -267,7 +268,7 @@ $$
 
 For this method, I need to guess a good initial x value with the given y.
 
-I can start with $$x_0 = \sqrt(\sqrt(y))$$, which gives me the number very close to the x value I am trying to find. 
+I can start with $$x_0 = \sqrt(\sqrt(y))$$, which gives me the number very close to the x value I am trying to find.
 
 Iterate the equation until the fraction becomes close to $$0$$.
 
@@ -282,10 +283,6 @@ $$
 ---
 
 ## Code
-
-
-
-
 
 {% details Click here to Simple code %}
 
