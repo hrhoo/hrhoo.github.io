@@ -1,0 +1,23 @@
+github_users:
+<<<<<<< HEAD
+  - hrhoo
+repo_description_lines_max: 2
+
+github_repos:
+  - liamhouston/Shadows-of-the-Unknown
+  - hrhoo/dq_location
+=======
+  - torvalds
+  - alshedivat
+
+repo_description_lines_max: 2
+
+github_repos:
+  - alshedivat/al-folio
+  - jekyll/jekyll
+  - twbs/bootstrap
+  - jquery/jquery
+  - FortAwesome/Font-Awesome
+  - mathjax/MathJax
+  - jpswalsh/academicons
+>>>>>>> 930a319fadedfbae9ef8914f89a5b5f0897a9ac7
