@@ -2493,6 +2493,7 @@ d-citation-list .references .title {
     }
   }
 
+<<<<<<< HEAD
   // var prism = createCommonjsModule(function (module) {
   //   /* **********************************************
   //      Begin prism-core.js

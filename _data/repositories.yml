@@ -3,4 +3,7 @@ github_users:
 
 github_repos:
   - liamhouston/Shadows-of-the-Unknown
+<<<<<<< HEAD
   - hrhoo/dq_location
+=======
+>>>>>>> parent of 930a319 (chore(template): merge template changes :up: (#7))
