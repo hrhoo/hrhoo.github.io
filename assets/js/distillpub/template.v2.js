@@ -2493,7 +2493,7 @@ d-citation-list .references .title {
     }
   }
 
-<<<<<<< HEAD
+
   // var prism = createCommonjsModule(function (module) {
   //   /* **********************************************
   //      Begin prism-core.js
@@ -4565,7 +4565,7 @@ d-citation-list .references .title {
   //     codeTag.innerHTML = prism.highlight(content, language);
   //   }
   // }
-=======
+
   var prism = createCommonjsModule(function (module) {
     /* **********************************************
        Begin prism-core.js
@@ -6637,7 +6637,6 @@ ${css}
       codeTag.innerHTML = prism.highlight(content, language);
     }
   }
->>>>>>> parent of 930a319 (chore(template): merge template changes :up: (#7))
 
   // Copyright 2018 The Distill Template Authors
 
