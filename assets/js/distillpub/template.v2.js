@@ -17,8 +17,29 @@
   // See the License for the specific language governing permissions and
   // limitations under the License.
 
-  const days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
-  const months = ["Jan.", "Feb.", "March", "April", "May", "June", "July", "Aug.", "Sept.", "Oct.", "Nov.", "Dec."];
+  const days = [
+    "Sunday",
+    "Monday",
+    "Tuesday",
+    "Wednesday",
+    "Thursday",
+    "Friday",
+    "Saturday",
+  ];
+  const months = [
+    "Jan.",
+    "Feb.",
+    "March",
+    "April",
+    "May",
+    "June",
+    "July",
+    "Aug.",
+    "Sept.",
+    "Oct.",
+    "Nov.",
+    "Dec.",
+  ];
   const zeroPad = (n) => (n < 10 ? "0" + n : n);
 
   const RFC = function (date) {
@@ -35,7 +56,7 @@
   const objectFromMap = function (map) {
     const object = Array.from(map).reduce(
       (object, [key, value]) => Object.assign(object, { [key]: value }), // Be careful! Maps can have non-String keys; object literals can't.
-      {}
+      {},
     );
     return object;
   };
@@ -94,11 +115,15 @@
       } else if (source.publishedDate.constructor === String) {
         target.publishedDate = new Date(source.publishedDate);
       } else {
-        console.error("Don't know what to do with published date: " + source.publishedDate);
+        console.error(
+          "Don't know what to do with published date: " + source.publishedDate,
+        );
       }
     }
     target.description = source.description;
-    target.authors = source.authors.map((authorObject) => new Author(authorObject));
+    target.authors = source.authors.map(
+      (authorObject) => new Author(authorObject),
+    );
     target.katex = source.katex;
     target.password = source.password;
     if (source.doi) {
@@ -260,7 +285,9 @@
     get volume() {
       const volume = this.publishedYear - 2015;
       if (volume < 1) {
-        throw new Error("Invalid publish date detected during computing volume");
+        throw new Error(
+          "Invalid publish date detected during computing volume",
+        );
       }
       return volume;
     }
@@ -305,7 +332,7 @@
         this.citations.map((citationKey) => {
           const entry = this.bibliography.get(citationKey);
           return [citationKey, entry];
-        })
+        }),
       );
     }
 
@@ -403,7 +430,9 @@
       }
 
       renderContent() {
-        console.error(`Your class ${this.constructor.name} must provide a custom renderContent() method!`);
+        console.error(
+          `Your class ${this.constructor.name} must provide a custom renderContent() method!`,
+        );
       }
     }; // end class
   }; // end mixin function
@@ -514,7 +543,10 @@
     while (index < text.length) {
       const character = text[index];
 
-      if (braceLevel <= 0 && text.slice(index, index + delimLength) === delimiter) {
+      if (
+        braceLevel <= 0 &&
+        text.slice(index, index + delimLength) === delimiter
+      ) {
         return index;
       } else if (character === "\\") {
         index++;
@@ -530,7 +562,12 @@
     return -1;
   };
 
-  const splitAtDelimiters = function (startData, leftDelim, rightDelim, display) {
+  const splitAtDelimiters = function (
+    startData,
+    leftDelim,
+    rightDelim,
+    display,
+  ) {
     const finalData = [];
 
     for (let i = 0; i < startData.length; i++) {
@@ -566,7 +603,11 @@
 
             currIndex = nextIndex;
           } else {
-            nextIndex = findEndOfMath(rightDelim, text, currIndex + leftDelim.length);
+            nextIndex = findEndOfMath(
+              rightDelim,
+              text,
+              currIndex + leftDelim.length,
+            );
             if (nextIndex === -1) {
               break;
             }
@@ -600,7 +641,12 @@
     let data = [{ type: "text", data: text }];
     for (let i = 0; i < delimiters.length; i++) {
       const delimiter = delimiters[i];
-      data = splitAtDelimiters(data, delimiter.left, delimiter.right, delimiter.display || false);
+      data = splitAtDelimiters(
+        data,
+        delimiter.left,
+        delimiter.right,
+        delimiter.display || false,
+      );
     }
     return data;
   };
@@ -630,7 +676,10 @@
           if (!(e instanceof katex.ParseError)) {
             throw e;
           }
-          optionsCopy.errorCallback("KaTeX auto-render: Failed to parse `" + data[i].data + "` with ", e);
+          optionsCopy.errorCallback(
+            "KaTeX auto-render: Failed to parse `" + data[i].data + "` with ",
+            e,
+          );
           fragment.appendChild(document.createTextNode(data[i].rawData));
           continue;
         }
@@ -654,7 +703,9 @@
         }
       } else if (childNode.nodeType === 1) {
         // Element node
-        const shouldRender = optionsCopy.ignoredTags.indexOf(childNode.nodeName.toLowerCase()) === -1;
+        const shouldRender =
+          optionsCopy.ignoredTags.indexOf(childNode.nodeName.toLowerCase()) ===
+          -1;
 
         if (shouldRender) {
           renderElem(childNode, optionsCopy);
@@ -673,7 +724,15 @@
       // {left: '$', right: '$', display: false},
     ],
 
-    ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code", "svg"],
+    ignoredTags: [
+      "script",
+      "noscript",
+      "style",
+      "textarea",
+      "pre",
+      "code",
+      "svg",
+    ],
 
     errorCallback: function (msg, err) {
       console.error(msg, err);
@@ -686,8 +745,12 @@
     }
 
     const optionsCopy = Object.assign({}, defaultAutoRenderOptions, options);
-    const delimiterStrings = optionsCopy.delimiters.flatMap((d) => [d.left, d.right]);
-    const mightHaveMath = (text) => delimiterStrings.some((d) => text.indexOf(d) !== -1);
+    const delimiterStrings = optionsCopy.delimiters.flatMap((d) => [
+      d.left,
+      d.right,
+    ]);
+    const mightHaveMath = (text) =>
+      delimiterStrings.some((d) => text.indexOf(d) !== -1);
     optionsCopy.mightHaveMath = mightHaveMath;
     renderElem(elem, optionsCopy);
   };
@@ -695,7 +758,8 @@
   // Copyright 2018 The Distill Template Authors
 
   const katexJSURL = "https://distill.pub/third-party/katex/katex.min.js";
-  const katexCSSTag = '<link rel="stylesheet" href="https://distill.pub/third-party/katex/katex.min.css" crossorigin="anonymous">';
+  const katexCSSTag =
+    '<link rel="stylesheet" href="https://distill.pub/third-party/katex/katex.min.css" crossorigin="anonymous">';
 
   const T = Template(
     "d-math",
@@ -715,7 +779,7 @@ ${katexCSSTag}
 ${math}
 </style>
 <span id='katex-container'></span>
-`
+`,
   );
 
   // DMath, not Math, because that would conflict with the JS built-in
@@ -808,7 +872,8 @@ ${math}
     const citations = new Set();
     const citeTags = dom.querySelectorAll("d-cite");
     for (const tag of citeTags) {
-      const keyString = tag.getAttribute("key") || tag.getAttribute("bibtex-key");
+      const keyString =
+        tag.getAttribute("key") || tag.getAttribute("bibtex-key");
       const keys = keyString.split(",").map((k) => k.trim());
       for (const key of keys) {
         citations.add(key);
@@ -841,7 +906,11 @@ ${math}
           .map((s) => s.trim()[0]);
         initials = initials.join(".") + ".";
       }
-      return template.replace("${F}", firsts).replace("${L}", last).replace("${I}", initials).trim(); // in case one of first or last was empty
+      return template
+        .replace("${F}", firsts)
+        .replace("${L}", last)
+        .replace("${I}", initials)
+        .trim(); // in case one of first or last was empty
     });
     if (names.length > 1) {
       var str = name_strings.slice(0, names.length - 1).join(sep);
@@ -944,7 +1013,12 @@ ${math}
       cite += "<br>";
 
       var a_str = author_string(ent, "${I} ${L}", ", ") + ".";
-      var v_str = venue_string(ent).trim() + " " + ent.year + ". " + doi_string(ent, true);
+      var v_str =
+        venue_string(ent).trim() +
+        " " +
+        ent.year +
+        ". " +
+        doi_string(ent, true);
 
       if ((a_str + v_str).length < Math.min(40, ent.title.length)) {
         cite += a_str + " " + v_str;
@@ -985,7 +1059,7 @@ ${math}
       if (!hasOldStyle) continue;
       if (hasNewStyle) {
         console.warn(
-          `Author ${author.author} has both old-style ("affiliation" & "affiliationURL") and new style ("affiliations") affiliation information!`
+          `Author ${author.author} has both old-style ("affiliation" & "affiliationURL") and new style ("affiliations") affiliation information!`,
         );
       } else {
         let newAffiliation = {
@@ -1007,11 +1081,13 @@ ${math}
         const parsed = JSON.parse(content);
         return _moveLegacyAffiliationFormatIntoArray(parsed);
       } else {
-        console.error("Distill only supports JSON frontmatter tags anymore; no more YAML.");
+        console.error(
+          "Distill only supports JSON frontmatter tags anymore; no more YAML.",
+        );
       }
     } else {
       console.error(
-        "You added a frontmatter tag but did not provide a script tag with front matter data in it. Please take a look at our templates."
+        "You added a frontmatter tag but did not provide a script tag with front matter data in it. Please take a look at our templates.",
       );
     }
     return {};
@@ -1032,7 +1108,10 @@ ${math}
       };
       const observer = new MutationObserver((entries) => {
         for (const entry of entries) {
-          if (entry.target.nodeName === "SCRIPT" || entry.type === "characterData") {
+          if (
+            entry.target.nodeName === "SCRIPT" ||
+            entry.type === "characterData"
+          ) {
             const data = parseFrontmatter(this);
             this.notify(data);
           }
@@ -1077,7 +1156,9 @@ ${math}
 
     // If we don't have an article tag, something weird is going on—giving up.
     if (!article) {
-      console.warn("No d-article tag found; skipping adding optional components!");
+      console.warn(
+        "No d-article tag found; skipping adding optional components!",
+      );
       return;
     }
 
@@ -1087,7 +1168,9 @@ ${math}
         byline = dom.createElement("d-byline");
         // body.insertBefore(byline, article);
       } else {
-        console.warn("No authors found in front matter; please add them before submission!");
+        console.warn(
+          "No authors found in front matter; please add them before submission!",
+        );
       }
     }
 
@@ -1108,7 +1191,8 @@ ${math}
     let interstitial = body.querySelector("d-interstitial");
     if (hasPassword && !interstitial) {
       const inBrowser = typeof window !== "undefined";
-      const onLocalhost = inBrowser && window.location.hostname.includes("localhost");
+      const onLocalhost =
+        inBrowser && window.location.hostname.includes("localhost");
       if (!inBrowser || !onLocalhost) {
         interstitial = dom.createElement("d-interstitial");
         interstitial.password = data.password;
@@ -1154,14 +1238,18 @@ ${math}
         // ensure we have citations
         if (!frontMatter.citationsCollected) {
           // console.debug('onCiteKeyCreated, but unresolved dependency ("citations"). Enqueing.');
-          Controller.waitingOn.citations.push(() => Controller.listeners.onCiteKeyCreated(event));
+          Controller.waitingOn.citations.push(() =>
+            Controller.listeners.onCiteKeyCreated(event),
+          );
           return;
         }
 
         // ensure we have a loaded bibliography
         if (!frontMatter.bibliographyParsed) {
           // console.debug('onCiteKeyCreated, but unresolved dependency ("bibliography"). Enqueing.');
-          Controller.waitingOn.bibliography.push(() => Controller.listeners.onCiteKeyCreated(event));
+          Controller.waitingOn.bibliography.push(() =>
+            Controller.listeners.onCiteKeyCreated(event),
+          );
           return;
         }
 
@@ -1186,7 +1274,7 @@ ${math}
         const bibliographyEntries = new Map(
           frontMatter.citations.map((citationKey) => {
             return [citationKey, frontMatter.bibliography.get(citationKey)];
-          })
+          }),
         );
         citationListTag.citations = bibliographyEntries;
 
@@ -1233,7 +1321,7 @@ ${math}
           const entries = new Map(
             frontMatter.citations.map((citationKey) => {
               return [citationKey, frontMatter.bibliography.get(citationKey)];
-            })
+            }),
           );
           citationListTag.citations = entries;
         }
@@ -1284,10 +1372,16 @@ ${math}
 
       DOMContentLoaded() {
         if (Controller.loaded) {
-          console.warn("Controller received DOMContentLoaded but was already loaded!");
+          console.warn(
+            "Controller received DOMContentLoaded but was already loaded!",
+          );
           return;
         } else if (!domContentLoaded()) {
-          console.warn("Controller received DOMContentLoaded at document.readyState: " + document.readyState + "!");
+          console.warn(
+            "Controller received DOMContentLoaded at document.readyState: " +
+              document.readyState +
+              "!",
+          );
           return;
         } else {
           Controller.loaded = true;
@@ -1406,7 +1500,10 @@ ${math}
     {
       name: "IntersectionObserver",
       support: function () {
-        return "IntersectionObserver" in window && "IntersectionObserverEntry" in window;
+        return (
+          "IntersectionObserver" in window &&
+          "IntersectionObserverEntry" in window
+        );
       },
       url: "https://distill.pub/third-party/polyfills/intersection-observer.js",
     },
@@ -1421,10 +1518,14 @@ ${math}
       // Define an intermediate callback that checks if all is loaded.
       const polyfillLoaded = function (polyfill) {
         polyfill.loaded = true;
-        console.debug("Runlevel 0: Polyfill has finished loading: " + polyfill.name);
+        console.debug(
+          "Runlevel 0: Polyfill has finished loading: " + polyfill.name,
+        );
         // console.debug(window[polyfill.name]);
         if (Polyfills.neededPolyfills.every((poly) => poly.loaded)) {
-          console.debug("Runlevel 0: All required polyfills have finished loading.");
+          console.debug(
+            "Runlevel 0: All required polyfills have finished loading.",
+          );
           console.debug("Runlevel 0->1.");
           window.distillRunlevel = 1;
           callback();
@@ -1438,7 +1539,9 @@ ${math}
 
     static get neededPolyfills() {
       if (!Polyfills._neededPolyfills) {
-        Polyfills._neededPolyfills = polyfills.filter((poly) => !poly.support());
+        Polyfills._neededPolyfills = polyfills.filter(
+          (poly) => !poly.support(),
+        );
       }
       return Polyfills._neededPolyfills;
     }
@@ -1500,7 +1603,7 @@ ${math}
 </style>
 
 <slot></slot>
-`
+`,
   );
 
   class Abstract extends T$1(HTMLElement) {}
@@ -1569,7 +1672,7 @@ d-appendix > distill-appendix {
 </style>
 
 `,
-    false
+    false,
   );
 
   class Appendix extends T$2(HTMLElement) {}
@@ -1612,7 +1715,7 @@ d-appendix > distill-appendix {
                   if (!isOnlyWhitespace.test(text)) {
                     console.warn(
                       "Use of unwrapped text in distill articles is discouraged as it breaks layout! Please wrap any text in a <span> or <p> tag. We found the following text: " +
-                        text
+                        text,
                     );
                     const wrapper = document.createElement("span");
                     wrapper.innerHTML = addedNode.nodeValue;
@@ -1640,7 +1743,9 @@ d-appendix > distill-appendix {
             : {};
 
   function createCommonjsModule(fn, module) {
-    return (module = { exports: {} }), fn(module, module.exports), module.exports;
+    return (
+      (module = { exports: {} }), fn(module, module.exports), module.exports
+    );
   }
 
   var bibtexParse = createCommonjsModule(function (module, exports) {
@@ -1669,7 +1774,20 @@ d-appendix > distill-appendix {
     //value_braces -> '{' .*? '"'; // not quite
     (function (exports) {
       function BibtexParser() {
-        this.months = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
+        this.months = [
+          "jan",
+          "feb",
+          "mar",
+          "apr",
+          "may",
+          "jun",
+          "jul",
+          "aug",
+          "sep",
+          "oct",
+          "nov",
+          "dec",
+        ];
         this.notKey = [",", "{", "}", " ", "="];
         this.pos = 0;
         this.input = "";
@@ -1690,18 +1808,25 @@ d-appendix > distill-appendix {
         };
 
         this.match = function (s, canCommentOut) {
-          if (canCommentOut == undefined || canCommentOut == null) canCommentOut = true;
+          if (canCommentOut == undefined || canCommentOut == null)
+            canCommentOut = true;
           this.skipWhitespace(canCommentOut);
           if (this.input.substring(this.pos, this.pos + s.length) == s) {
             this.pos += s.length;
           } else {
-            throw "Token mismatch, expected " + s + ", found " + this.input.substring(this.pos);
+            throw (
+              "Token mismatch, expected " +
+              s +
+              ", found " +
+              this.input.substring(this.pos)
+            );
           }
           this.skipWhitespace(canCommentOut);
         };
 
         this.tryMatch = function (s, canCommentOut) {
-          if (canCommentOut == undefined || canCommentOut == null) canCommentOut = true;
+          if (canCommentOut == undefined || canCommentOut == null)
+            canCommentOut = true;
           this.skipWhitespace(canCommentOut);
           if (this.input.substring(this.pos, this.pos + s.length) == s) {
             return true;
@@ -1754,7 +1879,8 @@ d-appendix > distill-appendix {
                 throw "Unterminated value";
               }
             }
-            if (this.input[this.pos] == "\\" && escaped == false) escaped = true;
+            if (this.input[this.pos] == "\\" && escaped == false)
+              escaped = true;
             else escaped = false;
             this.pos++;
           }
@@ -1789,7 +1915,8 @@ d-appendix > distill-appendix {
                 throw "Unterminated value:" + this.input.substring(start);
               }
             }
-            if (this.input[this.pos] == "\\" && escaped == false) escaped = true;
+            if (this.input[this.pos] == "\\" && escaped == false)
+              escaped = true;
             else escaped = false;
             this.pos++;
           }
@@ -1804,8 +1931,15 @@ d-appendix > distill-appendix {
           } else {
             var k = this.key();
             if (k.match("^[0-9]+$")) return k;
-            else if (this.months.indexOf(k.toLowerCase()) >= 0) return k.toLowerCase();
-            else throw "Value expected:" + this.input.substring(start) + " for key: " + k;
+            else if (this.months.indexOf(k.toLowerCase()) >= 0)
+              return k.toLowerCase();
+            else
+              throw (
+                "Value expected:" +
+                this.input.substring(start) +
+                " for key: " +
+                k
+              );
           }
         };
 
@@ -1841,7 +1975,10 @@ d-appendix > distill-appendix {
             var val = this.value();
             return [key, val];
           } else {
-            throw "... = value expected, equals sign missing:" + this.input.substring(this.pos);
+            throw (
+              "... = value expected, equals sign missing:" +
+              this.input.substring(this.pos)
+            );
           }
         };
 
@@ -1994,7 +2131,10 @@ d-appendix > distill-appendix {
       };
       const observer = new MutationObserver((entries) => {
         for (const entry of entries) {
-          if (entry.target.nodeName === "SCRIPT" || entry.type === "characterData") {
+          if (
+            entry.target.nodeName === "SCRIPT" ||
+            entry.type === "characterData"
+          ) {
             this.parseIfPossible();
           }
         }
@@ -2022,7 +2162,9 @@ d-appendix > distill-appendix {
         const bibliography = new Map(JSON.parse(scriptTag.textContent));
         this.notify(bibliography);
       } else {
-        console.warn("Unsupported bibliography script tag type: " + scriptTag.type);
+        console.warn(
+          "Unsupported bibliography script tag type: " + scriptTag.type,
+        );
       }
     }
 
@@ -2046,7 +2188,8 @@ d-appendix > distill-appendix {
     attributeChangedCallback(name, oldValue, newValue) {
       var oReq = new XMLHttpRequest();
       oReq.onload = (e) => this.receivedBibtex(e);
-      oReq.onerror = () => console.warn(`Could not load Bibtex! (tried ${newValue})`);
+      oReq.onerror = () =>
+        console.warn(`Could not load Bibtex! (tried ${newValue})`);
       oReq.responseType = "text";
       oReq.open("GET", newValue, true);
       oReq.send();
@@ -2092,11 +2235,11 @@ d-appendix > distill-appendix {
           .map((affiliation) =>
             affiliation.url
               ? `<a class="affiliation" href="${affiliation.url}">${affiliation.name}</a>`
-              : `<span class="affiliation">${affiliation.name}</span>`
+              : `<span class="affiliation">${affiliation.name}</span>`,
           )
           .join(", ")}
         </p>
-      `
+      `,
         )
         .join("")}
     </div>
@@ -2182,7 +2325,7 @@ ul li:last-of-type {
 <div id="citation-" class="citation">
   <span class="citation-number"></span>
 </div>
-`
+`,
   );
 
   class Cite extends T$3(HTMLElement) {
@@ -2350,1908 +2493,2077 @@ d-citation-list .references .title {
     }
   }
 
-  var prism = createCommonjsModule(function (module) {
-    /* **********************************************
-       Begin prism-core.js
-  ********************************************** */
-
-    var _self =
-      typeof window !== "undefined"
-        ? window // if in browser
-        : typeof WorkerGlobalScope !== "undefined" && self instanceof WorkerGlobalScope
-          ? self // if in worker
-          : {}; // if in node js
-
-    /**
-     * Prism: Lightweight, robust, elegant syntax highlighting
-     * MIT license http://www.opensource.org/licenses/mit-license.php/
-     * @author Lea Verou http://lea.verou.me
-     */
-
-    var Prism = (function (_self) {
-      // Private helper vars
-      var lang = /\blang(?:uage)?-([\w-]+)\b/i;
-      var uniqueId = 0;
-
-      var _ = {
-        manual: _self.Prism && _self.Prism.manual,
-        disableWorkerMessageHandler: _self.Prism && _self.Prism.disableWorkerMessageHandler,
-        util: {
-          encode: function encode(tokens) {
-            if (tokens instanceof Token) {
-              return new Token(tokens.type, encode(tokens.content), tokens.alias);
-            } else if (Array.isArray(tokens)) {
-              return tokens.map(encode);
-            } else {
-              return tokens
-                .replace(/&/g, "&amp;")
-                .replace(/</g, "&lt;")
-                .replace(/\u00a0/g, " ");
-            }
-          },
-
-          type: function (o) {
-            return Object.prototype.toString.call(o).slice(8, -1);
-          },
-
-          objId: function (obj) {
-            if (!obj["__id"]) {
-              Object.defineProperty(obj, "__id", {
-                value: ++uniqueId,
-              });
-            }
-            return obj["__id"];
-          },
-
-          // Deep clone a language definition (e.g. to extend it)
-          clone: function deepClone(o, visited) {
-            var clone,
-              id,
-              type = _.util.type(o);
-            visited = visited || {};
-
-            switch (type) {
-              case "Object":
-                id = _.util.objId(o);
-                if (visited[id]) {
-                  return visited[id];
-                }
-                clone = {};
-                visited[id] = clone;
-
-                for (var key in o) {
-                  if (o.hasOwnProperty(key)) {
-                    clone[key] = deepClone(o[key], visited);
-                  }
-                }
-
-                return clone;
-
-              case "Array":
-                id = _.util.objId(o);
-                if (visited[id]) {
-                  return visited[id];
-                }
-                clone = [];
-                visited[id] = clone;
-
-                o.forEach(function (v, i) {
-                  clone[i] = deepClone(v, visited);
-                });
-
-                return clone;
-
-              default:
-                return o;
-            }
-          },
-
-          /**
-           * Returns the Prism language of the given element set by a `language-xxxx` or `lang-xxxx` class.
-           *
-           * If no language is set for the element or the element is `null` or `undefined`, `none` will be returned.
-           *
-           * @param {Element} element
-           * @returns {string}
-           */
-          getLanguage: function (element) {
-            while (element && !lang.test(element.className)) {
-              element = element.parentElement;
-            }
-            if (element) {
-              return (element.className.match(lang) || [, "none"])[1].toLowerCase();
-            }
-            return "none";
-          },
-
-          /**
-           * Returns the script element that is currently executing.
-           *
-           * This does __not__ work for line script element.
-           *
-           * @returns {HTMLScriptElement | null}
-           */
-          currentScript: function () {
-            if (typeof document === "undefined") {
-              return null;
-            }
-            if ("currentScript" in document) {
-              return document.currentScript;
-            }
-
-            // IE11 workaround
-            // we'll get the src of the current script by parsing IE11's error stack trace
-            // this will not work for inline scripts
-
-            try {
-              throw new Error();
-            } catch (err) {
-              // Get file src url from stack. Specifically works with the format of stack traces in IE.
-              // A stack will look like this:
-              //
-              // Error
-              //    at _.util.currentScript (http://localhost/components/prism-core.js:119:5)
-              //    at Global code (http://localhost/components/prism-core.js:606:1)
-
-              var src = (/at [^(\r\n]*\((.*):.+:.+\)$/i.exec(err.stack) || [])[1];
-              if (src) {
-                var scripts = document.getElementsByTagName("script");
-                for (var i in scripts) {
-                  if (scripts[i].src == src) {
-                    return scripts[i];
-                  }
-                }
-              }
-              return null;
-            }
-          },
-        },
-
-        languages: {
-          extend: function (id, redef) {
-            var lang = _.util.clone(_.languages[id]);
-
-            for (var key in redef) {
-              lang[key] = redef[key];
-            }
-
-            return lang;
-          },
-
-          /**
-           * Insert a token before another token in a language literal
-           * As this needs to recreate the object (we cannot actually insert before keys in object literals),
-           * we cannot just provide an object, we need an object and a key.
-           * @param inside The key (or language id) of the parent
-           * @param before The key to insert before.
-           * @param insert Object with the key/value pairs to insert
-           * @param root The object that contains `inside`. If equal to Prism.languages, it can be omitted.
-           */
-          insertBefore: function (inside, before, insert, root) {
-            root = root || _.languages;
-            var grammar = root[inside];
-            var ret = {};
-
-            for (var token in grammar) {
-              if (grammar.hasOwnProperty(token)) {
-                if (token == before) {
-                  for (var newToken in insert) {
-                    if (insert.hasOwnProperty(newToken)) {
-                      ret[newToken] = insert[newToken];
-                    }
-                  }
-                }
-
-                // Do not insert token which also occur in insert. See #1525
-                if (!insert.hasOwnProperty(token)) {
-                  ret[token] = grammar[token];
-                }
-              }
-            }
-
-            var old = root[inside];
-            root[inside] = ret;
-
-            // Update references in other language definitions
-            _.languages.DFS(_.languages, function (key, value) {
-              if (value === old && key != inside) {
-                this[key] = ret;
-              }
-            });
-
-            return ret;
-          },
-
-          // Traverse a language definition with Depth First Search
-          DFS: function DFS(o, callback, type, visited) {
-            visited = visited || {};
-
-            var objId = _.util.objId;
-
-            for (var i in o) {
-              if (o.hasOwnProperty(i)) {
-                callback.call(o, i, o[i], type || i);
-
-                var property = o[i],
-                  propertyType = _.util.type(property);
-
-                if (propertyType === "Object" && !visited[objId(property)]) {
-                  visited[objId(property)] = true;
-                  DFS(property, callback, null, visited);
-                } else if (propertyType === "Array" && !visited[objId(property)]) {
-                  visited[objId(property)] = true;
-                  DFS(property, callback, i, visited);
-                }
-              }
-            }
-          },
-        },
-        plugins: {},
-
-        highlightAll: function (async, callback) {
-          _.highlightAllUnder(document, async, callback);
-        },
-
-        highlightAllUnder: function (container, async, callback) {
-          var env = {
-            callback: callback,
-            container: container,
-            selector: 'code[class*="language-"], [class*="language-"] code, code[class*="lang-"], [class*="lang-"] code',
-          };
-
-          _.hooks.run("before-highlightall", env);
-
-          env.elements = Array.prototype.slice.apply(env.container.querySelectorAll(env.selector));
-
-          _.hooks.run("before-all-elements-highlight", env);
-
-          for (var i = 0, element; (element = env.elements[i++]); ) {
-            _.highlightElement(element, async === true, env.callback);
-          }
-        },
-
-        highlightElement: function (element, async, callback) {
-          // Find language
-          var language = _.util.getLanguage(element);
-          var grammar = _.languages[language];
-
-          // Set language on the element, if not present
-          element.className = element.className.replace(lang, "").replace(/\s+/g, " ") + " language-" + language;
-
-          // Set language on the parent, for styling
-          var parent = element.parentNode;
-          if (parent && parent.nodeName.toLowerCase() === "pre") {
-            parent.className = parent.className.replace(lang, "").replace(/\s+/g, " ") + " language-" + language;
-          }
-
-          var code = element.textContent;
-
-          var env = {
-            element: element,
-            language: language,
-            grammar: grammar,
-            code: code,
-          };
-
-          function insertHighlightedCode(highlightedCode) {
-            env.highlightedCode = highlightedCode;
-
-            _.hooks.run("before-insert", env);
-
-            env.element.innerHTML = env.highlightedCode;
-
-            _.hooks.run("after-highlight", env);
-            _.hooks.run("complete", env);
-            callback && callback.call(env.element);
-          }
-
-          _.hooks.run("before-sanity-check", env);
-
-          if (!env.code) {
-            _.hooks.run("complete", env);
-            callback && callback.call(env.element);
-            return;
-          }
-
-          _.hooks.run("before-highlight", env);
-
-          if (!env.grammar) {
-            insertHighlightedCode(_.util.encode(env.code));
-            return;
-          }
-
-          if (async && _self.Worker) {
-            var worker = new Worker(_.filename);
-
-            worker.onmessage = function (evt) {
-              insertHighlightedCode(evt.data);
-            };
-
-            worker.postMessage(
-              JSON.stringify({
-                language: env.language,
-                code: env.code,
-                immediateClose: true,
-              })
-            );
-          } else {
-            insertHighlightedCode(_.highlight(env.code, env.grammar, env.language));
-          }
-        },
-
-        highlight: function (text, grammar, language) {
-          var env = {
-            code: text,
-            grammar: grammar,
-            language: language,
-          };
-          _.hooks.run("before-tokenize", env);
-          env.tokens = _.tokenize(env.code, env.grammar);
-          _.hooks.run("after-tokenize", env);
-          return Token.stringify(_.util.encode(env.tokens), env.language);
-        },
-
-        tokenize: function (text, grammar) {
-          var rest = grammar.rest;
-          if (rest) {
-            for (var token in rest) {
-              grammar[token] = rest[token];
-            }
-
-            delete grammar.rest;
-          }
-
-          var tokenList = new LinkedList();
-          addAfter(tokenList, tokenList.head, text);
-
-          matchGrammar(text, tokenList, grammar, tokenList.head, 0);
-
-          return toArray(tokenList);
-        },
-
-        hooks: {
-          all: {},
-
-          add: function (name, callback) {
-            var hooks = _.hooks.all;
-
-            hooks[name] = hooks[name] || [];
-
-            hooks[name].push(callback);
-          },
-
-          run: function (name, env) {
-            var callbacks = _.hooks.all[name];
-
-            if (!callbacks || !callbacks.length) {
-              return;
-            }
-
-            for (var i = 0, callback; (callback = callbacks[i++]); ) {
-              callback(env);
-            }
-          },
-        },
-
-        Token: Token,
-      };
-
-      _self.Prism = _;
-
-      function Token(type, content, alias, matchedStr, greedy) {
-        this.type = type;
-        this.content = content;
-        this.alias = alias;
-        // Copy of the full string this token was created from
-        this.length = (matchedStr || "").length | 0;
-        this.greedy = !!greedy;
-      }
-
-      Token.stringify = function stringify(o, language) {
-        if (typeof o == "string") {
-          return o;
-        }
-        if (Array.isArray(o)) {
-          var s = "";
-          o.forEach(function (e) {
-            s += stringify(e, language);
-          });
-          return s;
-        }
-
-        var env = {
-          type: o.type,
-          content: stringify(o.content, language),
-          tag: "span",
-          classes: ["token", o.type],
-          attributes: {},
-          language: language,
-        };
-
-        var aliases = o.alias;
-        if (aliases) {
-          if (Array.isArray(aliases)) {
-            Array.prototype.push.apply(env.classes, aliases);
-          } else {
-            env.classes.push(aliases);
-          }
-        }
-
-        _.hooks.run("wrap", env);
-
-        var attributes = "";
-        for (var name in env.attributes) {
-          attributes += " " + name + '="' + (env.attributes[name] || "").replace(/"/g, "&quot;") + '"';
-        }
-
-        return "<" + env.tag + ' class="' + env.classes.join(" ") + '"' + attributes + ">" + env.content + "</" + env.tag + ">";
-      };
-
-      /**
-       * @param {string} text
-       * @param {LinkedList<string | Token>} tokenList
-       * @param {any} grammar
-       * @param {LinkedListNode<string | Token>} startNode
-       * @param {number} startPos
-       * @param {boolean} [oneshot=false]
-       * @param {string} [target]
-       */
-      function matchGrammar(text, tokenList, grammar, startNode, startPos, oneshot, target) {
-        for (var token in grammar) {
-          if (!grammar.hasOwnProperty(token) || !grammar[token]) {
-            continue;
-          }
-
-          var patterns = grammar[token];
-          patterns = Array.isArray(patterns) ? patterns : [patterns];
-
-          for (var j = 0; j < patterns.length; ++j) {
-            if (target && target == token + "," + j) {
-              return;
-            }
-
-            var pattern = patterns[j],
-              inside = pattern.inside,
-              lookbehind = !!pattern.lookbehind,
-              greedy = !!pattern.greedy,
-              lookbehindLength = 0,
-              alias = pattern.alias;
-
-            if (greedy && !pattern.pattern.global) {
-              // Without the global flag, lastIndex won't work
-              var flags = pattern.pattern.toString().match(/[imsuy]*$/)[0];
-              pattern.pattern = RegExp(pattern.pattern.source, flags + "g");
-            }
-
-            pattern = pattern.pattern || pattern;
-
-            for (
-              // iterate the token list and keep track of the current token/string position
-              var currentNode = startNode.next, pos = startPos;
-              currentNode !== tokenList.tail;
-              pos += currentNode.value.length, currentNode = currentNode.next
-            ) {
-              var str = currentNode.value;
-
-              if (tokenList.length > text.length) {
-                // Something went terribly wrong, ABORT, ABORT!
-                return;
-              }
-
-              if (str instanceof Token) {
-                continue;
-              }
-
-              var removeCount = 1; // this is the to parameter of removeBetween
-
-              if (greedy && currentNode != tokenList.tail.prev) {
-                pattern.lastIndex = pos;
-                var match = pattern.exec(text);
-                if (!match) {
-                  break;
-                }
-
-                var from = match.index + (lookbehind && match[1] ? match[1].length : 0);
-                var to = match.index + match[0].length;
-                var p = pos;
-
-                // find the node that contains the match
-                p += currentNode.value.length;
-                while (from >= p) {
-                  currentNode = currentNode.next;
-                  p += currentNode.value.length;
-                }
-                // adjust pos (and p)
-                p -= currentNode.value.length;
-                pos = p;
-
-                // the current node is a Token, then the match starts inside another Token, which is invalid
-                if (currentNode.value instanceof Token) {
-                  continue;
-                }
-
-                // find the last node which is affected by this match
-                for (var k = currentNode; k !== tokenList.tail && (p < to || (typeof k.value === "string" && !k.prev.value.greedy)); k = k.next) {
-                  removeCount++;
-                  p += k.value.length;
-                }
-                removeCount--;
-
-                // replace with the new match
-                str = text.slice(pos, p);
-                match.index -= pos;
-              } else {
-                pattern.lastIndex = 0;
-
-                var match = pattern.exec(str);
-              }
-
-              if (!match) {
-                if (oneshot) {
-                  break;
-                }
-
-                continue;
-              }
-
-              if (lookbehind) {
-                lookbehindLength = match[1] ? match[1].length : 0;
-              }
-
-              var from = match.index + lookbehindLength,
-                match = match[0].slice(lookbehindLength),
-                to = from + match.length,
-                before = str.slice(0, from),
-                after = str.slice(to);
-
-              var removeFrom = currentNode.prev;
-
-              if (before) {
-                removeFrom = addAfter(tokenList, removeFrom, before);
-                pos += before.length;
-              }
-
-              removeRange(tokenList, removeFrom, removeCount);
-
-              var wrapped = new Token(token, inside ? _.tokenize(match, inside) : match, alias, match, greedy);
-              currentNode = addAfter(tokenList, removeFrom, wrapped);
-
-              if (after) {
-                addAfter(tokenList, currentNode, after);
-              }
-
-              if (removeCount > 1) matchGrammar(text, tokenList, grammar, currentNode.prev, pos, true, token + "," + j);
-
-              if (oneshot) break;
-            }
-          }
-        }
-      }
-
-      /**
-       * @typedef LinkedListNode
-       * @property {T} value
-       * @property {LinkedListNode<T> | null} prev The previous node.
-       * @property {LinkedListNode<T> | null} next The next node.
-       * @template T
-       */
-
-      /**
-       * @template T
-       */
-      function LinkedList() {
-        /** @type {LinkedListNode<T>} */
-        var head = { value: null, prev: null, next: null };
-        /** @type {LinkedListNode<T>} */
-        var tail = { value: null, prev: head, next: null };
-        head.next = tail;
-
-        /** @type {LinkedListNode<T>} */
-        this.head = head;
-        /** @type {LinkedListNode<T>} */
-        this.tail = tail;
-        this.length = 0;
-      }
-
-      /**
-       * Adds a new node with the given value to the list.
-       * @param {LinkedList<T>} list
-       * @param {LinkedListNode<T>} node
-       * @param {T} value
-       * @returns {LinkedListNode<T>} The added node.
-       * @template T
-       */
-      function addAfter(list, node, value) {
-        // assumes that node != list.tail && values.length >= 0
-        var next = node.next;
-
-        var newNode = { value: value, prev: node, next: next };
-        node.next = newNode;
-        next.prev = newNode;
-        list.length++;
-
-        return newNode;
-      }
-      /**
-       * Removes `count` nodes after the given node. The given node will not be removed.
-       * @param {LinkedList<T>} list
-       * @param {LinkedListNode<T>} node
-       * @param {number} count
-       * @template T
-       */
-      function removeRange(list, node, count) {
-        var next = node.next;
-        for (var i = 0; i < count && next !== list.tail; i++) {
-          next = next.next;
-        }
-        node.next = next;
-        next.prev = node;
-        list.length -= i;
-      }
-      /**
-       * @param {LinkedList<T>} list
-       * @returns {T[]}
-       * @template T
-       */
-      function toArray(list) {
-        var array = [];
-        var node = list.head.next;
-        while (node !== list.tail) {
-          array.push(node.value);
-          node = node.next;
-        }
-        return array;
-      }
-
-      if (!_self.document) {
-        if (!_self.addEventListener) {
-          // in Node.js
-          return _;
-        }
-
-        if (!_.disableWorkerMessageHandler) {
-          // In worker
-          _self.addEventListener(
-            "message",
-            function (evt) {
-              var message = JSON.parse(evt.data),
-                lang = message.language,
-                code = message.code,
-                immediateClose = message.immediateClose;
-
-              _self.postMessage(_.highlight(code, _.languages[lang], lang));
-              if (immediateClose) {
-                _self.close();
-              }
-            },
-            false
-          );
-        }
-
-        return _;
-      }
-
-      //Get current script and highlight
-      var script = _.util.currentScript();
-
-      if (script) {
-        _.filename = script.src;
-
-        if (script.hasAttribute("data-manual")) {
-          _.manual = true;
-        }
-      }
-
-      function highlightAutomaticallyCallback() {
-        if (!_.manual) {
-          _.highlightAll();
-        }
-      }
-
-      if (!_.manual) {
-        // If the document state is "loading", then we'll use DOMContentLoaded.
-        // If the document state is "interactive" and the prism.js script is deferred, then we'll also use the
-        // DOMContentLoaded event because there might be some plugins or languages which have also been deferred and they
-        // might take longer one animation frame to execute which can create a race condition where only some plugins have
-        // been loaded when Prism.highlightAll() is executed, depending on how fast resources are loaded.
-        // See https://github.com/PrismJS/prism/issues/2102
-        var readyState = document.readyState;
-        if (readyState === "loading" || (readyState === "interactive" && script && script.defer)) {
-          document.addEventListener("DOMContentLoaded", highlightAutomaticallyCallback);
-        } else {
-          if (window.requestAnimationFrame) {
-            window.requestAnimationFrame(highlightAutomaticallyCallback);
-          } else {
-            window.setTimeout(highlightAutomaticallyCallback, 16);
-          }
-        }
-      }
-
-      return _;
-    })(_self);
-
-    if (module.exports) {
-      module.exports = Prism;
-    }
-
-    // hack for components to work correctly in node.js
-    if (typeof commonjsGlobal !== "undefined") {
-      commonjsGlobal.Prism = Prism;
-    }
-
-    /* **********************************************
-       Begin prism-markup.js
-  ********************************************** */
-
-    Prism.languages.markup = {
-      comment: /<!--[\s\S]*?-->/,
-      prolog: /<\?[\s\S]+?\?>/,
-      doctype: {
-        pattern: /<!DOCTYPE(?:[^>"'[\]]|"[^"]*"|'[^']*')+(?:\[(?:(?!<!--)[^"'\]]|"[^"]*"|'[^']*'|<!--[\s\S]*?-->)*\]\s*)?>/i,
-        greedy: true,
-      },
-      cdata: /<!\[CDATA\[[\s\S]*?]]>/i,
-      tag: {
-        pattern: /<\/?(?!\d)[^\s>\/=$<%]+(?:\s(?:\s*[^\s>\/=]+(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s'">=]+(?=[\s>]))|(?=[\s/>])))+)?\s*\/?>/i,
-        greedy: true,
-        inside: {
-          tag: {
-            pattern: /^<\/?[^\s>\/]+/i,
-            inside: {
-              punctuation: /^<\/?/,
-              namespace: /^[^\s>\/:]+:/,
-            },
-          },
-          "attr-value": {
-            pattern: /=\s*(?:"[^"]*"|'[^']*'|[^\s'">=]+)/i,
-            inside: {
-              punctuation: [
-                /^=/,
-                {
-                  pattern: /^(\s*)["']|["']$/,
-                  lookbehind: true,
-                },
-              ],
-            },
-          },
-          punctuation: /\/?>/,
-          "attr-name": {
-            pattern: /[^\s>\/]+/,
-            inside: {
-              namespace: /^[^\s>\/:]+:/,
-            },
-          },
-        },
-      },
-      entity: /&#?[\da-z]{1,8};/i,
-    };
-
-    Prism.languages.markup["tag"].inside["attr-value"].inside["entity"] = Prism.languages.markup["entity"];
-
-    // Plugin to make entity title show the real entity, idea by Roman Komarov
-    Prism.hooks.add("wrap", function (env) {
-      if (env.type === "entity") {
-        env.attributes["title"] = env.content.replace(/&amp;/, "&");
-      }
-    });
-
-    Object.defineProperty(Prism.languages.markup.tag, "addInlined", {
-      /**
-       * Adds an inlined language to markup.
-       *
-       * An example of an inlined language is CSS with `<style>` tags.
-       *
-       * @param {string} tagName The name of the tag that contains the inlined language. This name will be treated as
-       * case insensitive.
-       * @param {string} lang The language key.
-       * @example
-       * addInlined('style', 'css');
-       */
-      value: function addInlined(tagName, lang) {
-        var includedCdataInside = {};
-        includedCdataInside["language-" + lang] = {
-          pattern: /(^<!\[CDATA\[)[\s\S]+?(?=\]\]>$)/i,
-          lookbehind: true,
-          inside: Prism.languages[lang],
-        };
-        includedCdataInside["cdata"] = /^<!\[CDATA\[|\]\]>$/i;
-
-        var inside = {
-          "included-cdata": {
-            pattern: /<!\[CDATA\[[\s\S]*?\]\]>/i,
-            inside: includedCdataInside,
-          },
-        };
-        inside["language-" + lang] = {
-          pattern: /[\s\S]+/,
-          inside: Prism.languages[lang],
-        };
-
-        var def = {};
-        def[tagName] = {
-          pattern: RegExp(
-            /(<__[\s\S]*?>)(?:<!\[CDATA\[[\s\S]*?\]\]>\s*|[\s\S])*?(?=<\/__>)/.source.replace(/__/g, function () {
-              return tagName;
-            }),
-            "i"
-          ),
-          lookbehind: true,
-          greedy: true,
-          inside: inside,
-        };
-
-        Prism.languages.insertBefore("markup", "cdata", def);
-      },
-    });
-
-    Prism.languages.xml = Prism.languages.extend("markup", {});
-    Prism.languages.html = Prism.languages.markup;
-    Prism.languages.mathml = Prism.languages.markup;
-    Prism.languages.svg = Prism.languages.markup;
-
-    /* **********************************************
-       Begin prism-css.js
-  ********************************************** */
-
-    (function (Prism) {
-      var string = /("|')(?:\\(?:\r\n|[\s\S])|(?!\1)[^\\\r\n])*\1/;
-
-      Prism.languages.css = {
-        comment: /\/\*[\s\S]*?\*\//,
-        atrule: {
-          pattern: /@[\w-]+[\s\S]*?(?:;|(?=\s*\{))/,
-          inside: {
-            rule: /^@[\w-]+/,
-            "selector-function-argument": {
-              pattern: /(\bselector\s*\((?!\s*\))\s*)(?:[^()]|\((?:[^()]|\([^()]*\))*\))+?(?=\s*\))/,
-              lookbehind: true,
-              alias: "selector",
-            },
-            // See rest below
-          },
-        },
-        url: {
-          pattern: RegExp("url\\((?:" + string.source + "|[^\n\r()]*)\\)", "i"),
-          greedy: true,
-          inside: {
-            function: /^url/i,
-            punctuation: /^\(|\)$/,
-          },
-        },
-        selector: RegExp("[^{}\\s](?:[^{};\"']|" + string.source + ")*?(?=\\s*\\{)"),
-        string: {
-          pattern: string,
-          greedy: true,
-        },
-        property: /[-_a-z\xA0-\uFFFF][-\w\xA0-\uFFFF]*(?=\s*:)/i,
-        important: /!important\b/i,
-        function: /[-a-z0-9]+(?=\()/i,
-        punctuation: /[(){};:,]/,
-      };
-
-      Prism.languages.css["atrule"].inside.rest = Prism.languages.css;
-
-      var markup = Prism.languages.markup;
-      if (markup) {
-        markup.tag.addInlined("style", "css");
-
-        Prism.languages.insertBefore(
-          "inside",
-          "attr-value",
-          {
-            "style-attr": {
-              pattern: /\s*style=("|')(?:\\[\s\S]|(?!\1)[^\\])*\1/i,
-              inside: {
-                "attr-name": {
-                  pattern: /^\s*style/i,
-                  inside: markup.tag.inside,
-                },
-                punctuation: /^\s*=\s*['"]|['"]\s*$/,
-                "attr-value": {
-                  pattern: /.+/i,
-                  inside: Prism.languages.css,
-                },
-              },
-              alias: "language-css",
-            },
-          },
-          markup.tag
-        );
-      }
-    })(Prism);
-
-    /* **********************************************
-       Begin prism-clike.js
-  ********************************************** */
-
-    Prism.languages.clike = {
-      comment: [
-        {
-          pattern: /(^|[^\\])\/\*[\s\S]*?(?:\*\/|$)/,
-          lookbehind: true,
-        },
-        {
-          pattern: /(^|[^\\:])\/\/.*/,
-          lookbehind: true,
-          greedy: true,
-        },
-      ],
-      string: {
-        pattern: /(["'])(?:\\(?:\r\n|[\s\S])|(?!\1)[^\\\r\n])*\1/,
-        greedy: true,
-      },
-      "class-name": {
-        pattern: /(\b(?:class|interface|extends|implements|trait|instanceof|new)\s+|\bcatch\s+\()[\w.\\]+/i,
-        lookbehind: true,
-        inside: {
-          punctuation: /[.\\]/,
-        },
-      },
-      keyword: /\b(?:if|else|while|do|for|return|in|instanceof|function|new|try|throw|catch|finally|null|break|continue)\b/,
-      boolean: /\b(?:true|false)\b/,
-      function: /\w+(?=\()/,
-      number: /\b0x[\da-f]+\b|(?:\b\d+\.?\d*|\B\.\d+)(?:e[+-]?\d+)?/i,
-      operator: /[<>]=?|[!=]=?=?|--?|\+\+?|&&?|\|\|?|[?*/~^%]/,
-      punctuation: /[{}[\];(),.:]/,
-    };
-
-    /* **********************************************
-       Begin prism-javascript.js
-  ********************************************** */
-
-    Prism.languages.javascript = Prism.languages.extend("clike", {
-      "class-name": [
-        Prism.languages.clike["class-name"],
-        {
-          pattern: /(^|[^$\w\xA0-\uFFFF])[_$A-Z\xA0-\uFFFF][$\w\xA0-\uFFFF]*(?=\.(?:prototype|constructor))/,
-          lookbehind: true,
-        },
-      ],
-      keyword: [
-        {
-          pattern: /((?:^|})\s*)(?:catch|finally)\b/,
-          lookbehind: true,
-        },
-        {
-          pattern:
-            /(^|[^.]|\.\.\.\s*)\b(?:as|async(?=\s*(?:function\b|\(|[$\w\xA0-\uFFFF]|$))|await|break|case|class|const|continue|debugger|default|delete|do|else|enum|export|extends|for|from|function|get|if|implements|import|in|instanceof|interface|let|new|null|of|package|private|protected|public|return|set|static|super|switch|this|throw|try|typeof|undefined|var|void|while|with|yield)\b/,
-          lookbehind: true,
-        },
-      ],
-      number:
-        /\b(?:(?:0[xX](?:[\dA-Fa-f](?:_[\dA-Fa-f])?)+|0[bB](?:[01](?:_[01])?)+|0[oO](?:[0-7](?:_[0-7])?)+)n?|(?:\d(?:_\d)?)+n|NaN|Infinity)\b|(?:\b(?:\d(?:_\d)?)+\.?(?:\d(?:_\d)?)*|\B\.(?:\d(?:_\d)?)+)(?:[Ee][+-]?(?:\d(?:_\d)?)+)?/,
-      // Allow for all non-ASCII characters (See http://stackoverflow.com/a/2008444)
-      function: /#?[_$a-zA-Z\xA0-\uFFFF][$\w\xA0-\uFFFF]*(?=\s*(?:\.\s*(?:apply|bind|call)\s*)?\()/,
-      operator: /--|\+\+|\*\*=?|=>|&&|\|\||[!=]==|<<=?|>>>?=?|[-+*/%&|^!=<>]=?|\.{3}|\?[.?]?|[~:]/,
-    });
-
-    Prism.languages.javascript["class-name"][0].pattern = /(\b(?:class|interface|extends|implements|instanceof|new)\s+)[\w.\\]+/;
-
-    Prism.languages.insertBefore("javascript", "keyword", {
-      regex: {
-        pattern:
-          /((?:^|[^$\w\xA0-\uFFFF."'\])\s])\s*)\/(?:\[(?:[^\]\\\r\n]|\\.)*]|\\.|[^/\\\[\r\n])+\/[gimyus]{0,6}(?=(?:\s|\/\*[\s\S]*?\*\/)*(?:$|[\r\n,.;:})\]]|\/\/))/,
-        lookbehind: true,
-        greedy: true,
-      },
-      // This must be declared before keyword because we use "function" inside the look-forward
-      "function-variable": {
-        pattern:
-          /#?[_$a-zA-Z\xA0-\uFFFF][$\w\xA0-\uFFFF]*(?=\s*[=:]\s*(?:async\s*)?(?:\bfunction\b|(?:\((?:[^()]|\([^()]*\))*\)|[_$a-zA-Z\xA0-\uFFFF][$\w\xA0-\uFFFF]*)\s*=>))/,
-        alias: "function",
-      },
-      parameter: [
-        {
-          pattern: /(function(?:\s+[_$A-Za-z\xA0-\uFFFF][$\w\xA0-\uFFFF]*)?\s*\(\s*)(?!\s)(?:[^()]|\([^()]*\))+?(?=\s*\))/,
-          lookbehind: true,
-          inside: Prism.languages.javascript,
-        },
-        {
-          pattern: /[_$a-z\xA0-\uFFFF][$\w\xA0-\uFFFF]*(?=\s*=>)/i,
-          inside: Prism.languages.javascript,
-        },
-        {
-          pattern: /(\(\s*)(?!\s)(?:[^()]|\([^()]*\))+?(?=\s*\)\s*=>)/,
-          lookbehind: true,
-          inside: Prism.languages.javascript,
-        },
-        {
-          pattern:
-            /((?:\b|\s|^)(?!(?:as|async|await|break|case|catch|class|const|continue|debugger|default|delete|do|else|enum|export|extends|finally|for|from|function|get|if|implements|import|in|instanceof|interface|let|new|null|of|package|private|protected|public|return|set|static|super|switch|this|throw|try|typeof|undefined|var|void|while|with|yield)(?![$\w\xA0-\uFFFF]))(?:[_$A-Za-z\xA0-\uFFFF][$\w\xA0-\uFFFF]*\s*)\(\s*)(?!\s)(?:[^()]|\([^()]*\))+?(?=\s*\)\s*\{)/,
-          lookbehind: true,
-          inside: Prism.languages.javascript,
-        },
-      ],
-      constant: /\b[A-Z](?:[A-Z_]|\dx?)*\b/,
-    });
-
-    Prism.languages.insertBefore("javascript", "string", {
-      "template-string": {
-        pattern: /`(?:\\[\s\S]|\${(?:[^{}]|{(?:[^{}]|{[^}]*})*})+}|(?!\${)[^\\`])*`/,
-        greedy: true,
-        inside: {
-          "template-punctuation": {
-            pattern: /^`|`$/,
-            alias: "string",
-          },
-          interpolation: {
-            pattern: /((?:^|[^\\])(?:\\{2})*)\${(?:[^{}]|{(?:[^{}]|{[^}]*})*})+}/,
-            lookbehind: true,
-            inside: {
-              "interpolation-punctuation": {
-                pattern: /^\${|}$/,
-                alias: "punctuation",
-              },
-              rest: Prism.languages.javascript,
-            },
-          },
-          string: /[\s\S]+/,
-        },
-      },
-    });
-
-    if (Prism.languages.markup) {
-      Prism.languages.markup.tag.addInlined("script", "javascript");
-    }
-
-    Prism.languages.js = Prism.languages.javascript;
-
-    /* **********************************************
-       Begin prism-file-highlight.js
-  ********************************************** */
-
-    (function () {
-      if (typeof self === "undefined" || !self.Prism || !self.document || !document.querySelector) {
-        return;
-      }
-
-      /**
-       * @param {Element} [container=document]
-       */
-      self.Prism.fileHighlight = function (container) {
-        container = container || document;
-
-        var Extensions = {
-          js: "javascript",
-          py: "python",
-          rb: "ruby",
-          ps1: "powershell",
-          psm1: "powershell",
-          sh: "bash",
-          bat: "batch",
-          h: "c",
-          tex: "latex",
-        };
-
-        Array.prototype.slice.call(container.querySelectorAll("pre[data-src]")).forEach(function (pre) {
-          // ignore if already loaded
-          if (pre.hasAttribute("data-src-loaded")) {
-            return;
-          }
-
-          // load current
-          var src = pre.getAttribute("data-src");
-
-          var language,
-            parent = pre;
-          var lang = /\blang(?:uage)?-([\w-]+)\b/i;
-          while (parent && !lang.test(parent.className)) {
-            parent = parent.parentNode;
-          }
-
-          if (parent) {
-            language = (pre.className.match(lang) || [, ""])[1];
-          }
-
-          if (!language) {
-            var extension = (src.match(/\.(\w+)$/) || [, ""])[1];
-            language = Extensions[extension] || extension;
-          }
-
-          var code = document.createElement("code");
-          code.className = "language-" + language;
-
-          pre.textContent = "";
-
-          code.textContent = "Loading…";
-
-          pre.appendChild(code);
-
-          var xhr = new XMLHttpRequest();
-
-          xhr.open("GET", src, true);
-
-          xhr.onreadystatechange = function () {
-            if (xhr.readyState == 4) {
-              if (xhr.status < 400 && xhr.responseText) {
-                code.textContent = xhr.responseText;
-
-                Prism.highlightElement(code);
-                // mark as loaded
-                pre.setAttribute("data-src-loaded", "");
-              } else if (xhr.status >= 400) {
-                code.textContent = "✖ Error " + xhr.status + " while fetching file: " + xhr.statusText;
-              } else {
-                code.textContent = "✖ Error: File does not exist or is empty";
-              }
-            }
-          };
-
-          xhr.send(null);
-        });
-      };
-
-      document.addEventListener("DOMContentLoaded", function () {
-        // execute inside handler, for dropping Event as argument
-        self.Prism.fileHighlight();
-      });
-    })();
-  });
-
-  Prism.languages.python = {
-    comment: {
-      pattern: /(^|[^\\])#.*/,
-      lookbehind: true,
-    },
-    "string-interpolation": {
-      pattern: /(?:f|rf|fr)(?:("""|''')[\s\S]+?\1|("|')(?:\\.|(?!\2)[^\\\r\n])*\2)/i,
-      greedy: true,
-      inside: {
-        interpolation: {
-          // "{" <expression> <optional "!s", "!r", or "!a"> <optional ":" format specifier> "}"
-          pattern: /((?:^|[^{])(?:{{)*){(?!{)(?:[^{}]|{(?!{)(?:[^{}]|{(?!{)(?:[^{}])+})+})+}/,
-          lookbehind: true,
-          inside: {
-            "format-spec": {
-              pattern: /(:)[^:(){}]+(?=}$)/,
-              lookbehind: true,
-            },
-            "conversion-option": {
-              pattern: /![sra](?=[:}]$)/,
-              alias: "punctuation",
-            },
-            rest: null,
-          },
-        },
-        string: /[\s\S]+/,
-      },
-    },
-    "triple-quoted-string": {
-      pattern: /(?:[rub]|rb|br)?("""|''')[\s\S]+?\1/i,
-      greedy: true,
-      alias: "string",
-    },
-    string: {
-      pattern: /(?:[rub]|rb|br)?("|')(?:\\.|(?!\1)[^\\\r\n])*\1/i,
-      greedy: true,
-    },
-    function: {
-      pattern: /((?:^|\s)def[ \t]+)[a-zA-Z_]\w*(?=\s*\()/g,
-      lookbehind: true,
-    },
-    "class-name": {
-      pattern: /(\bclass\s+)\w+/i,
-      lookbehind: true,
-    },
-    decorator: {
-      pattern: /(^\s*)@\w+(?:\.\w+)*/im,
-      lookbehind: true,
-      alias: ["annotation", "punctuation"],
-      inside: {
-        punctuation: /\./,
-      },
-    },
-    keyword:
-      /\b(?:and|as|assert|async|await|break|class|continue|def|del|elif|else|except|exec|finally|for|from|global|if|import|in|is|lambda|nonlocal|not|or|pass|print|raise|return|try|while|with|yield)\b/,
-    builtin:
-      /\b(?:__import__|abs|all|any|apply|ascii|basestring|bin|bool|buffer|bytearray|bytes|callable|chr|classmethod|cmp|coerce|compile|complex|delattr|dict|dir|divmod|enumerate|eval|execfile|file|filter|float|format|frozenset|getattr|globals|hasattr|hash|help|hex|id|input|int|intern|isinstance|issubclass|iter|len|list|locals|long|map|max|memoryview|min|next|object|oct|open|ord|pow|property|range|raw_input|reduce|reload|repr|reversed|round|set|setattr|slice|sorted|staticmethod|str|sum|super|tuple|type|unichr|unicode|vars|xrange|zip)\b/,
-    boolean: /\b(?:True|False|None)\b/,
-    number: /(?:\b(?=\d)|\B(?=\.))(?:0[bo])?(?:(?:\d|0x[\da-f])[\da-f]*\.?\d*|\.\d+)(?:e[+-]?\d+)?j?\b/i,
-    operator: /[-+%=]=?|!=|\*\*?=?|\/\/?=?|<[<=>]?|>[=>]?|[&|^~]/,
-    punctuation: /[{}[\];(),.:]/,
-  };
-
-  Prism.languages.python["string-interpolation"].inside["interpolation"].inside.rest = Prism.languages.python;
-
-  Prism.languages.py = Prism.languages.python;
-
-  Prism.languages.clike = {
-    comment: [
-      {
-        pattern: /(^|[^\\])\/\*[\s\S]*?(?:\*\/|$)/,
-        lookbehind: true,
-      },
-      {
-        pattern: /(^|[^\\:])\/\/.*/,
-        lookbehind: true,
-        greedy: true,
-      },
-    ],
-    string: {
-      pattern: /(["'])(?:\\(?:\r\n|[\s\S])|(?!\1)[^\\\r\n])*\1/,
-      greedy: true,
-    },
-    "class-name": {
-      pattern: /(\b(?:class|interface|extends|implements|trait|instanceof|new)\s+|\bcatch\s+\()[\w.\\]+/i,
-      lookbehind: true,
-      inside: {
-        punctuation: /[.\\]/,
-      },
-    },
-    keyword: /\b(?:if|else|while|do|for|return|in|instanceof|function|new|try|throw|catch|finally|null|break|continue)\b/,
-    boolean: /\b(?:true|false)\b/,
-    function: /\w+(?=\()/,
-    number: /\b0x[\da-f]+\b|(?:\b\d+\.?\d*|\B\.\d+)(?:e[+-]?\d+)?/i,
-    operator: /[<>]=?|[!=]=?=?|--?|\+\+?|&&?|\|\|?|[?*/~^%]/,
-    punctuation: /[{}[\];(),.:]/,
-  };
-
-  Prism.languages.lua = {
-    comment: /^#!.+|--(?:\[(=*)\[[\s\S]*?\]\1\]|.*)/m,
-    // \z may be used to skip the following space
-    string: {
-      pattern: /(["'])(?:(?!\1)[^\\\r\n]|\\z(?:\r\n|\s)|\\(?:\r\n|[\s\S]))*\1|\[(=*)\[[\s\S]*?\]\2\]/,
-      greedy: true,
-    },
-    number: /\b0x[a-f\d]+\.?[a-f\d]*(?:p[+-]?\d+)?\b|\b\d+(?:\.\B|\.?\d*(?:e[+-]?\d+)?\b)|\B\.\d+(?:e[+-]?\d+)?\b/i,
-    keyword: /\b(?:and|break|do|else|elseif|end|false|for|function|goto|if|in|local|nil|not|or|repeat|return|then|true|until|while)\b/,
-    function: /(?!\d)\w+(?=\s*(?:[({]))/,
-    operator: [
-      /[-+*%^&|#]|\/\/?|<[<=]?|>[>=]?|[=~]=?/,
-      {
-        // Match ".." but don't break "..."
-        pattern: /(^|[^.])\.\.(?!\.)/,
-        lookbehind: true,
-      },
-    ],
-    punctuation: /[\[\](){},;]|\.+|:+/,
-  };
-
-  (function (Prism) {
-    // $ set | grep '^[A-Z][^[:space:]]*=' | cut -d= -f1 | tr '\n' '|'
-    // + LC_ALL, RANDOM, REPLY, SECONDS.
-    // + make sure PS1..4 are here as they are not always set,
-    // - some useless things.
-    var envVars =
-      "\\b(?:BASH|BASHOPTS|BASH_ALIASES|BASH_ARGC|BASH_ARGV|BASH_CMDS|BASH_COMPLETION_COMPAT_DIR|BASH_LINENO|BASH_REMATCH|BASH_SOURCE|BASH_VERSINFO|BASH_VERSION|COLORTERM|COLUMNS|COMP_WORDBREAKS|DBUS_SESSION_BUS_ADDRESS|DEFAULTS_PATH|DESKTOP_SESSION|DIRSTACK|DISPLAY|EUID|GDMSESSION|GDM_LANG|GNOME_KEYRING_CONTROL|GNOME_KEYRING_PID|GPG_AGENT_INFO|GROUPS|HISTCONTROL|HISTFILE|HISTFILESIZE|HISTSIZE|HOME|HOSTNAME|HOSTTYPE|IFS|INSTANCE|JOB|LANG|LANGUAGE|LC_ADDRESS|LC_ALL|LC_IDENTIFICATION|LC_MEASUREMENT|LC_MONETARY|LC_NAME|LC_NUMERIC|LC_PAPER|LC_TELEPHONE|LC_TIME|LESSCLOSE|LESSOPEN|LINES|LOGNAME|LS_COLORS|MACHTYPE|MAILCHECK|MANDATORY_PATH|NO_AT_BRIDGE|OLDPWD|OPTERR|OPTIND|ORBIT_SOCKETDIR|OSTYPE|PAPERSIZE|PATH|PIPESTATUS|PPID|PS1|PS2|PS3|PS4|PWD|RANDOM|REPLY|SECONDS|SELINUX_INIT|SESSION|SESSIONTYPE|SESSION_MANAGER|SHELL|SHELLOPTS|SHLVL|SSH_AUTH_SOCK|TERM|UID|UPSTART_EVENTS|UPSTART_INSTANCE|UPSTART_JOB|UPSTART_SESSION|USER|WINDOWID|XAUTHORITY|XDG_CONFIG_DIRS|XDG_CURRENT_DESKTOP|XDG_DATA_DIRS|XDG_GREETER_DATA_DIR|XDG_MENU_PREFIX|XDG_RUNTIME_DIR|XDG_SEAT|XDG_SEAT_PATH|XDG_SESSION_DESKTOP|XDG_SESSION_ID|XDG_SESSION_PATH|XDG_SESSION_TYPE|XDG_VTNR|XMODIFIERS)\\b";
-    var insideString = {
-      environment: {
-        pattern: RegExp("\\$" + envVars),
-        alias: "constant",
-      },
-      variable: [
-        // [0]: Arithmetic Environment
-        {
-          pattern: /\$?\(\([\s\S]+?\)\)/,
-          greedy: true,
-          inside: {
-            // If there is a $ sign at the beginning highlight $(( and )) as variable
-            variable: [
-              {
-                pattern: /(^\$\(\([\s\S]+)\)\)/,
-                lookbehind: true,
-              },
-              /^\$\(\(/,
-            ],
-            number: /\b0x[\dA-Fa-f]+\b|(?:\b\d+\.?\d*|\B\.\d+)(?:[Ee]-?\d+)?/,
-            // Operators according to https://www.gnu.org/software/bash/manual/bashref.html#Shell-Arithmetic
-            operator: /--?|-=|\+\+?|\+=|!=?|~|\*\*?|\*=|\/=?|%=?|<<=?|>>=?|<=?|>=?|==?|&&?|&=|\^=?|\|\|?|\|=|\?|:/,
-            // If there is no $ sign at the beginning highlight (( and )) as punctuation
-            punctuation: /\(\(?|\)\)?|,|;/,
-          },
-        },
-        // [1]: Command Substitution
-        {
-          pattern: /\$\((?:\([^)]+\)|[^()])+\)|`[^`]+`/,
-          greedy: true,
-          inside: {
-            variable: /^\$\(|^`|\)$|`$/,
-          },
-        },
-        // [2]: Brace expansion
-        {
-          pattern: /\$\{[^}]+\}/,
-          greedy: true,
-          inside: {
-            operator: /:[-=?+]?|[!\/]|##?|%%?|\^\^?|,,?/,
-            punctuation: /[\[\]]/,
-            environment: {
-              pattern: RegExp("(\\{)" + envVars),
-              lookbehind: true,
-              alias: "constant",
-            },
-          },
-        },
-        /\$(?:\w+|[#?*!@$])/,
-      ],
-      // Escape sequences from echo and printf's manuals, and escaped quotes.
-      entity: /\\(?:[abceEfnrtv\\"]|O?[0-7]{1,3}|x[0-9a-fA-F]{1,2}|u[0-9a-fA-F]{4}|U[0-9a-fA-F]{8})/,
-    };
-
-    Prism.languages.bash = {
-      shebang: {
-        pattern: /^#!\s*\/.*/,
-        alias: "important",
-      },
-      comment: {
-        pattern: /(^|[^"{\\$])#.*/,
-        lookbehind: true,
-      },
-      "function-name": [
-        // a) function foo {
-        // b) foo() {
-        // c) function foo() {
-        // but not “foo {”
-        {
-          // a) and c)
-          pattern: /(\bfunction\s+)\w+(?=(?:\s*\(?:\s*\))?\s*\{)/,
-          lookbehind: true,
-          alias: "function",
-        },
-        {
-          // b)
-          pattern: /\b\w+(?=\s*\(\s*\)\s*\{)/,
-          alias: "function",
-        },
-      ],
-      // Highlight variable names as variables in for and select beginnings.
-      "for-or-select": {
-        pattern: /(\b(?:for|select)\s+)\w+(?=\s+in\s)/,
-        alias: "variable",
-        lookbehind: true,
-      },
-      // Highlight variable names as variables in the left-hand part
-      // of assignments (“=” and “+=”).
-      "assign-left": {
-        pattern: /(^|[\s;|&]|[<>]\()\w+(?=\+?=)/,
-        inside: {
-          environment: {
-            pattern: RegExp("(^|[\\s;|&]|[<>]\\()" + envVars),
-            lookbehind: true,
-            alias: "constant",
-          },
-        },
-        alias: "variable",
-        lookbehind: true,
-      },
-      string: [
-        // Support for Here-documents https://en.wikipedia.org/wiki/Here_document
-        {
-          pattern: /((?:^|[^<])<<-?\s*)(\w+?)\s*(?:\r?\n|\r)[\s\S]*?(?:\r?\n|\r)\2/,
-          lookbehind: true,
-          greedy: true,
-          inside: insideString,
-        },
-        // Here-document with quotes around the tag
-        // → No expansion (so no “inside”).
-        {
-          pattern: /((?:^|[^<])<<-?\s*)(["'])(\w+)\2\s*(?:\r?\n|\r)[\s\S]*?(?:\r?\n|\r)\3/,
-          lookbehind: true,
-          greedy: true,
-        },
-        // “Normal” string
-        {
-          pattern: /(^|[^\\](?:\\\\)*)(["'])(?:\\[\s\S]|\$\([^)]+\)|`[^`]+`|(?!\2)[^\\])*\2/,
-          lookbehind: true,
-          greedy: true,
-          inside: insideString,
-        },
-      ],
-      environment: {
-        pattern: RegExp("\\$?" + envVars),
-        alias: "constant",
-      },
-      variable: insideString.variable,
-      function: {
-        pattern:
-          /(^|[\s;|&]|[<>]\()(?:add|apropos|apt|aptitude|apt-cache|apt-get|aspell|automysqlbackup|awk|basename|bash|bc|bconsole|bg|bzip2|cal|cat|cfdisk|chgrp|chkconfig|chmod|chown|chroot|cksum|clear|cmp|column|comm|cp|cron|crontab|csplit|curl|cut|date|dc|dd|ddrescue|debootstrap|df|diff|diff3|dig|dir|dircolors|dirname|dirs|dmesg|du|egrep|eject|env|ethtool|expand|expect|expr|fdformat|fdisk|fg|fgrep|file|find|fmt|fold|format|free|fsck|ftp|fuser|gawk|git|gparted|grep|groupadd|groupdel|groupmod|groups|grub-mkconfig|gzip|halt|head|hg|history|host|hostname|htop|iconv|id|ifconfig|ifdown|ifup|import|install|ip|jobs|join|kill|killall|less|link|ln|locate|logname|logrotate|look|lpc|lpr|lprint|lprintd|lprintq|lprm|ls|lsof|lynx|make|man|mc|mdadm|mkconfig|mkdir|mke2fs|mkfifo|mkfs|mkisofs|mknod|mkswap|mmv|more|most|mount|mtools|mtr|mutt|mv|nano|nc|netstat|nice|nl|nohup|notify-send|npm|nslookup|op|open|parted|passwd|paste|pathchk|ping|pkill|pnpm|popd|pr|printcap|printenv|ps|pushd|pv|quota|quotacheck|quotactl|ram|rar|rcp|reboot|remsync|rename|renice|rev|rm|rmdir|rpm|rsync|scp|screen|sdiff|sed|sendmail|seq|service|sftp|sh|shellcheck|shuf|shutdown|sleep|slocate|sort|split|ssh|stat|strace|su|sudo|sum|suspend|swapon|sync|tac|tail|tar|tee|time|timeout|top|touch|tr|traceroute|tsort|tty|umount|uname|unexpand|uniq|units|unrar|unshar|unzip|update-grub|uptime|useradd|userdel|usermod|users|uudecode|uuencode|v|vdir|vi|vim|virsh|vmstat|wait|watch|wc|wget|whereis|which|who|whoami|write|xargs|xdg-open|yarn|yes|zenity|zip|zsh|zypper)(?=$|[)\s;|&])/,
-        lookbehind: true,
-      },
-      keyword: {
-        pattern: /(^|[\s;|&]|[<>]\()(?:if|then|else|elif|fi|for|while|in|case|esac|function|select|do|done|until)(?=$|[)\s;|&])/,
-        lookbehind: true,
-      },
-      // https://www.gnu.org/software/bash/manual/html_node/Shell-Builtin-Commands.html
-      builtin: {
-        pattern:
-          /(^|[\s;|&]|[<>]\()(?:\.|:|break|cd|continue|eval|exec|exit|export|getopts|hash|pwd|readonly|return|shift|test|times|trap|umask|unset|alias|bind|builtin|caller|command|declare|echo|enable|help|let|local|logout|mapfile|printf|read|readarray|source|type|typeset|ulimit|unalias|set|shopt)(?=$|[)\s;|&])/,
-        lookbehind: true,
-        // Alias added to make those easier to distinguish from strings.
-        alias: "class-name",
-      },
-      boolean: {
-        pattern: /(^|[\s;|&]|[<>]\()(?:true|false)(?=$|[)\s;|&])/,
-        lookbehind: true,
-      },
-      "file-descriptor": {
-        pattern: /\B&\d\b/,
-        alias: "important",
-      },
-      operator: {
-        // Lots of redirections here, but not just that.
-        pattern: /\d?<>|>\||\+=|==?|!=?|=~|<<[<-]?|[&\d]?>>|\d?[<>]&?|&[>&]?|\|[&|]?|<=?|>=?/,
-        inside: {
-          "file-descriptor": {
-            pattern: /^\d/,
-            alias: "important",
-          },
-        },
-      },
-      punctuation: /\$?\(\(?|\)\)?|\.\.|[{}[\];\\]/,
-      number: {
-        pattern: /(^|\s)(?:[1-9]\d*|0)(?:[.,]\d+)?\b/,
-        lookbehind: true,
-      },
-    };
-
-    /* Patterns in command substitution. */
-    var toBeCopied = [
-      "comment",
-      "function-name",
-      "for-or-select",
-      "assign-left",
-      "string",
-      "environment",
-      "function",
-      "keyword",
-      "builtin",
-      "boolean",
-      "file-descriptor",
-      "operator",
-      "punctuation",
-      "number",
-    ];
-    var inside = insideString.variable[1].inside;
-    for (var i = 0; i < toBeCopied.length; i++) {
-      inside[toBeCopied[i]] = Prism.languages.bash[toBeCopied[i]];
-    }
-
-    Prism.languages.shell = Prism.languages.bash;
-  })(Prism);
-
-  Prism.languages.go = Prism.languages.extend("clike", {
-    keyword:
-      /\b(?:break|case|chan|const|continue|default|defer|else|fallthrough|for|func|go(?:to)?|if|import|interface|map|package|range|return|select|struct|switch|type|var)\b/,
-    builtin:
-      /\b(?:bool|byte|complex(?:64|128)|error|float(?:32|64)|rune|string|u?int(?:8|16|32|64)?|uintptr|append|cap|close|complex|copy|delete|imag|len|make|new|panic|print(?:ln)?|real|recover)\b/,
-    boolean: /\b(?:_|iota|nil|true|false)\b/,
-    operator: /[*\/%^!=]=?|\+[=+]?|-[=-]?|\|[=|]?|&(?:=|&|\^=?)?|>(?:>=?|=)?|<(?:<=?|=|-)?|:=|\.\.\./,
-    number: /(?:\b0x[a-f\d]+|(?:\b\d+\.?\d*|\B\.\d+)(?:e[-+]?\d+)?)i?/i,
-    string: {
-      pattern: /(["'`])(?:\\[\s\S]|(?!\1)[^\\])*\1/,
-      greedy: true,
-    },
-  });
-  delete Prism.languages.go["class-name"];
-
-  (function (Prism) {
-    // Allow only one line break
-    var inner = /(?:\\.|[^\\\n\r]|(?:\n|\r\n?)(?!\n|\r\n?))/.source;
-
-    /**
-     * This function is intended for the creation of the bold or italic pattern.
-     *
-     * This also adds a lookbehind group to the given pattern to ensure that the pattern is not backslash-escaped.
-     *
-     * _Note:_ Keep in mind that this adds a capturing group.
-     *
-     * @param {string} pattern
-     * @param {boolean} starAlternative Whether to also add an alternative where all `_`s are replaced with `*`s.
-     * @returns {RegExp}
-     */
-    function createInline(pattern, starAlternative) {
-      pattern = pattern.replace(/<inner>/g, function () {
-        return inner;
-      });
-      if (starAlternative) {
-        pattern = pattern + "|" + pattern.replace(/_/g, "\\*");
-      }
-      return RegExp(/((?:^|[^\\])(?:\\{2})*)/.source + "(?:" + pattern + ")");
-    }
-
-    var tableCell = /(?:\\.|``.+?``|`[^`\r\n]+`|[^\\|\r\n`])+/.source;
-    var tableRow = /\|?__(?:\|__)+\|?(?:(?:\n|\r\n?)|$)/.source.replace(/__/g, function () {
-      return tableCell;
-    });
-    var tableLine = /\|?[ \t]*:?-{3,}:?[ \t]*(?:\|[ \t]*:?-{3,}:?[ \t]*)+\|?(?:\n|\r\n?)/.source;
-
-    Prism.languages.markdown = Prism.languages.extend("markup", {});
-    Prism.languages.insertBefore("markdown", "prolog", {
-      blockquote: {
-        // > ...
-        pattern: /^>(?:[\t ]*>)*/m,
-        alias: "punctuation",
-      },
-      table: {
-        pattern: RegExp("^" + tableRow + tableLine + "(?:" + tableRow + ")*", "m"),
-        inside: {
-          "table-data-rows": {
-            pattern: RegExp("^(" + tableRow + tableLine + ")(?:" + tableRow + ")*$"),
-            lookbehind: true,
-            inside: {
-              "table-data": {
-                pattern: RegExp(tableCell),
-                inside: Prism.languages.markdown,
-              },
-              punctuation: /\|/,
-            },
-          },
-          "table-line": {
-            pattern: RegExp("^(" + tableRow + ")" + tableLine + "$"),
-            lookbehind: true,
-            inside: {
-              punctuation: /\||:?-{3,}:?/,
-            },
-          },
-          "table-header-row": {
-            pattern: RegExp("^" + tableRow + "$"),
-            inside: {
-              "table-header": {
-                pattern: RegExp(tableCell),
-                alias: "important",
-                inside: Prism.languages.markdown,
-              },
-              punctuation: /\|/,
-            },
-          },
-        },
-      },
-      code: [
-        {
-          // Prefixed by 4 spaces or 1 tab and preceded by an empty line
-          pattern: /((?:^|\n)[ \t]*\n|(?:^|\r\n?)[ \t]*\r\n?)(?: {4}|\t).+(?:(?:\n|\r\n?)(?: {4}|\t).+)*/,
-          lookbehind: true,
-          alias: "keyword",
-        },
-        {
-          // `code`
-          // ``code``
-          pattern: /``.+?``|`[^`\r\n]+`/,
-          alias: "keyword",
-        },
-        {
-          // ```optional language
-          // code block
-          // ```
-          pattern: /^```[\s\S]*?^```$/m,
-          greedy: true,
-          inside: {
-            "code-block": {
-              pattern: /^(```.*(?:\n|\r\n?))[\s\S]+?(?=(?:\n|\r\n?)^```$)/m,
-              lookbehind: true,
-            },
-            "code-language": {
-              pattern: /^(```).+/,
-              lookbehind: true,
-            },
-            punctuation: /```/,
-          },
-        },
-      ],
-      title: [
-        {
-          // title 1
-          // =======
-
-          // title 2
-          // -------
-          pattern: /\S.*(?:\n|\r\n?)(?:==+|--+)(?=[ \t]*$)/m,
-          alias: "important",
-          inside: {
-            punctuation: /==+$|--+$/,
-          },
-        },
-        {
-          // # title 1
-          // ###### title 6
-          pattern: /(^\s*)#+.+/m,
-          lookbehind: true,
-          alias: "important",
-          inside: {
-            punctuation: /^#+|#+$/,
-          },
-        },
-      ],
-      hr: {
-        // ***
-        // ---
-        // * * *
-        // -----------
-        pattern: /(^\s*)([*-])(?:[\t ]*\2){2,}(?=\s*$)/m,
-        lookbehind: true,
-        alias: "punctuation",
-      },
-      list: {
-        // * item
-        // + item
-        // - item
-        // 1. item
-        pattern: /(^\s*)(?:[*+-]|\d+\.)(?=[\t ].)/m,
-        lookbehind: true,
-        alias: "punctuation",
-      },
-      "url-reference": {
-        // [id]: http://example.com "Optional title"
-        // [id]: http://example.com 'Optional title'
-        // [id]: http://example.com (Optional title)
-        // [id]: <http://example.com> "Optional title"
-        pattern: /!?\[[^\]]+\]:[\t ]+(?:\S+|<(?:\\.|[^>\\])+>)(?:[\t ]+(?:"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\((?:\\.|[^)\\])*\)))?/,
-        inside: {
-          variable: {
-            pattern: /^(!?\[)[^\]]+/,
-            lookbehind: true,
-          },
-          string: /(?:"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\((?:\\.|[^)\\])*\))$/,
-          punctuation: /^[\[\]!:]|[<>]/,
-        },
-        alias: "url",
-      },
-      bold: {
-        // **strong**
-        // __strong__
-
-        // allow one nested instance of italic text using the same delimiter
-        pattern: createInline(/__(?:(?!_)<inner>|_(?:(?!_)<inner>)+_)+__/.source, true),
-        lookbehind: true,
-        greedy: true,
-        inside: {
-          content: {
-            pattern: /(^..)[\s\S]+(?=..$)/,
-            lookbehind: true,
-            inside: {}, // see below
-          },
-          punctuation: /\*\*|__/,
-        },
-      },
-      italic: {
-        // *em*
-        // _em_
-
-        // allow one nested instance of bold text using the same delimiter
-        pattern: createInline(/_(?:(?!_)<inner>|__(?:(?!_)<inner>)+__)+_/.source, true),
-        lookbehind: true,
-        greedy: true,
-        inside: {
-          content: {
-            pattern: /(^.)[\s\S]+(?=.$)/,
-            lookbehind: true,
-            inside: {}, // see below
-          },
-          punctuation: /[*_]/,
-        },
-      },
-      strike: {
-        // ~~strike through~~
-        // ~strike~
-        pattern: createInline(/(~~?)(?:(?!~)<inner>)+?\2/.source, false),
-        lookbehind: true,
-        greedy: true,
-        inside: {
-          content: {
-            pattern: /(^~~?)[\s\S]+(?=\1$)/,
-            lookbehind: true,
-            inside: {}, // see below
-          },
-          punctuation: /~~?/,
-        },
-      },
-      url: {
-        // [example](http://example.com "Optional title")
-        // [example][id]
-        // [example] [id]
-        pattern: createInline(/!?\[(?:(?!\])<inner>)+\](?:\([^\s)]+(?:[\t ]+"(?:\\.|[^"\\])*")?\)| ?\[(?:(?!\])<inner>)+\])/.source, false),
-        lookbehind: true,
-        greedy: true,
-        inside: {
-          variable: {
-            pattern: /(\[)[^\]]+(?=\]$)/,
-            lookbehind: true,
-          },
-          content: {
-            pattern: /(^!?\[)[^\]]+(?=\])/,
-            lookbehind: true,
-            inside: {}, // see below
-          },
-          string: {
-            pattern: /"(?:\\.|[^"\\])*"(?=\)$)/,
-          },
-        },
-      },
-    });
-
-    ["url", "bold", "italic", "strike"].forEach(function (token) {
-      ["url", "bold", "italic", "strike"].forEach(function (inside) {
-        if (token !== inside) {
-          Prism.languages.markdown[token].inside.content.inside[inside] = Prism.languages.markdown[inside];
-        }
-      });
-    });
-
-    Prism.hooks.add("after-tokenize", function (env) {
-      if (env.language !== "markdown" && env.language !== "md") {
-        return;
-      }
-
-      function walkTokens(tokens) {
-        if (!tokens || typeof tokens === "string") {
-          return;
-        }
-
-        for (var i = 0, l = tokens.length; i < l; i++) {
-          var token = tokens[i];
-
-          if (token.type !== "code") {
-            walkTokens(token.content);
-            continue;
-          }
-
-          /*
-           * Add the correct `language-xxxx` class to this code block. Keep in mind that the `code-language` token
-           * is optional. But the grammar is defined so that there is only one case we have to handle:
-           *
-           * token.content = [
-           *     <span class="punctuation">```</span>,
-           *     <span class="code-language">xxxx</span>,
-           *     '\n', // exactly one new lines (\r or \n or \r\n)
-           *     <span class="code-block">...</span>,
-           *     '\n', // exactly one new lines again
-           *     <span class="punctuation">```</span>
-           * ];
-           */
-
-          var codeLang = token.content[1];
-          var codeBlock = token.content[3];
-
-          if (codeLang && codeBlock && codeLang.type === "code-language" && codeBlock.type === "code-block" && typeof codeLang.content === "string") {
-            // this might be a language that Prism does not support
-
-            // do some replacements to support C++, C#, and F#
-            var lang = codeLang.content.replace(/\b#/g, "sharp").replace(/\b\+\+/g, "pp");
-            // only use the first word
-            lang = (/[a-z][\w-]*/i.exec(lang) || [""])[0].toLowerCase();
-            var alias = "language-" + lang;
-
-            // add alias
-            if (!codeBlock.alias) {
-              codeBlock.alias = [alias];
-            } else if (typeof codeBlock.alias === "string") {
-              codeBlock.alias = [codeBlock.alias, alias];
-            } else {
-              codeBlock.alias.push(alias);
-            }
-          }
-        }
-      }
-
-      walkTokens(env.tokens);
-    });
-
-    Prism.hooks.add("wrap", function (env) {
-      if (env.type !== "code-block") {
-        return;
-      }
-
-      var codeLang = "";
-      for (var i = 0, l = env.classes.length; i < l; i++) {
-        var cls = env.classes[i];
-        var match = /language-(.+)/.exec(cls);
-        if (match) {
-          codeLang = match[1];
-          break;
-        }
-      }
-
-      var grammar = Prism.languages[codeLang];
-
-      if (!grammar) {
-        if (codeLang && codeLang !== "none" && Prism.plugins.autoloader) {
-          var id = "md-" + new Date().valueOf() + "-" + Math.floor(Math.random() * 1e16);
-          env.attributes["id"] = id;
-
-          Prism.plugins.autoloader.loadLanguages(codeLang, function () {
-            var ele = document.getElementById(id);
-            if (ele) {
-              ele.innerHTML = Prism.highlight(ele.textContent, Prism.languages[codeLang], codeLang);
-            }
-          });
-        }
-      } else {
-        // reverse Prism.util.encode
-        var code = env.content.replace(/&lt;/g, "<").replace(/&amp;/g, "&");
-
-        env.content = Prism.highlight(code, grammar, codeLang);
-      }
-    });
-
-    Prism.languages.md = Prism.languages.markdown;
-  })(Prism);
-
-  Prism.languages.julia = {
-    comment: {
-      pattern: /(^|[^\\])#.*/,
-      lookbehind: true,
-    },
-    string: /("""|''')[\s\S]+?\1|("|')(?:\\.|(?!\2)[^\\\r\n])*\2/,
-    keyword:
-      /\b(?:abstract|baremodule|begin|bitstype|break|catch|ccall|const|continue|do|else|elseif|end|export|finally|for|function|global|if|immutable|import|importall|in|let|local|macro|module|print|println|quote|return|struct|try|type|typealias|using|while)\b/,
-    boolean: /\b(?:true|false)\b/,
-    number: /(?:\b(?=\d)|\B(?=\.))(?:0[box])?(?:[\da-f]+\.?\d*|\.\d+)(?:[efp][+-]?\d+)?j?/i,
-    operator: /[-+*^%÷&$\\]=?|\/[\/=]?|!=?=?|\|[=>]?|<(?:<=?|[=:])?|>(?:=|>>?=?)?|==?=?|[~≠≤≥]/,
-    punctuation: /[{}[\];(),.:]/,
-    constant: /\b(?:(?:NaN|Inf)(?:16|32|64)?)\b/,
-  };
-
-  var css =
-    '/**\n * prism.js default theme for JavaScript, CSS and HTML\n * Based on dabblet (http://dabblet.com)\n * @author Lea Verou\n */\n\ncode[class*="language-"],\npre[class*="language-"] {\n\tcolor: black;\n\tbackground: none;\n\ttext-shadow: 0 1px white;\n\tfont-family: Consolas, Monaco, \'Andale Mono\', \'Ubuntu Mono\', monospace;\n\tfont-size: 1em;\n\ttext-align: left;\n\twhite-space: pre;\n\tword-spacing: normal;\n\tword-break: normal;\n\tword-wrap: normal;\n\tline-height: 1.5;\n\n\t-moz-tab-size: 4;\n\t-o-tab-size: 4;\n\ttab-size: 4;\n\n\t-webkit-hyphens: none;\n\t-moz-hyphens: none;\n\t-ms-hyphens: none;\n\thyphens: none;\n}\n\npre[class*="language-"]::-moz-selection, pre[class*="language-"] ::-moz-selection,\ncode[class*="language-"]::-moz-selection, code[class*="language-"] ::-moz-selection {\n\ttext-shadow: none;\n\tbackground: #b3d4fc;\n}\n\npre[class*="language-"]::selection, pre[class*="language-"] ::selection,\ncode[class*="language-"]::selection, code[class*="language-"] ::selection {\n\ttext-shadow: none;\n\tbackground: #b3d4fc;\n}\n\n@media print {\n\tcode[class*="language-"],\n\tpre[class*="language-"] {\n\t\ttext-shadow: none;\n\t}\n}\n\n/* Code blocks */\npre[class*="language-"] {\n\tpadding: 1em;\n\tmargin: .5em 0;\n\toverflow: auto;\n}\n\n:not(pre) > code[class*="language-"],\npre[class*="language-"] {\n\tbackground: #f5f2f0;\n}\n\n/* Inline code */\n:not(pre) > code[class*="language-"] {\n\tpadding: .1em;\n\tborder-radius: .3em;\n\twhite-space: normal;\n}\n\n.token.comment,\n.token.prolog,\n.token.doctype,\n.token.cdata {\n\tcolor: slategray;\n}\n\n.token.punctuation {\n\tcolor: #999;\n}\n\n.token.namespace {\n\topacity: .7;\n}\n\n.token.property,\n.token.tag,\n.token.boolean,\n.token.number,\n.token.constant,\n.token.symbol,\n.token.deleted {\n\tcolor: #905;\n}\n\n.token.selector,\n.token.attr-name,\n.token.string,\n.token.char,\n.token.builtin,\n.token.inserted {\n\tcolor: #690;\n}\n\n.token.operator,\n.token.entity,\n.token.url,\n.language-css .token.string,\n.style .token.string {\n\tcolor: #9a6e3a;\n\tbackground: hsla(0, 0%, 100%, .5);\n}\n\n.token.atrule,\n.token.attr-value,\n.token.keyword {\n\tcolor: #07a;\n}\n\n.token.function,\n.token.class-name {\n\tcolor: #DD4A68;\n}\n\n.token.regex,\n.token.important,\n.token.variable {\n\tcolor: #e90;\n}\n\n.token.important,\n.token.bold {\n\tfont-weight: bold;\n}\n.token.italic {\n\tfont-style: italic;\n}\n\n.token.entity {\n\tcursor: help;\n}\n';
-
-  // Copyright 2018 The Distill Template Authors
-
-  const T$4 = Template(
-    "d-code",
-    `
-<style>
-
-code {
-  white-space: nowrap;
-  background: rgba(0, 0, 0, 0.04);
-  border-radius: 2px;
-  padding: 4px 7px;
-  font-size: 15px;
-  color: rgba(0, 0, 0, 0.6);
-}
-
-pre code {
-  display: block;
-  border-left: 2px solid rgba(0, 0, 0, .1);
-  padding: 0 0 0 36px;
-}
-
-${css}
-</style>
-
-<code id="code-container"></code>
-
-`
-  );
-
-  class Code extends Mutating(T$4(HTMLElement)) {
-    renderContent() {
-      // check if language can be highlighted
-      this.languageName = this.getAttribute("language");
-      if (!this.languageName) {
-        console.warn(
-          'You need to provide a language attribute to your <d-code> block to let us know how to highlight your code; e.g.:\n <d-code language="python">zeros = np.zeros(shape)</d-code>.'
-        );
-        return;
-      }
-      const language = prism.languages[this.languageName];
-      if (language == undefined) {
-        console.warn(`Distill does not yet support highlighting your code block in "${this.languageName}'.`);
-        return;
-      }
-
-      let content = this.textContent;
-      const codeTag = this.shadowRoot.querySelector("#code-container");
-
-      if (this.hasAttribute("block")) {
-        // normalize the tab indents
-        content = content.replace(/\n/, "");
-        const tabs = content.match(/\s*/);
-        content = content.replace(new RegExp("\n" + tabs, "g"), "\n");
-        content = content.trim();
-        // wrap code block in pre tag if needed
-        if (codeTag.parentNode instanceof ShadowRoot) {
-          const preTag = document.createElement("pre");
-          this.shadowRoot.removeChild(codeTag);
-          preTag.appendChild(codeTag);
-          this.shadowRoot.appendChild(preTag);
-        }
-      }
-
-      codeTag.className = `language-${this.languageName}`;
-      codeTag.innerHTML = prism.highlight(content, language);
-    }
-  }
+  // var prism = createCommonjsModule(function (module) {
+  //   /* **********************************************
+  //      Begin prism-core.js
+  // ********************************************** */
+
+  //   var _self =
+  //     typeof window !== "undefined"
+  //       ? window // if in browser
+  //       : typeof WorkerGlobalScope !== "undefined" &&
+  //           self instanceof WorkerGlobalScope
+  //         ? self // if in worker
+  //         : {}; // if in node js
+
+  //   /**
+  //    * Prism: Lightweight, robust, elegant syntax highlighting
+  //    * MIT license http://www.opensource.org/licenses/mit-license.php/
+  //    * @author Lea Verou http://lea.verou.me
+  //    */
+
+  //   var Prism = (function (_self) {
+  //     // Private helper vars
+  //     var lang = /\blang(?:uage)?-([\w-]+)\b/i;
+  //     var uniqueId = 0;
+
+  //     var _ = {
+  //       manual: _self.Prism && _self.Prism.manual,
+  //       disableWorkerMessageHandler:
+  //         _self.Prism && _self.Prism.disableWorkerMessageHandler,
+  //       util: {
+  //         encode: function encode(tokens) {
+  //           if (tokens instanceof Token) {
+  //             return new Token(
+  //               tokens.type,
+  //               encode(tokens.content),
+  //               tokens.alias,
+  //             );
+  //           } else if (Array.isArray(tokens)) {
+  //             return tokens.map(encode);
+  //           } else {
+  //             return tokens
+  //               .replace(/&/g, "&amp;")
+  //               .replace(/</g, "&lt;")
+  //               .replace(/\u00a0/g, " ");
+  //           }
+  //         },
+
+  //         type: function (o) {
+  //           return Object.prototype.toString.call(o).slice(8, -1);
+  //         },
+
+  //         objId: function (obj) {
+  //           if (!obj["__id"]) {
+  //             Object.defineProperty(obj, "__id", {
+  //               value: ++uniqueId,
+  //             });
+  //           }
+  //           return obj["__id"];
+  //         },
+
+  //         // Deep clone a language definition (e.g. to extend it)
+  //         clone: function deepClone(o, visited) {
+  //           var clone,
+  //             id,
+  //             type = _.util.type(o);
+  //           visited = visited || {};
+
+  //           switch (type) {
+  //             case "Object":
+  //               id = _.util.objId(o);
+  //               if (visited[id]) {
+  //                 return visited[id];
+  //               }
+  //               clone = {};
+  //               visited[id] = clone;
+
+  //               for (var key in o) {
+  //                 if (o.hasOwnProperty(key)) {
+  //                   clone[key] = deepClone(o[key], visited);
+  //                 }
+  //               }
+
+  //               return clone;
+
+  //             case "Array":
+  //               id = _.util.objId(o);
+  //               if (visited[id]) {
+  //                 return visited[id];
+  //               }
+  //               clone = [];
+  //               visited[id] = clone;
+
+  //               o.forEach(function (v, i) {
+  //                 clone[i] = deepClone(v, visited);
+  //               });
+
+  //               return clone;
+
+  //             default:
+  //               return o;
+  //           }
+  //         },
+
+  //         /**
+  //          * Returns the Prism language of the given element set by a `language-xxxx` or `lang-xxxx` class.
+  //          *
+  //          * If no language is set for the element or the element is `null` or `undefined`, `none` will be returned.
+  //          *
+  //          * @param {Element} element
+  //          * @returns {string}
+  //          */
+  //         getLanguage: function (element) {
+  //           while (element && !lang.test(element.className)) {
+  //             element = element.parentElement;
+  //           }
+  //           if (element) {
+  //             return (element.className.match(lang) || [
+  //               ,
+  //               "none",
+  //             ])[1].toLowerCase();
+  //           }
+  //           return "none";
+  //         },
+
+  //         /**
+  //          * Returns the script element that is currently executing.
+  //          *
+  //          * This does __not__ work for line script element.
+  //          *
+  //          * @returns {HTMLScriptElement | null}
+  //          */
+  //         currentScript: function () {
+  //           if (typeof document === "undefined") {
+  //             return null;
+  //           }
+  //           if ("currentScript" in document) {
+  //             return document.currentScript;
+  //           }
+
+  //           // IE11 workaround
+  //           // we'll get the src of the current script by parsing IE11's error stack trace
+  //           // this will not work for inline scripts
+
+  //           try {
+  //             throw new Error();
+  //           } catch (err) {
+  //             // Get file src url from stack. Specifically works with the format of stack traces in IE.
+  //             // A stack will look like this:
+  //             //
+  //             // Error
+  //             //    at _.util.currentScript (http://localhost/components/prism-core.js:119:5)
+  //             //    at Global code (http://localhost/components/prism-core.js:606:1)
+
+  //             var src = (/at [^(\r\n]*\((.*):.+:.+\)$/i.exec(err.stack) ||
+  //               [])[1];
+  //             if (src) {
+  //               var scripts = document.getElementsByTagName("script");
+  //               for (var i in scripts) {
+  //                 if (scripts[i].src == src) {
+  //                   return scripts[i];
+  //                 }
+  //               }
+  //             }
+  //             return null;
+  //           }
+  //         },
+  //       },
+
+  //       languages: {
+  //         extend: function (id, redef) {
+  //           var lang = _.util.clone(_.languages[id]);
+
+  //           for (var key in redef) {
+  //             lang[key] = redef[key];
+  //           }
+
+  //           return lang;
+  //         },
+
+  //         /**
+  //          * Insert a token before another token in a language literal
+  //          * As this needs to recreate the object (we cannot actually insert before keys in object literals),
+  //          * we cannot just provide an object, we need an object and a key.
+  //          * @param inside The key (or language id) of the parent
+  //          * @param before The key to insert before.
+  //          * @param insert Object with the key/value pairs to insert
+  //          * @param root The object that contains `inside`. If equal to Prism.languages, it can be omitted.
+  //          */
+  //         insertBefore: function (inside, before, insert, root) {
+  //           root = root || _.languages;
+  //           var grammar = root[inside];
+  //           var ret = {};
+
+  //           for (var token in grammar) {
+  //             if (grammar.hasOwnProperty(token)) {
+  //               if (token == before) {
+  //                 for (var newToken in insert) {
+  //                   if (insert.hasOwnProperty(newToken)) {
+  //                     ret[newToken] = insert[newToken];
+  //                   }
+  //                 }
+  //               }
+
+  //               // Do not insert token which also occur in insert. See #1525
+  //               if (!insert.hasOwnProperty(token)) {
+  //                 ret[token] = grammar[token];
+  //               }
+  //             }
+  //           }
+
+  //           var old = root[inside];
+  //           root[inside] = ret;
+
+  //           // Update references in other language definitions
+  //           _.languages.DFS(_.languages, function (key, value) {
+  //             if (value === old && key != inside) {
+  //               this[key] = ret;
+  //             }
+  //           });
+
+  //           return ret;
+  //         },
+
+  //         // Traverse a language definition with Depth First Search
+  //         DFS: function DFS(o, callback, type, visited) {
+  //           visited = visited || {};
+
+  //           var objId = _.util.objId;
+
+  //           for (var i in o) {
+  //             if (o.hasOwnProperty(i)) {
+  //               callback.call(o, i, o[i], type || i);
+
+  //               var property = o[i],
+  //                 propertyType = _.util.type(property);
+
+  //               if (propertyType === "Object" && !visited[objId(property)]) {
+  //                 visited[objId(property)] = true;
+  //                 DFS(property, callback, null, visited);
+  //               } else if (
+  //                 propertyType === "Array" &&
+  //                 !visited[objId(property)]
+  //               ) {
+  //                 visited[objId(property)] = true;
+  //                 DFS(property, callback, i, visited);
+  //               }
+  //             }
+  //           }
+  //         },
+  //       },
+  //       plugins: {},
+
+  //       highlightAll: function (async, callback) {
+  //         _.highlightAllUnder(document, async, callback);
+  //       },
+
+  //       highlightAllUnder: function (container, async, callback) {
+  //         var env = {
+  //           callback: callback,
+  //           container: container,
+  //           selector:
+  //             'code[class*="language-"], [class*="language-"] code, code[class*="lang-"], [class*="lang-"] code',
+  //         };
+
+  //         _.hooks.run("before-highlightall", env);
+
+  //         env.elements = Array.prototype.slice.apply(
+  //           env.container.querySelectorAll(env.selector),
+  //         );
+
+  //         _.hooks.run("before-all-elements-highlight", env);
+
+  //         for (var i = 0, element; (element = env.elements[i++]); ) {
+  //           _.highlightElement(element, async === true, env.callback);
+  //         }
+  //       },
+
+  //       highlightElement: function (element, async, callback) {
+  //         // Find language
+  //         var language = _.util.getLanguage(element);
+  //         var grammar = _.languages[language];
+
+  //         // Set language on the element, if not present
+  //         element.className =
+  //           element.className.replace(lang, "").replace(/\s+/g, " ") +
+  //           " language-" +
+  //           language;
+
+  //         // Set language on the parent, for styling
+  //         var parent = element.parentNode;
+  //         if (parent && parent.nodeName.toLowerCase() === "pre") {
+  //           parent.className =
+  //             parent.className.replace(lang, "").replace(/\s+/g, " ") +
+  //             " language-" +
+  //             language;
+  //         }
+
+  //         var code = element.textContent;
+
+  //         var env = {
+  //           element: element,
+  //           language: language,
+  //           grammar: grammar,
+  //           code: code,
+  //         };
+
+  //         function insertHighlightedCode(highlightedCode) {
+  //           env.highlightedCode = highlightedCode;
+
+  //           _.hooks.run("before-insert", env);
+
+  //           env.element.innerHTML = env.highlightedCode;
+
+  //           _.hooks.run("after-highlight", env);
+  //           _.hooks.run("complete", env);
+  //           callback && callback.call(env.element);
+  //         }
+
+  //         _.hooks.run("before-sanity-check", env);
+
+  //         if (!env.code) {
+  //           _.hooks.run("complete", env);
+  //           callback && callback.call(env.element);
+  //           return;
+  //         }
+
+  //         _.hooks.run("before-highlight", env);
+
+  //         if (!env.grammar) {
+  //           insertHighlightedCode(_.util.encode(env.code));
+  //           return;
+  //         }
+
+  //         if (async && _self.Worker) {
+  //           var worker = new Worker(_.filename);
+
+  //           worker.onmessage = function (evt) {
+  //             insertHighlightedCode(evt.data);
+  //           };
+
+  //           worker.postMessage(
+  //             JSON.stringify({
+  //               language: env.language,
+  //               code: env.code,
+  //               immediateClose: true,
+  //             }),
+  //           );
+  //         } else {
+  //           insertHighlightedCode(
+  //             _.highlight(env.code, env.grammar, env.language),
+  //           );
+  //         }
+  //       },
+
+  //       highlight: function (text, grammar, language) {
+  //         var env = {
+  //           code: text,
+  //           grammar: grammar,
+  //           language: language,
+  //         };
+  //         _.hooks.run("before-tokenize", env);
+  //         env.tokens = _.tokenize(env.code, env.grammar);
+  //         _.hooks.run("after-tokenize", env);
+  //         return Token.stringify(_.util.encode(env.tokens), env.language);
+  //       },
+
+  //       tokenize: function (text, grammar) {
+  //         var rest = grammar.rest;
+  //         if (rest) {
+  //           for (var token in rest) {
+  //             grammar[token] = rest[token];
+  //           }
+
+  //           delete grammar.rest;
+  //         }
+
+  //         var tokenList = new LinkedList();
+  //         addAfter(tokenList, tokenList.head, text);
+
+  //         matchGrammar(text, tokenList, grammar, tokenList.head, 0);
+
+  //         return toArray(tokenList);
+  //       },
+
+  //       hooks: {
+  //         all: {},
+
+  //         add: function (name, callback) {
+  //           var hooks = _.hooks.all;
+
+  //           hooks[name] = hooks[name] || [];
+
+  //           hooks[name].push(callback);
+  //         },
+
+  //         run: function (name, env) {
+  //           var callbacks = _.hooks.all[name];
+
+  //           if (!callbacks || !callbacks.length) {
+  //             return;
+  //           }
+
+  //           for (var i = 0, callback; (callback = callbacks[i++]); ) {
+  //             callback(env);
+  //           }
+  //         },
+  //       },
+
+  //       Token: Token,
+  //     };
+
+  //     _self.Prism = _;
+
+  //     function Token(type, content, alias, matchedStr, greedy) {
+  //       this.type = type;
+  //       this.content = content;
+  //       this.alias = alias;
+  //       // Copy of the full string this token was created from
+  //       this.length = (matchedStr || "").length | 0;
+  //       this.greedy = !!greedy;
+  //     }
+
+  //     Token.stringify = function stringify(o, language) {
+  //       if (typeof o == "string") {
+  //         return o;
+  //       }
+  //       if (Array.isArray(o)) {
+  //         var s = "";
+  //         o.forEach(function (e) {
+  //           s += stringify(e, language);
+  //         });
+  //         return s;
+  //       }
+
+  //       var env = {
+  //         type: o.type,
+  //         content: stringify(o.content, language),
+  //         tag: "span",
+  //         classes: ["token", o.type],
+  //         attributes: {},
+  //         language: language,
+  //       };
+
+  //       var aliases = o.alias;
+  //       if (aliases) {
+  //         if (Array.isArray(aliases)) {
+  //           Array.prototype.push.apply(env.classes, aliases);
+  //         } else {
+  //           env.classes.push(aliases);
+  //         }
+  //       }
+
+  //       _.hooks.run("wrap", env);
+
+  //       var attributes = "";
+  //       for (var name in env.attributes) {
+  //         attributes +=
+  //           " " +
+  //           name +
+  //           '="' +
+  //           (env.attributes[name] || "").replace(/"/g, "&quot;") +
+  //           '"';
+  //       }
+
+  //       return (
+  //         "<" +
+  //         env.tag +
+  //         ' class="' +
+  //         env.classes.join(" ") +
+  //         '"' +
+  //         attributes +
+  //         ">" +
+  //         env.content +
+  //         "</" +
+  //         env.tag +
+  //         ">"
+  //       );
+  //     };
+
+  //     /**
+  //      * @param {string} text
+  //      * @param {LinkedList<string | Token>} tokenList
+  //      * @param {any} grammar
+  //      * @param {LinkedListNode<string | Token>} startNode
+  //      * @param {number} startPos
+  //      * @param {boolean} [oneshot=false]
+  //      * @param {string} [target]
+  //      */
+  //     function matchGrammar(
+  //       text,
+  //       tokenList,
+  //       grammar,
+  //       startNode,
+  //       startPos,
+  //       oneshot,
+  //       target,
+  //     ) {
+  //       for (var token in grammar) {
+  //         if (!grammar.hasOwnProperty(token) || !grammar[token]) {
+  //           continue;
+  //         }
+
+  //         var patterns = grammar[token];
+  //         patterns = Array.isArray(patterns) ? patterns : [patterns];
+
+  //         for (var j = 0; j < patterns.length; ++j) {
+  //           if (target && target == token + "," + j) {
+  //             return;
+  //           }
+
+  //           var pattern = patterns[j],
+  //             inside = pattern.inside,
+  //             lookbehind = !!pattern.lookbehind,
+  //             greedy = !!pattern.greedy,
+  //             lookbehindLength = 0,
+  //             alias = pattern.alias;
+
+  //           if (greedy && !pattern.pattern.global) {
+  //             // Without the global flag, lastIndex won't work
+  //             var flags = pattern.pattern.toString().match(/[imsuy]*$/)[0];
+  //             pattern.pattern = RegExp(pattern.pattern.source, flags + "g");
+  //           }
+
+  //           pattern = pattern.pattern || pattern;
+
+  //           for (
+  //             // iterate the token list and keep track of the current token/string position
+  //             var currentNode = startNode.next, pos = startPos;
+  //             currentNode !== tokenList.tail;
+  //             pos += currentNode.value.length, currentNode = currentNode.next
+  //           ) {
+  //             var str = currentNode.value;
+
+  //             if (tokenList.length > text.length) {
+  //               // Something went terribly wrong, ABORT, ABORT!
+  //               return;
+  //             }
+
+  //             if (str instanceof Token) {
+  //               continue;
+  //             }
+
+  //             var removeCount = 1; // this is the to parameter of removeBetween
+
+  //             if (greedy && currentNode != tokenList.tail.prev) {
+  //               pattern.lastIndex = pos;
+  //               var match = pattern.exec(text);
+  //               if (!match) {
+  //                 break;
+  //               }
+
+  //               var from =
+  //                 match.index + (lookbehind && match[1] ? match[1].length : 0);
+  //               var to = match.index + match[0].length;
+  //               var p = pos;
+
+  //               // find the node that contains the match
+  //               p += currentNode.value.length;
+  //               while (from >= p) {
+  //                 currentNode = currentNode.next;
+  //                 p += currentNode.value.length;
+  //               }
+  //               // adjust pos (and p)
+  //               p -= currentNode.value.length;
+  //               pos = p;
+
+  //               // the current node is a Token, then the match starts inside another Token, which is invalid
+  //               if (currentNode.value instanceof Token) {
+  //                 continue;
+  //               }
+
+  //               // find the last node which is affected by this match
+  //               for (
+  //                 var k = currentNode;
+  //                 k !== tokenList.tail &&
+  //                 (p < to ||
+  //                   (typeof k.value === "string" && !k.prev.value.greedy));
+  //                 k = k.next
+  //               ) {
+  //                 removeCount++;
+  //                 p += k.value.length;
+  //               }
+  //               removeCount--;
+
+  //               // replace with the new match
+  //               str = text.slice(pos, p);
+  //               match.index -= pos;
+  //             } else {
+  //               pattern.lastIndex = 0;
+
+  //               var match = pattern.exec(str);
+  //             }
+
+  //             if (!match) {
+  //               if (oneshot) {
+  //                 break;
+  //               }
+
+  //               continue;
+  //             }
+
+  //             if (lookbehind) {
+  //               lookbehindLength = match[1] ? match[1].length : 0;
+  //             }
+
+  //             var from = match.index + lookbehindLength,
+  //               match = match[0].slice(lookbehindLength),
+  //               to = from + match.length,
+  //               before = str.slice(0, from),
+  //               after = str.slice(to);
+
+  //             var removeFrom = currentNode.prev;
+
+  //             if (before) {
+  //               removeFrom = addAfter(tokenList, removeFrom, before);
+  //               pos += before.length;
+  //             }
+
+  //             removeRange(tokenList, removeFrom, removeCount);
+
+  //             var wrapped = new Token(
+  //               token,
+  //               inside ? _.tokenize(match, inside) : match,
+  //               alias,
+  //               match,
+  //               greedy,
+  //             );
+  //             currentNode = addAfter(tokenList, removeFrom, wrapped);
+
+  //             if (after) {
+  //               addAfter(tokenList, currentNode, after);
+  //             }
+
+  //             if (removeCount > 1)
+  //               matchGrammar(
+  //                 text,
+  //                 tokenList,
+  //                 grammar,
+  //                 currentNode.prev,
+  //                 pos,
+  //                 true,
+  //                 token + "," + j,
+  //               );
+
+  //             if (oneshot) break;
+  //           }
+  //         }
+  //       }
+  //     }
+
+  //     /**
+  //      * @typedef LinkedListNode
+  //      * @property {T} value
+  //      * @property {LinkedListNode<T> | null} prev The previous node.
+  //      * @property {LinkedListNode<T> | null} next The next node.
+  //      * @template T
+  //      */
+
+  //     /**
+  //      * @template T
+  //      */
+  //     function LinkedList() {
+  //       /** @type {LinkedListNode<T>} */
+  //       var head = { value: null, prev: null, next: null };
+  //       /** @type {LinkedListNode<T>} */
+  //       var tail = { value: null, prev: head, next: null };
+  //       head.next = tail;
+
+  //       /** @type {LinkedListNode<T>} */
+  //       this.head = head;
+  //       /** @type {LinkedListNode<T>} */
+  //       this.tail = tail;
+  //       this.length = 0;
+  //     }
+
+  //     /**
+  //      * Adds a new node with the given value to the list.
+  //      * @param {LinkedList<T>} list
+  //      * @param {LinkedListNode<T>} node
+  //      * @param {T} value
+  //      * @returns {LinkedListNode<T>} The added node.
+  //      * @template T
+  //      */
+  //     function addAfter(list, node, value) {
+  //       // assumes that node != list.tail && values.length >= 0
+  //       var next = node.next;
+
+  //       var newNode = { value: value, prev: node, next: next };
+  //       node.next = newNode;
+  //       next.prev = newNode;
+  //       list.length++;
+
+  //       return newNode;
+  //     }
+  //     /**
+  //      * Removes `count` nodes after the given node. The given node will not be removed.
+  //      * @param {LinkedList<T>} list
+  //      * @param {LinkedListNode<T>} node
+  //      * @param {number} count
+  //      * @template T
+  //      */
+  //     function removeRange(list, node, count) {
+  //       var next = node.next;
+  //       for (var i = 0; i < count && next !== list.tail; i++) {
+  //         next = next.next;
+  //       }
+  //       node.next = next;
+  //       next.prev = node;
+  //       list.length -= i;
+  //     }
+  //     /**
+  //      * @param {LinkedList<T>} list
+  //      * @returns {T[]}
+  //      * @template T
+  //      */
+  //     function toArray(list) {
+  //       var array = [];
+  //       var node = list.head.next;
+  //       while (node !== list.tail) {
+  //         array.push(node.value);
+  //         node = node.next;
+  //       }
+  //       return array;
+  //     }
+
+  //     if (!_self.document) {
+  //       if (!_self.addEventListener) {
+  //         // in Node.js
+  //         return _;
+  //       }
+
+  //       if (!_.disableWorkerMessageHandler) {
+  //         // In worker
+  //         _self.addEventListener(
+  //           "message",
+  //           function (evt) {
+  //             var message = JSON.parse(evt.data),
+  //               lang = message.language,
+  //               code = message.code,
+  //               immediateClose = message.immediateClose;
+
+  //             _self.postMessage(_.highlight(code, _.languages[lang], lang));
+  //             if (immediateClose) {
+  //               _self.close();
+  //             }
+  //           },
+  //           false,
+  //         );
+  //       }
+
+  //       return _;
+  //     }
+
+  //     //Get current script and highlight
+  //     var script = _.util.currentScript();
+
+  //     if (script) {
+  //       _.filename = script.src;
+
+  //       if (script.hasAttribute("data-manual")) {
+  //         _.manual = true;
+  //       }
+  //     }
+
+  //     function highlightAutomaticallyCallback() {
+  //       if (!_.manual) {
+  //         _.highlightAll();
+  //       }
+  //     }
+
+  //     if (!_.manual) {
+  //       // If the document state is "loading", then we'll use DOMContentLoaded.
+  //       // If the document state is "interactive" and the prism.js script is deferred, then we'll also use the
+  //       // DOMContentLoaded event because there might be some plugins or languages which have also been deferred and they
+  //       // might take longer one animation frame to execute which can create a race condition where only some plugins have
+  //       // been loaded when Prism.highlightAll() is executed, depending on how fast resources are loaded.
+  //       // See https://github.com/PrismJS/prism/issues/2102
+  //       var readyState = document.readyState;
+  //       if (
+  //         readyState === "loading" ||
+  //         (readyState === "interactive" && script && script.defer)
+  //       ) {
+  //         document.addEventListener(
+  //           "DOMContentLoaded",
+  //           highlightAutomaticallyCallback,
+  //         );
+  //       } else {
+  //         if (window.requestAnimationFrame) {
+  //           window.requestAnimationFrame(highlightAutomaticallyCallback);
+  //         } else {
+  //           window.setTimeout(highlightAutomaticallyCallback, 16);
+  //         }
+  //       }
+  //     }
+
+  //     return _;
+  //   })(_self);
+
+  //   if (module.exports) {
+  //     module.exports = Prism;
+  //   }
+
+  //   // hack for components to work correctly in node.js
+  //   if (typeof commonjsGlobal !== "undefined") {
+  //     commonjsGlobal.Prism = Prism;
+  //   }
+
+  //   /* **********************************************
+  //      Begin prism-markup.js
+  // ********************************************** */
+
+  //   Prism.languages.markup = {
+  //     comment: /<!--[\s\S]*?-->/,
+  //     prolog: /<\?[\s\S]+?\?>/,
+  //     doctype: {
+  //       pattern:
+  //         /<!DOCTYPE(?:[^>"'[\]]|"[^"]*"|'[^']*')+(?:\[(?:(?!<!--)[^"'\]]|"[^"]*"|'[^']*'|<!--[\s\S]*?-->)*\]\s*)?>/i,
+  //       greedy: true,
+  //     },
+  //     cdata: /<!\[CDATA\[[\s\S]*?]]>/i,
+  //     tag: {
+  //       pattern:
+  //         /<\/?(?!\d)[^\s>\/=$<%]+(?:\s(?:\s*[^\s>\/=]+(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s'">=]+(?=[\s>]))|(?=[\s/>])))+)?\s*\/?>/i,
+  //       greedy: true,
+  //       inside: {
+  //         tag: {
+  //           pattern: /^<\/?[^\s>\/]+/i,
+  //           inside: {
+  //             punctuation: /^<\/?/,
+  //             namespace: /^[^\s>\/:]+:/,
+  //           },
+  //         },
+  //         "attr-value": {
+  //           pattern: /=\s*(?:"[^"]*"|'[^']*'|[^\s'">=]+)/i,
+  //           inside: {
+  //             punctuation: [
+  //               /^=/,
+  //               {
+  //                 pattern: /^(\s*)["']|["']$/,
+  //                 lookbehind: true,
+  //               },
+  //             ],
+  //           },
+  //         },
+  //         punctuation: /\/?>/,
+  //         "attr-name": {
+  //           pattern: /[^\s>\/]+/,
+  //           inside: {
+  //             namespace: /^[^\s>\/:]+:/,
+  //           },
+  //         },
+  //       },
+  //     },
+  //     entity: /&#?[\da-z]{1,8};/i,
+  //   };
+
+  //   Prism.languages.markup["tag"].inside["attr-value"].inside["entity"] =
+  //     Prism.languages.markup["entity"];
+
+  //   // Plugin to make entity title show the real entity, idea by Roman Komarov
+  //   Prism.hooks.add("wrap", function (env) {
+  //     if (env.type === "entity") {
+  //       env.attributes["title"] = env.content.replace(/&amp;/, "&");
+  //     }
+  //   });
+
+  //   Object.defineProperty(Prism.languages.markup.tag, "addInlined", {
+  //     /**
+  //      * Adds an inlined language to markup.
+  //      *
+  //      * An example of an inlined language is CSS with `<style>` tags.
+  //      *
+  //      * @param {string} tagName The name of the tag that contains the inlined language. This name will be treated as
+  //      * case insensitive.
+  //      * @param {string} lang The language key.
+  //      * @example
+  //      * addInlined('style', 'css');
+  //      */
+  //     value: function addInlined(tagName, lang) {
+  //       var includedCdataInside = {};
+  //       includedCdataInside["language-" + lang] = {
+  //         pattern: /(^<!\[CDATA\[)[\s\S]+?(?=\]\]>$)/i,
+  //         lookbehind: true,
+  //         inside: Prism.languages[lang],
+  //       };
+  //       includedCdataInside["cdata"] = /^<!\[CDATA\[|\]\]>$/i;
+
+  //       var inside = {
+  //         "included-cdata": {
+  //           pattern: /<!\[CDATA\[[\s\S]*?\]\]>/i,
+  //           inside: includedCdataInside,
+  //         },
+  //       };
+  //       inside["language-" + lang] = {
+  //         pattern: /[\s\S]+/,
+  //         inside: Prism.languages[lang],
+  //       };
+
+  //       var def = {};
+  //       def[tagName] = {
+  //         pattern: RegExp(
+  //           /(<__[\s\S]*?>)(?:<!\[CDATA\[[\s\S]*?\]\]>\s*|[\s\S])*?(?=<\/__>)/.source.replace(
+  //             /__/g,
+  //             function () {
+  //               return tagName;
+  //             },
+  //           ),
+  //           "i",
+  //         ),
+  //         lookbehind: true,
+  //         greedy: true,
+  //         inside: inside,
+  //       };
+
+  //       Prism.languages.insertBefore("markup", "cdata", def);
+  //     },
+  //   });
+
+  //   Prism.languages.xml = Prism.languages.extend("markup", {});
+  //   Prism.languages.html = Prism.languages.markup;
+  //   Prism.languages.mathml = Prism.languages.markup;
+  //   Prism.languages.svg = Prism.languages.markup;
+
+  //   /* **********************************************
+  //      Begin prism-css.js
+  // ********************************************** */
+
+  //   (function (Prism) {
+  //     var string = /("|')(?:\\(?:\r\n|[\s\S])|(?!\1)[^\\\r\n])*\1/;
+
+  //     Prism.languages.css = {
+  //       comment: /\/\*[\s\S]*?\*\//,
+  //       atrule: {
+  //         pattern: /@[\w-]+[\s\S]*?(?:;|(?=\s*\{))/,
+  //         inside: {
+  //           rule: /^@[\w-]+/,
+  //           "selector-function-argument": {
+  //             pattern:
+  //               /(\bselector\s*\((?!\s*\))\s*)(?:[^()]|\((?:[^()]|\([^()]*\))*\))+?(?=\s*\))/,
+  //             lookbehind: true,
+  //             alias: "selector",
+  //           },
+  //           // See rest below
+  //         },
+  //       },
+  //       url: {
+  //         pattern: RegExp("url\\((?:" + string.source + "|[^\n\r()]*)\\)", "i"),
+  //         greedy: true,
+  //         inside: {
+  //           function: /^url/i,
+  //           punctuation: /^\(|\)$/,
+  //         },
+  //       },
+  //       selector: RegExp(
+  //         "[^{}\\s](?:[^{};\"']|" + string.source + ")*?(?=\\s*\\{)",
+  //       ),
+  //       string: {
+  //         pattern: string,
+  //         greedy: true,
+  //       },
+  //       property: /[-_a-z\xA0-\uFFFF][-\w\xA0-\uFFFF]*(?=\s*:)/i,
+  //       important: /!important\b/i,
+  //       function: /[-a-z0-9]+(?=\()/i,
+  //       punctuation: /[(){};:,]/,
+  //     };
+
+  //     Prism.languages.css["atrule"].inside.rest = Prism.languages.css;
+
+  //     var markup = Prism.languages.markup;
+  //     if (markup) {
+  //       markup.tag.addInlined("style", "css");
+
+  //       Prism.languages.insertBefore(
+  //         "inside",
+  //         "attr-value",
+  //         {
+  //           "style-attr": {
+  //             pattern: /\s*style=("|')(?:\\[\s\S]|(?!\1)[^\\])*\1/i,
+  //             inside: {
+  //               "attr-name": {
+  //                 pattern: /^\s*style/i,
+  //                 inside: markup.tag.inside,
+  //               },
+  //               punctuation: /^\s*=\s*['"]|['"]\s*$/,
+  //               "attr-value": {
+  //                 pattern: /.+/i,
+  //                 inside: Prism.languages.css,
+  //               },
+  //             },
+  //             alias: "language-css",
+  //           },
+  //         },
+  //         markup.tag,
+  //       );
+  //     }
+  //   })(Prism);
+
+  //   /* **********************************************
+  //      Begin prism-clike.js
+  // ********************************************** */
+
+  //   Prism.languages.clike = {
+  //     comment: [
+  //       {
+  //         pattern: /(^|[^\\])\/\*[\s\S]*?(?:\*\/|$)/,
+  //         lookbehind: true,
+  //       },
+  //       {
+  //         pattern: /(^|[^\\:])\/\/.*/,
+  //         lookbehind: true,
+  //         greedy: true,
+  //       },
+  //     ],
+  //     string: {
+  //       pattern: /(["'])(?:\\(?:\r\n|[\s\S])|(?!\1)[^\\\r\n])*\1/,
+  //       greedy: true,
+  //     },
+  //     "class-name": {
+  //       pattern:
+  //         /(\b(?:class|interface|extends|implements|trait|instanceof|new)\s+|\bcatch\s+\()[\w.\\]+/i,
+  //       lookbehind: true,
+  //       inside: {
+  //         punctuation: /[.\\]/,
+  //       },
+  //     },
+  //     keyword:
+  //       /\b(?:if|else|while|do|for|return|in|instanceof|function|new|try|throw|catch|finally|null|break|continue)\b/,
+  //     boolean: /\b(?:true|false)\b/,
+  //     function: /\w+(?=\()/,
+  //     number: /\b0x[\da-f]+\b|(?:\b\d+\.?\d*|\B\.\d+)(?:e[+-]?\d+)?/i,
+  //     operator: /[<>]=?|[!=]=?=?|--?|\+\+?|&&?|\|\|?|[?*/~^%]/,
+  //     punctuation: /[{}[\];(),.:]/,
+  //   };
+
+  //   /* **********************************************
+  //      Begin prism-javascript.js
+  // ********************************************** */
+
+  //   Prism.languages.javascript = Prism.languages.extend("clike", {
+  //     "class-name": [
+  //       Prism.languages.clike["class-name"],
+  //       {
+  //         pattern:
+  //           /(^|[^$\w\xA0-\uFFFF])[_$A-Z\xA0-\uFFFF][$\w\xA0-\uFFFF]*(?=\.(?:prototype|constructor))/,
+  //         lookbehind: true,
+  //       },
+  //     ],
+  //     keyword: [
+  //       {
+  //         pattern: /((?:^|})\s*)(?:catch|finally)\b/,
+  //         lookbehind: true,
+  //       },
+  //       {
+  //         pattern:
+  //           /(^|[^.]|\.\.\.\s*)\b(?:as|async(?=\s*(?:function\b|\(|[$\w\xA0-\uFFFF]|$))|await|break|case|class|const|continue|debugger|default|delete|do|else|enum|export|extends|for|from|function|get|if|implements|import|in|instanceof|interface|let|new|null|of|package|private|protected|public|return|set|static|super|switch|this|throw|try|typeof|undefined|var|void|while|with|yield)\b/,
+  //         lookbehind: true,
+  //       },
+  //     ],
+  //     number:
+  //       /\b(?:(?:0[xX](?:[\dA-Fa-f](?:_[\dA-Fa-f])?)+|0[bB](?:[01](?:_[01])?)+|0[oO](?:[0-7](?:_[0-7])?)+)n?|(?:\d(?:_\d)?)+n|NaN|Infinity)\b|(?:\b(?:\d(?:_\d)?)+\.?(?:\d(?:_\d)?)*|\B\.(?:\d(?:_\d)?)+)(?:[Ee][+-]?(?:\d(?:_\d)?)+)?/,
+  //     // Allow for all non-ASCII characters (See http://stackoverflow.com/a/2008444)
+  //     function:
+  //       /#?[_$a-zA-Z\xA0-\uFFFF][$\w\xA0-\uFFFF]*(?=\s*(?:\.\s*(?:apply|bind|call)\s*)?\()/,
+  //     operator:
+  //       /--|\+\+|\*\*=?|=>|&&|\|\||[!=]==|<<=?|>>>?=?|[-+*/%&|^!=<>]=?|\.{3}|\?[.?]?|[~:]/,
+  //   });
+
+  //   Prism.languages.javascript["class-name"][0].pattern =
+  //     /(\b(?:class|interface|extends|implements|instanceof|new)\s+)[\w.\\]+/;
+
+  //   Prism.languages.insertBefore("javascript", "keyword", {
+  //     regex: {
+  //       pattern:
+  //         /((?:^|[^$\w\xA0-\uFFFF."'\])\s])\s*)\/(?:\[(?:[^\]\\\r\n]|\\.)*]|\\.|[^/\\\[\r\n])+\/[gimyus]{0,6}(?=(?:\s|\/\*[\s\S]*?\*\/)*(?:$|[\r\n,.;:})\]]|\/\/))/,
+  //       lookbehind: true,
+  //       greedy: true,
+  //     },
+  //     // This must be declared before keyword because we use "function" inside the look-forward
+  //     "function-variable": {
+  //       pattern:
+  //         /#?[_$a-zA-Z\xA0-\uFFFF][$\w\xA0-\uFFFF]*(?=\s*[=:]\s*(?:async\s*)?(?:\bfunction\b|(?:\((?:[^()]|\([^()]*\))*\)|[_$a-zA-Z\xA0-\uFFFF][$\w\xA0-\uFFFF]*)\s*=>))/,
+  //       alias: "function",
+  //     },
+  //     parameter: [
+  //       {
+  //         pattern:
+  //           /(function(?:\s+[_$A-Za-z\xA0-\uFFFF][$\w\xA0-\uFFFF]*)?\s*\(\s*)(?!\s)(?:[^()]|\([^()]*\))+?(?=\s*\))/,
+  //         lookbehind: true,
+  //         inside: Prism.languages.javascript,
+  //       },
+  //       {
+  //         pattern: /[_$a-z\xA0-\uFFFF][$\w\xA0-\uFFFF]*(?=\s*=>)/i,
+  //         inside: Prism.languages.javascript,
+  //       },
+  //       {
+  //         pattern: /(\(\s*)(?!\s)(?:[^()]|\([^()]*\))+?(?=\s*\)\s*=>)/,
+  //         lookbehind: true,
+  //         inside: Prism.languages.javascript,
+  //       },
+  //       {
+  //         pattern:
+  //           /((?:\b|\s|^)(?!(?:as|async|await|break|case|catch|class|const|continue|debugger|default|delete|do|else|enum|export|extends|finally|for|from|function|get|if|implements|import|in|instanceof|interface|let|new|null|of|package|private|protected|public|return|set|static|super|switch|this|throw|try|typeof|undefined|var|void|while|with|yield)(?![$\w\xA0-\uFFFF]))(?:[_$A-Za-z\xA0-\uFFFF][$\w\xA0-\uFFFF]*\s*)\(\s*)(?!\s)(?:[^()]|\([^()]*\))+?(?=\s*\)\s*\{)/,
+  //         lookbehind: true,
+  //         inside: Prism.languages.javascript,
+  //       },
+  //     ],
+  //     constant: /\b[A-Z](?:[A-Z_]|\dx?)*\b/,
+  //   });
+
+  //   Prism.languages.insertBefore("javascript", "string", {
+  //     "template-string": {
+  //       pattern:
+  //         /`(?:\\[\s\S]|\${(?:[^{}]|{(?:[^{}]|{[^}]*})*})+}|(?!\${)[^\\`])*`/,
+  //       greedy: true,
+  //       inside: {
+  //         "template-punctuation": {
+  //           pattern: /^`|`$/,
+  //           alias: "string",
+  //         },
+  //         interpolation: {
+  //           pattern:
+  //             /((?:^|[^\\])(?:\\{2})*)\${(?:[^{}]|{(?:[^{}]|{[^}]*})*})+}/,
+  //           lookbehind: true,
+  //           inside: {
+  //             "interpolation-punctuation": {
+  //               pattern: /^\${|}$/,
+  //               alias: "punctuation",
+  //             },
+  //             rest: Prism.languages.javascript,
+  //           },
+  //         },
+  //         string: /[\s\S]+/,
+  //       },
+  //     },
+  //   });
+
+  //   if (Prism.languages.markup) {
+  //     Prism.languages.markup.tag.addInlined("script", "javascript");
+  //   }
+
+  //   Prism.languages.js = Prism.languages.javascript;
+
+  //   /* **********************************************
+  //      Begin prism-file-highlight.js
+  // ********************************************** */
+
+  //   (function () {
+  //     if (
+  //       typeof self === "undefined" ||
+  //       !self.Prism ||
+  //       !self.document ||
+  //       !document.querySelector
+  //     ) {
+  //       return;
+  //     }
+
+  //     /**
+  //      * @param {Element} [container=document]
+  //      */
+  //     self.Prism.fileHighlight = function (container) {
+  //       container = container || document;
+
+  //       var Extensions = {
+  //         js: "javascript",
+  //         py: "python",
+  //         rb: "ruby",
+  //         ps1: "powershell",
+  //         psm1: "powershell",
+  //         sh: "bash",
+  //         bat: "batch",
+  //         h: "c",
+  //         tex: "latex",
+  //       };
+
+  //       Array.prototype.slice
+  //         .call(container.querySelectorAll("pre[data-src]"))
+  //         .forEach(function (pre) {
+  //           // ignore if already loaded
+  //           if (pre.hasAttribute("data-src-loaded")) {
+  //             return;
+  //           }
+
+  //           // load current
+  //           var src = pre.getAttribute("data-src");
+
+  //           var language,
+  //             parent = pre;
+  //           var lang = /\blang(?:uage)?-([\w-]+)\b/i;
+  //           while (parent && !lang.test(parent.className)) {
+  //             parent = parent.parentNode;
+  //           }
+
+  //           if (parent) {
+  //             language = (pre.className.match(lang) || [, ""])[1];
+  //           }
+
+  //           if (!language) {
+  //             var extension = (src.match(/\.(\w+)$/) || [, ""])[1];
+  //             language = Extensions[extension] || extension;
+  //           }
+
+  //           var code = document.createElement("code");
+  //           code.className = "language-" + language;
+
+  //           pre.textContent = "";
+
+  //           code.textContent = "Loading…";
+
+  //           pre.appendChild(code);
+
+  //           var xhr = new XMLHttpRequest();
+
+  //           xhr.open("GET", src, true);
+
+  //           xhr.onreadystatechange = function () {
+  //             if (xhr.readyState == 4) {
+  //               if (xhr.status < 400 && xhr.responseText) {
+  //                 code.textContent = xhr.responseText;
+
+  //                 Prism.highlightElement(code);
+  //                 // mark as loaded
+  //                 pre.setAttribute("data-src-loaded", "");
+  //               } else if (xhr.status >= 400) {
+  //                 code.textContent =
+  //                   "✖ Error " +
+  //                   xhr.status +
+  //                   " while fetching file: " +
+  //                   xhr.statusText;
+  //               } else {
+  //                 code.textContent =
+  //                   "✖ Error: File does not exist or is empty";
+  //               }
+  //             }
+  //           };
+
+  //           xhr.send(null);
+  //         });
+  //     };
+
+  //     document.addEventListener("DOMContentLoaded", function () {
+  //       // execute inside handler, for dropping Event as argument
+  //       self.Prism.fileHighlight();
+  //     });
+  //   })();
+  // });
+
+  // Prism.languages.python = {
+  //   comment: {
+  //     pattern: /(^|[^\\])#.*/,
+  //     lookbehind: true,
+  //   },
+  //   "string-interpolation": {
+  //     pattern:
+  //       /(?:f|rf|fr)(?:("""|''')[\s\S]+?\1|("|')(?:\\.|(?!\2)[^\\\r\n])*\2)/i,
+  //     greedy: true,
+  //     inside: {
+  //       interpolation: {
+  //         // "{" <expression> <optional "!s", "!r", or "!a"> <optional ":" format specifier> "}"
+  //         pattern:
+  //           /((?:^|[^{])(?:{{)*){(?!{)(?:[^{}]|{(?!{)(?:[^{}]|{(?!{)(?:[^{}])+})+})+}/,
+  //         lookbehind: true,
+  //         inside: {
+  //           "format-spec": {
+  //             pattern: /(:)[^:(){}]+(?=}$)/,
+  //             lookbehind: true,
+  //           },
+  //           "conversion-option": {
+  //             pattern: /![sra](?=[:}]$)/,
+  //             alias: "punctuation",
+  //           },
+  //           rest: null,
+  //         },
+  //       },
+  //       string: /[\s\S]+/,
+  //     },
+  //   },
+  //   "triple-quoted-string": {
+  //     pattern: /(?:[rub]|rb|br)?("""|''')[\s\S]+?\1/i,
+  //     greedy: true,
+  //     alias: "string",
+  //   },
+  //   string: {
+  //     pattern: /(?:[rub]|rb|br)?("|')(?:\\.|(?!\1)[^\\\r\n])*\1/i,
+  //     greedy: true,
+  //   },
+  //   function: {
+  //     pattern: /((?:^|\s)def[ \t]+)[a-zA-Z_]\w*(?=\s*\()/g,
+  //     lookbehind: true,
+  //   },
+  //   "class-name": {
+  //     pattern: /(\bclass\s+)\w+/i,
+  //     lookbehind: true,
+  //   },
+  //   decorator: {
+  //     pattern: /(^\s*)@\w+(?:\.\w+)*/im,
+  //     lookbehind: true,
+  //     alias: ["annotation", "punctuation"],
+  //     inside: {
+  //       punctuation: /\./,
+  //     },
+  //   },
+  //   keyword:
+  //     /\b(?:and|as|assert|async|await|break|class|continue|def|del|elif|else|except|exec|finally|for|from|global|if|import|in|is|lambda|nonlocal|not|or|pass|print|raise|return|try|while|with|yield)\b/,
+  //   builtin:
+  //     /\b(?:__import__|abs|all|any|apply|ascii|basestring|bin|bool|buffer|bytearray|bytes|callable|chr|classmethod|cmp|coerce|compile|complex|delattr|dict|dir|divmod|enumerate|eval|execfile|file|filter|float|format|frozenset|getattr|globals|hasattr|hash|help|hex|id|input|int|intern|isinstance|issubclass|iter|len|list|locals|long|map|max|memoryview|min|next|object|oct|open|ord|pow|property|range|raw_input|reduce|reload|repr|reversed|round|set|setattr|slice|sorted|staticmethod|str|sum|super|tuple|type|unichr|unicode|vars|xrange|zip)\b/,
+  //   boolean: /\b(?:True|False|None)\b/,
+  //   number:
+  //     /(?:\b(?=\d)|\B(?=\.))(?:0[bo])?(?:(?:\d|0x[\da-f])[\da-f]*\.?\d*|\.\d+)(?:e[+-]?\d+)?j?\b/i,
+  //   operator: /[-+%=]=?|!=|\*\*?=?|\/\/?=?|<[<=>]?|>[=>]?|[&|^~]/,
+  //   punctuation: /[{}[\];(),.:]/,
+  // };
+
+  // Prism.languages.python["string-interpolation"].inside[
+  //   "interpolation"
+  // ].inside.rest = Prism.languages.python;
+
+  // Prism.languages.py = Prism.languages.python;
+
+  // Prism.languages.clike = {
+  //   comment: [
+  //     {
+  //       pattern: /(^|[^\\])\/\*[\s\S]*?(?:\*\/|$)/,
+  //       lookbehind: true,
+  //     },
+  //     {
+  //       pattern: /(^|[^\\:])\/\/.*/,
+  //       lookbehind: true,
+  //       greedy: true,
+  //     },
+  //   ],
+  //   string: {
+  //     pattern: /(["'])(?:\\(?:\r\n|[\s\S])|(?!\1)[^\\\r\n])*\1/,
+  //     greedy: true,
+  //   },
+  //   "class-name": {
+  //     pattern:
+  //       /(\b(?:class|interface|extends|implements|trait|instanceof|new)\s+|\bcatch\s+\()[\w.\\]+/i,
+  //     lookbehind: true,
+  //     inside: {
+  //       punctuation: /[.\\]/,
+  //     },
+  //   },
+  //   keyword:
+  //     /\b(?:if|else|while|do|for|return|in|instanceof|function|new|try|throw|catch|finally|null|break|continue)\b/,
+  //   boolean: /\b(?:true|false)\b/,
+  //   function: /\w+(?=\()/,
+  //   number: /\b0x[\da-f]+\b|(?:\b\d+\.?\d*|\B\.\d+)(?:e[+-]?\d+)?/i,
+  //   operator: /[<>]=?|[!=]=?=?|--?|\+\+?|&&?|\|\|?|[?*/~^%]/,
+  //   punctuation: /[{}[\];(),.:]/,
+  // };
+
+  // Prism.languages.lua = {
+  //   comment: /^#!.+|--(?:\[(=*)\[[\s\S]*?\]\1\]|.*)/m,
+  //   // \z may be used to skip the following space
+  //   string: {
+  //     pattern:
+  //       /(["'])(?:(?!\1)[^\\\r\n]|\\z(?:\r\n|\s)|\\(?:\r\n|[\s\S]))*\1|\[(=*)\[[\s\S]*?\]\2\]/,
+  //     greedy: true,
+  //   },
+  //   number:
+  //     /\b0x[a-f\d]+\.?[a-f\d]*(?:p[+-]?\d+)?\b|\b\d+(?:\.\B|\.?\d*(?:e[+-]?\d+)?\b)|\B\.\d+(?:e[+-]?\d+)?\b/i,
+  //   keyword:
+  //     /\b(?:and|break|do|else|elseif|end|false|for|function|goto|if|in|local|nil|not|or|repeat|return|then|true|until|while)\b/,
+  //   function: /(?!\d)\w+(?=\s*(?:[({]))/,
+  //   operator: [
+  //     /[-+*%^&|#]|\/\/?|<[<=]?|>[>=]?|[=~]=?/,
+  //     {
+  //       // Match ".." but don't break "..."
+  //       pattern: /(^|[^.])\.\.(?!\.)/,
+  //       lookbehind: true,
+  //     },
+  //   ],
+  //   punctuation: /[\[\](){},;]|\.+|:+/,
+  // };
+
+  // (function (Prism) {
+  //   // $ set | grep '^[A-Z][^[:space:]]*=' | cut -d= -f1 | tr '\n' '|'
+  //   // + LC_ALL, RANDOM, REPLY, SECONDS.
+  //   // + make sure PS1..4 are here as they are not always set,
+  //   // - some useless things.
+  //   var envVars =
+  //     "\\b(?:BASH|BASHOPTS|BASH_ALIASES|BASH_ARGC|BASH_ARGV|BASH_CMDS|BASH_COMPLETION_COMPAT_DIR|BASH_LINENO|BASH_REMATCH|BASH_SOURCE|BASH_VERSINFO|BASH_VERSION|COLORTERM|COLUMNS|COMP_WORDBREAKS|DBUS_SESSION_BUS_ADDRESS|DEFAULTS_PATH|DESKTOP_SESSION|DIRSTACK|DISPLAY|EUID|GDMSESSION|GDM_LANG|GNOME_KEYRING_CONTROL|GNOME_KEYRING_PID|GPG_AGENT_INFO|GROUPS|HISTCONTROL|HISTFILE|HISTFILESIZE|HISTSIZE|HOME|HOSTNAME|HOSTTYPE|IFS|INSTANCE|JOB|LANG|LANGUAGE|LC_ADDRESS|LC_ALL|LC_IDENTIFICATION|LC_MEASUREMENT|LC_MONETARY|LC_NAME|LC_NUMERIC|LC_PAPER|LC_TELEPHONE|LC_TIME|LESSCLOSE|LESSOPEN|LINES|LOGNAME|LS_COLORS|MACHTYPE|MAILCHECK|MANDATORY_PATH|NO_AT_BRIDGE|OLDPWD|OPTERR|OPTIND|ORBIT_SOCKETDIR|OSTYPE|PAPERSIZE|PATH|PIPESTATUS|PPID|PS1|PS2|PS3|PS4|PWD|RANDOM|REPLY|SECONDS|SELINUX_INIT|SESSION|SESSIONTYPE|SESSION_MANAGER|SHELL|SHELLOPTS|SHLVL|SSH_AUTH_SOCK|TERM|UID|UPSTART_EVENTS|UPSTART_INSTANCE|UPSTART_JOB|UPSTART_SESSION|USER|WINDOWID|XAUTHORITY|XDG_CONFIG_DIRS|XDG_CURRENT_DESKTOP|XDG_DATA_DIRS|XDG_GREETER_DATA_DIR|XDG_MENU_PREFIX|XDG_RUNTIME_DIR|XDG_SEAT|XDG_SEAT_PATH|XDG_SESSION_DESKTOP|XDG_SESSION_ID|XDG_SESSION_PATH|XDG_SESSION_TYPE|XDG_VTNR|XMODIFIERS)\\b";
+  //   var insideString = {
+  //     environment: {
+  //       pattern: RegExp("\\$" + envVars),
+  //       alias: "constant",
+  //     },
+  //     variable: [
+  //       // [0]: Arithmetic Environment
+  //       {
+  //         pattern: /\$?\(\([\s\S]+?\)\)/,
+  //         greedy: true,
+  //         inside: {
+  //           // If there is a $ sign at the beginning highlight $(( and )) as variable
+  //           variable: [
+  //             {
+  //               pattern: /(^\$\(\([\s\S]+)\)\)/,
+  //               lookbehind: true,
+  //             },
+  //             /^\$\(\(/,
+  //           ],
+  //           number: /\b0x[\dA-Fa-f]+\b|(?:\b\d+\.?\d*|\B\.\d+)(?:[Ee]-?\d+)?/,
+  //           // Operators according to https://www.gnu.org/software/bash/manual/bashref.html#Shell-Arithmetic
+  //           operator:
+  //             /--?|-=|\+\+?|\+=|!=?|~|\*\*?|\*=|\/=?|%=?|<<=?|>>=?|<=?|>=?|==?|&&?|&=|\^=?|\|\|?|\|=|\?|:/,
+  //           // If there is no $ sign at the beginning highlight (( and )) as punctuation
+  //           punctuation: /\(\(?|\)\)?|,|;/,
+  //         },
+  //       },
+  //       // [1]: Command Substitution
+  //       {
+  //         pattern: /\$\((?:\([^)]+\)|[^()])+\)|`[^`]+`/,
+  //         greedy: true,
+  //         inside: {
+  //           variable: /^\$\(|^`|\)$|`$/,
+  //         },
+  //       },
+  //       // [2]: Brace expansion
+  //       {
+  //         pattern: /\$\{[^}]+\}/,
+  //         greedy: true,
+  //         inside: {
+  //           operator: /:[-=?+]?|[!\/]|##?|%%?|\^\^?|,,?/,
+  //           punctuation: /[\[\]]/,
+  //           environment: {
+  //             pattern: RegExp("(\\{)" + envVars),
+  //             lookbehind: true,
+  //             alias: "constant",
+  //           },
+  //         },
+  //       },
+  //       /\$(?:\w+|[#?*!@$])/,
+  //     ],
+  //     // Escape sequences from echo and printf's manuals, and escaped quotes.
+  //     entity:
+  //       /\\(?:[abceEfnrtv\\"]|O?[0-7]{1,3}|x[0-9a-fA-F]{1,2}|u[0-9a-fA-F]{4}|U[0-9a-fA-F]{8})/,
+  //   };
+
+  //   Prism.languages.bash = {
+  //     shebang: {
+  //       pattern: /^#!\s*\/.*/,
+  //       alias: "important",
+  //     },
+  //     comment: {
+  //       pattern: /(^|[^"{\\$])#.*/,
+  //       lookbehind: true,
+  //     },
+  //     "function-name": [
+  //       // a) function foo {
+  //       // b) foo() {
+  //       // c) function foo() {
+  //       // but not “foo {”
+  //       {
+  //         // a) and c)
+  //         pattern: /(\bfunction\s+)\w+(?=(?:\s*\(?:\s*\))?\s*\{)/,
+  //         lookbehind: true,
+  //         alias: "function",
+  //       },
+  //       {
+  //         // b)
+  //         pattern: /\b\w+(?=\s*\(\s*\)\s*\{)/,
+  //         alias: "function",
+  //       },
+  //     ],
+  //     // Highlight variable names as variables in for and select beginnings.
+  //     "for-or-select": {
+  //       pattern: /(\b(?:for|select)\s+)\w+(?=\s+in\s)/,
+  //       alias: "variable",
+  //       lookbehind: true,
+  //     },
+  //     // Highlight variable names as variables in the left-hand part
+  //     // of assignments (“=” and “+=”).
+  //     "assign-left": {
+  //       pattern: /(^|[\s;|&]|[<>]\()\w+(?=\+?=)/,
+  //       inside: {
+  //         environment: {
+  //           pattern: RegExp("(^|[\\s;|&]|[<>]\\()" + envVars),
+  //           lookbehind: true,
+  //           alias: "constant",
+  //         },
+  //       },
+  //       alias: "variable",
+  //       lookbehind: true,
+  //     },
+  //     string: [
+  //       // Support for Here-documents https://en.wikipedia.org/wiki/Here_document
+  //       {
+  //         pattern:
+  //           /((?:^|[^<])<<-?\s*)(\w+?)\s*(?:\r?\n|\r)[\s\S]*?(?:\r?\n|\r)\2/,
+  //         lookbehind: true,
+  //         greedy: true,
+  //         inside: insideString,
+  //       },
+  //       // Here-document with quotes around the tag
+  //       // → No expansion (so no “inside”).
+  //       {
+  //         pattern:
+  //           /((?:^|[^<])<<-?\s*)(["'])(\w+)\2\s*(?:\r?\n|\r)[\s\S]*?(?:\r?\n|\r)\3/,
+  //         lookbehind: true,
+  //         greedy: true,
+  //       },
+  //       // “Normal” string
+  //       {
+  //         pattern:
+  //           /(^|[^\\](?:\\\\)*)(["'])(?:\\[\s\S]|\$\([^)]+\)|`[^`]+`|(?!\2)[^\\])*\2/,
+  //         lookbehind: true,
+  //         greedy: true,
+  //         inside: insideString,
+  //       },
+  //     ],
+  //     environment: {
+  //       pattern: RegExp("\\$?" + envVars),
+  //       alias: "constant",
+  //     },
+  //     variable: insideString.variable,
+  //     function: {
+  //       pattern:
+  //         /(^|[\s;|&]|[<>]\()(?:add|apropos|apt|aptitude|apt-cache|apt-get|aspell|automysqlbackup|awk|basename|bash|bc|bconsole|bg|bzip2|cal|cat|cfdisk|chgrp|chkconfig|chmod|chown|chroot|cksum|clear|cmp|column|comm|cp|cron|crontab|csplit|curl|cut|date|dc|dd|ddrescue|debootstrap|df|diff|diff3|dig|dir|dircolors|dirname|dirs|dmesg|du|egrep|eject|env|ethtool|expand|expect|expr|fdformat|fdisk|fg|fgrep|file|find|fmt|fold|format|free|fsck|ftp|fuser|gawk|git|gparted|grep|groupadd|groupdel|groupmod|groups|grub-mkconfig|gzip|halt|head|hg|history|host|hostname|htop|iconv|id|ifconfig|ifdown|ifup|import|install|ip|jobs|join|kill|killall|less|link|ln|locate|logname|logrotate|look|lpc|lpr|lprint|lprintd|lprintq|lprm|ls|lsof|lynx|make|man|mc|mdadm|mkconfig|mkdir|mke2fs|mkfifo|mkfs|mkisofs|mknod|mkswap|mmv|more|most|mount|mtools|mtr|mutt|mv|nano|nc|netstat|nice|nl|nohup|notify-send|npm|nslookup|op|open|parted|passwd|paste|pathchk|ping|pkill|pnpm|popd|pr|printcap|printenv|ps|pushd|pv|quota|quotacheck|quotactl|ram|rar|rcp|reboot|remsync|rename|renice|rev|rm|rmdir|rpm|rsync|scp|screen|sdiff|sed|sendmail|seq|service|sftp|sh|shellcheck|shuf|shutdown|sleep|slocate|sort|split|ssh|stat|strace|su|sudo|sum|suspend|swapon|sync|tac|tail|tar|tee|time|timeout|top|touch|tr|traceroute|tsort|tty|umount|uname|unexpand|uniq|units|unrar|unshar|unzip|update-grub|uptime|useradd|userdel|usermod|users|uudecode|uuencode|v|vdir|vi|vim|virsh|vmstat|wait|watch|wc|wget|whereis|which|who|whoami|write|xargs|xdg-open|yarn|yes|zenity|zip|zsh|zypper)(?=$|[)\s;|&])/,
+  //       lookbehind: true,
+  //     },
+  //     keyword: {
+  //       pattern:
+  //         /(^|[\s;|&]|[<>]\()(?:if|then|else|elif|fi|for|while|in|case|esac|function|select|do|done|until)(?=$|[)\s;|&])/,
+  //       lookbehind: true,
+  //     },
+  //     // https://www.gnu.org/software/bash/manual/html_node/Shell-Builtin-Commands.html
+  //     builtin: {
+  //       pattern:
+  //         /(^|[\s;|&]|[<>]\()(?:\.|:|break|cd|continue|eval|exec|exit|export|getopts|hash|pwd|readonly|return|shift|test|times|trap|umask|unset|alias|bind|builtin|caller|command|declare|echo|enable|help|let|local|logout|mapfile|printf|read|readarray|source|type|typeset|ulimit|unalias|set|shopt)(?=$|[)\s;|&])/,
+  //       lookbehind: true,
+  //       // Alias added to make those easier to distinguish from strings.
+  //       alias: "class-name",
+  //     },
+  //     boolean: {
+  //       pattern: /(^|[\s;|&]|[<>]\()(?:true|false)(?=$|[)\s;|&])/,
+  //       lookbehind: true,
+  //     },
+  //     "file-descriptor": {
+  //       pattern: /\B&\d\b/,
+  //       alias: "important",
+  //     },
+  //     operator: {
+  //       // Lots of redirections here, but not just that.
+  //       pattern:
+  //         /\d?<>|>\||\+=|==?|!=?|=~|<<[<-]?|[&\d]?>>|\d?[<>]&?|&[>&]?|\|[&|]?|<=?|>=?/,
+  //       inside: {
+  //         "file-descriptor": {
+  //           pattern: /^\d/,
+  //           alias: "important",
+  //         },
+  //       },
+  //     },
+  //     punctuation: /\$?\(\(?|\)\)?|\.\.|[{}[\];\\]/,
+  //     number: {
+  //       pattern: /(^|\s)(?:[1-9]\d*|0)(?:[.,]\d+)?\b/,
+  //       lookbehind: true,
+  //     },
+  //   };
+
+  //   /* Patterns in command substitution. */
+  //   var toBeCopied = [
+  //     "comment",
+  //     "function-name",
+  //     "for-or-select",
+  //     "assign-left",
+  //     "string",
+  //     "environment",
+  //     "function",
+  //     "keyword",
+  //     "builtin",
+  //     "boolean",
+  //     "file-descriptor",
+  //     "operator",
+  //     "punctuation",
+  //     "number",
+  //   ];
+  //   var inside = insideString.variable[1].inside;
+  //   for (var i = 0; i < toBeCopied.length; i++) {
+  //     inside[toBeCopied[i]] = Prism.languages.bash[toBeCopied[i]];
+  //   }
+
+  //   Prism.languages.shell = Prism.languages.bash;
+  // })(Prism);
+
+  // Prism.languages.go = Prism.languages.extend("clike", {
+  //   keyword:
+  //     /\b(?:break|case|chan|const|continue|default|defer|else|fallthrough|for|func|go(?:to)?|if|import|interface|map|package|range|return|select|struct|switch|type|var)\b/,
+  //   builtin:
+  //     /\b(?:bool|byte|complex(?:64|128)|error|float(?:32|64)|rune|string|u?int(?:8|16|32|64)?|uintptr|append|cap|close|complex|copy|delete|imag|len|make|new|panic|print(?:ln)?|real|recover)\b/,
+  //   boolean: /\b(?:_|iota|nil|true|false)\b/,
+  //   operator:
+  //     /[*\/%^!=]=?|\+[=+]?|-[=-]?|\|[=|]?|&(?:=|&|\^=?)?|>(?:>=?|=)?|<(?:<=?|=|-)?|:=|\.\.\./,
+  //   number: /(?:\b0x[a-f\d]+|(?:\b\d+\.?\d*|\B\.\d+)(?:e[-+]?\d+)?)i?/i,
+  //   string: {
+  //     pattern: /(["'`])(?:\\[\s\S]|(?!\1)[^\\])*\1/,
+  //     greedy: true,
+  //   },
+  // });
+  // delete Prism.languages.go["class-name"];
+
+  // (function (Prism) {
+  //   // Allow only one line break
+  //   var inner = /(?:\\.|[^\\\n\r]|(?:\n|\r\n?)(?!\n|\r\n?))/.source;
+
+  //   /**
+  //    * This function is intended for the creation of the bold or italic pattern.
+  //    *
+  //    * This also adds a lookbehind group to the given pattern to ensure that the pattern is not backslash-escaped.
+  //    *
+  //    * _Note:_ Keep in mind that this adds a capturing group.
+  //    *
+  //    * @param {string} pattern
+  //    * @param {boolean} starAlternative Whether to also add an alternative where all `_`s are replaced with `*`s.
+  //    * @returns {RegExp}
+  //    */
+  //   function createInline(pattern, starAlternative) {
+  //     pattern = pattern.replace(/<inner>/g, function () {
+  //       return inner;
+  //     });
+  //     if (starAlternative) {
+  //       pattern = pattern + "|" + pattern.replace(/_/g, "\\*");
+  //     }
+  //     return RegExp(/((?:^|[^\\])(?:\\{2})*)/.source + "(?:" + pattern + ")");
+  //   }
+
+  //   var tableCell = /(?:\\.|``.+?``|`[^`\r\n]+`|[^\\|\r\n`])+/.source;
+  //   var tableRow = /\|?__(?:\|__)+\|?(?:(?:\n|\r\n?)|$)/.source.replace(
+  //     /__/g,
+  //     function () {
+  //       return tableCell;
+  //     },
+  //   );
+  //   var tableLine =
+  //     /\|?[ \t]*:?-{3,}:?[ \t]*(?:\|[ \t]*:?-{3,}:?[ \t]*)+\|?(?:\n|\r\n?)/
+  //       .source;
+
+  //   Prism.languages.markdown = Prism.languages.extend("markup", {});
+  //   Prism.languages.insertBefore("markdown", "prolog", {
+  //     blockquote: {
+  //       // > ...
+  //       pattern: /^>(?:[\t ]*>)*/m,
+  //       alias: "punctuation",
+  //     },
+  //     table: {
+  //       pattern: RegExp(
+  //         "^" + tableRow + tableLine + "(?:" + tableRow + ")*",
+  //         "m",
+  //       ),
+  //       inside: {
+  //         "table-data-rows": {
+  //           pattern: RegExp(
+  //             "^(" + tableRow + tableLine + ")(?:" + tableRow + ")*$",
+  //           ),
+  //           lookbehind: true,
+  //           inside: {
+  //             "table-data": {
+  //               pattern: RegExp(tableCell),
+  //               inside: Prism.languages.markdown,
+  //             },
+  //             punctuation: /\|/,
+  //           },
+  //         },
+  //         "table-line": {
+  //           pattern: RegExp("^(" + tableRow + ")" + tableLine + "$"),
+  //           lookbehind: true,
+  //           inside: {
+  //             punctuation: /\||:?-{3,}:?/,
+  //           },
+  //         },
+  //         "table-header-row": {
+  //           pattern: RegExp("^" + tableRow + "$"),
+  //           inside: {
+  //             "table-header": {
+  //               pattern: RegExp(tableCell),
+  //               alias: "important",
+  //               inside: Prism.languages.markdown,
+  //             },
+  //             punctuation: /\|/,
+  //           },
+  //         },
+  //       },
+  //     },
+  //     code: [
+  //       {
+  //         // Prefixed by 4 spaces or 1 tab and preceded by an empty line
+  //         pattern:
+  //           /((?:^|\n)[ \t]*\n|(?:^|\r\n?)[ \t]*\r\n?)(?: {4}|\t).+(?:(?:\n|\r\n?)(?: {4}|\t).+)*/,
+  //         lookbehind: true,
+  //         alias: "keyword",
+  //       },
+  //       {
+  //         // `code`
+  //         // ``code``
+  //         pattern: /``.+?``|`[^`\r\n]+`/,
+  //         alias: "keyword",
+  //       },
+  //       {
+  //         // ```optional language
+  //         // code block
+  //         // ```
+  //         pattern: /^```[\s\S]*?^```$/m,
+  //         greedy: true,
+  //         inside: {
+  //           "code-block": {
+  //             pattern: /^(```.*(?:\n|\r\n?))[\s\S]+?(?=(?:\n|\r\n?)^```$)/m,
+  //             lookbehind: true,
+  //           },
+  //           "code-language": {
+  //             pattern: /^(```).+/,
+  //             lookbehind: true,
+  //           },
+  //           punctuation: /```/,
+  //         },
+  //       },
+  //     ],
+  //     title: [
+  //       {
+  //         // title 1
+  //         // =======
+
+  //         // title 2
+  //         // -------
+  //         pattern: /\S.*(?:\n|\r\n?)(?:==+|--+)(?=[ \t]*$)/m,
+  //         alias: "important",
+  //         inside: {
+  //           punctuation: /==+$|--+$/,
+  //         },
+  //       },
+  //       {
+  //         // # title 1
+  //         // ###### title 6
+  //         pattern: /(^\s*)#+.+/m,
+  //         lookbehind: true,
+  //         alias: "important",
+  //         inside: {
+  //           punctuation: /^#+|#+$/,
+  //         },
+  //       },
+  //     ],
+  //     hr: {
+  //       // ***
+  //       // ---
+  //       // * * *
+  //       // -----------
+  //       pattern: /(^\s*)([*-])(?:[\t ]*\2){2,}(?=\s*$)/m,
+  //       lookbehind: true,
+  //       alias: "punctuation",
+  //     },
+  //     list: {
+  //       // * item
+  //       // + item
+  //       // - item
+  //       // 1. item
+  //       pattern: /(^\s*)(?:[*+-]|\d+\.)(?=[\t ].)/m,
+  //       lookbehind: true,
+  //       alias: "punctuation",
+  //     },
+  //     "url-reference": {
+  //       // [id]: http://example.com "Optional title"
+  //       // [id]: http://example.com 'Optional title'
+  //       // [id]: http://example.com (Optional title)
+  //       // [id]: <http://example.com> "Optional title"
+  //       pattern:
+  //         /!?\[[^\]]+\]:[\t ]+(?:\S+|<(?:\\.|[^>\\])+>)(?:[\t ]+(?:"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\((?:\\.|[^)\\])*\)))?/,
+  //       inside: {
+  //         variable: {
+  //           pattern: /^(!?\[)[^\]]+/,
+  //           lookbehind: true,
+  //         },
+  //         string:
+  //           /(?:"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\((?:\\.|[^)\\])*\))$/,
+  //         punctuation: /^[\[\]!:]|[<>]/,
+  //       },
+  //       alias: "url",
+  //     },
+  //     bold: {
+  //       // **strong**
+  //       // __strong__
+
+  //       // allow one nested instance of italic text using the same delimiter
+  //       pattern: createInline(
+  //         /__(?:(?!_)<inner>|_(?:(?!_)<inner>)+_)+__/.source,
+  //         true,
+  //       ),
+  //       lookbehind: true,
+  //       greedy: true,
+  //       inside: {
+  //         content: {
+  //           pattern: /(^..)[\s\S]+(?=..$)/,
+  //           lookbehind: true,
+  //           inside: {}, // see below
+  //         },
+  //         punctuation: /\*\*|__/,
+  //       },
+  //     },
+  //     italic: {
+  //       // *em*
+  //       // _em_
+
+  //       // allow one nested instance of bold text using the same delimiter
+  //       pattern: createInline(
+  //         /_(?:(?!_)<inner>|__(?:(?!_)<inner>)+__)+_/.source,
+  //         true,
+  //       ),
+  //       lookbehind: true,
+  //       greedy: true,
+  //       inside: {
+  //         content: {
+  //           pattern: /(^.)[\s\S]+(?=.$)/,
+  //           lookbehind: true,
+  //           inside: {}, // see below
+  //         },
+  //         punctuation: /[*_]/,
+  //       },
+  //     },
+  //     strike: {
+  //       // ~~strike through~~
+  //       // ~strike~
+  //       pattern: createInline(/(~~?)(?:(?!~)<inner>)+?\2/.source, false),
+  //       lookbehind: true,
+  //       greedy: true,
+  //       inside: {
+  //         content: {
+  //           pattern: /(^~~?)[\s\S]+(?=\1$)/,
+  //           lookbehind: true,
+  //           inside: {}, // see below
+  //         },
+  //         punctuation: /~~?/,
+  //       },
+  //     },
+  //     url: {
+  //       // [example](http://example.com "Optional title")
+  //       // [example][id]
+  //       // [example] [id]
+  //       pattern: createInline(
+  //         /!?\[(?:(?!\])<inner>)+\](?:\([^\s)]+(?:[\t ]+"(?:\\.|[^"\\])*")?\)| ?\[(?:(?!\])<inner>)+\])/
+  //           .source,
+  //         false,
+  //       ),
+  //       lookbehind: true,
+  //       greedy: true,
+  //       inside: {
+  //         variable: {
+  //           pattern: /(\[)[^\]]+(?=\]$)/,
+  //           lookbehind: true,
+  //         },
+  //         content: {
+  //           pattern: /(^!?\[)[^\]]+(?=\])/,
+  //           lookbehind: true,
+  //           inside: {}, // see below
+  //         },
+  //         string: {
+  //           pattern: /"(?:\\.|[^"\\])*"(?=\)$)/,
+  //         },
+  //       },
+  //     },
+  //   });
+
+  //   ["url", "bold", "italic", "strike"].forEach(function (token) {
+  //     ["url", "bold", "italic", "strike"].forEach(function (inside) {
+  //       if (token !== inside) {
+  //         Prism.languages.markdown[token].inside.content.inside[inside] =
+  //           Prism.languages.markdown[inside];
+  //       }
+  //     });
+  //   });
+
+  //   Prism.hooks.add("after-tokenize", function (env) {
+  //     if (env.language !== "markdown" && env.language !== "md") {
+  //       return;
+  //     }
+
+  //     function walkTokens(tokens) {
+  //       if (!tokens || typeof tokens === "string") {
+  //         return;
+  //       }
+
+  //       for (var i = 0, l = tokens.length; i < l; i++) {
+  //         var token = tokens[i];
+
+  //         if (token.type !== "code") {
+  //           walkTokens(token.content);
+  //           continue;
+  //         }
+
+  //         /*
+  //          * Add the correct `language-xxxx` class to this code block. Keep in mind that the `code-language` token
+  //          * is optional. But the grammar is defined so that there is only one case we have to handle:
+  //          *
+  //          * token.content = [
+  //          *     <span class="punctuation">```</span>,
+  //          *     <span class="code-language">xxxx</span>,
+  //          *     '\n', // exactly one new lines (\r or \n or \r\n)
+  //          *     <span class="code-block">...</span>,
+  //          *     '\n', // exactly one new lines again
+  //          *     <span class="punctuation">```</span>
+  //          * ];
+  //          */
+
+  //         var codeLang = token.content[1];
+  //         var codeBlock = token.content[3];
+
+  //         if (
+  //           codeLang &&
+  //           codeBlock &&
+  //           codeLang.type === "code-language" &&
+  //           codeBlock.type === "code-block" &&
+  //           typeof codeLang.content === "string"
+  //         ) {
+  //           // this might be a language that Prism does not support
+
+  //           // do some replacements to support C++, C#, and F#
+  //           var lang = codeLang.content
+  //             .replace(/\b#/g, "sharp")
+  //             .replace(/\b\+\+/g, "pp");
+  //           // only use the first word
+  //           lang = (/[a-z][\w-]*/i.exec(lang) || [""])[0].toLowerCase();
+  //           var alias = "language-" + lang;
+
+  //           // add alias
+  //           if (!codeBlock.alias) {
+  //             codeBlock.alias = [alias];
+  //           } else if (typeof codeBlock.alias === "string") {
+  //             codeBlock.alias = [codeBlock.alias, alias];
+  //           } else {
+  //             codeBlock.alias.push(alias);
+  //           }
+  //         }
+  //       }
+  //     }
+
+  //     walkTokens(env.tokens);
+  //   });
+
+  //   Prism.hooks.add("wrap", function (env) {
+  //     if (env.type !== "code-block") {
+  //       return;
+  //     }
+
+  //     var codeLang = "";
+  //     for (var i = 0, l = env.classes.length; i < l; i++) {
+  //       var cls = env.classes[i];
+  //       var match = /language-(.+)/.exec(cls);
+  //       if (match) {
+  //         codeLang = match[1];
+  //         break;
+  //       }
+  //     }
+
+  //     var grammar = Prism.languages[codeLang];
+
+  //     if (!grammar) {
+  //       if (codeLang && codeLang !== "none" && Prism.plugins.autoloader) {
+  //         var id =
+  //           "md-" +
+  //           new Date().valueOf() +
+  //           "-" +
+  //           Math.floor(Math.random() * 1e16);
+  //         env.attributes["id"] = id;
+
+  //         Prism.plugins.autoloader.loadLanguages(codeLang, function () {
+  //           var ele = document.getElementById(id);
+  //           if (ele) {
+  //             ele.innerHTML = Prism.highlight(
+  //               ele.textContent,
+  //               Prism.languages[codeLang],
+  //               codeLang,
+  //             );
+  //           }
+  //         });
+  //       }
+  //     } else {
+  //       // reverse Prism.util.encode
+  //       var code = env.content.replace(/&lt;/g, "<").replace(/&amp;/g, "&");
+
+  //       env.content = Prism.highlight(code, grammar, codeLang);
+  //     }
+  //   });
+
+  //   Prism.languages.md = Prism.languages.markdown;
+  // })(Prism);
+
+  // Prism.languages.julia = {
+  //   comment: {
+  //     pattern: /(^|[^\\])#.*/,
+  //     lookbehind: true,
+  //   },
+  //   string: /("""|''')[\s\S]+?\1|("|')(?:\\.|(?!\2)[^\\\r\n])*\2/,
+  //   keyword:
+  //     /\b(?:abstract|baremodule|begin|bitstype|break|catch|ccall|const|continue|do|else|elseif|end|export|finally|for|function|global|if|immutable|import|importall|in|let|local|macro|module|print|println|quote|return|struct|try|type|typealias|using|while)\b/,
+  //   boolean: /\b(?:true|false)\b/,
+  //   number:
+  //     /(?:\b(?=\d)|\B(?=\.))(?:0[box])?(?:[\da-f]+\.?\d*|\.\d+)(?:[efp][+-]?\d+)?j?/i,
+  //   operator:
+  //     /[-+*^%÷&$\\]=?|\/[\/=]?|!=?=?|\|[=>]?|<(?:<=?|[=:])?|>(?:=|>>?=?)?|==?=?|[~≠≤≥]/,
+  //   punctuation: /[{}[\];(),.:]/,
+  //   constant: /\b(?:(?:NaN|Inf)(?:16|32|64)?)\b/,
+  // };
+
+//   var css =
+//     '/**\n * prism.js default theme for JavaScript, CSS and HTML\n * Based on dabblet (http://dabblet.com)\n * @author Lea Verou\n */\n\ncode[class*="language-"],\npre[class*="language-"] {\n\tcolor: black;\n\tbackground: none;\n\ttext-shadow: 0 1px white;\n\tfont-family: Consolas, Monaco, \'Andale Mono\', \'Ubuntu Mono\', monospace;\n\tfont-size: 1em;\n\ttext-align: left;\n\twhite-space: pre;\n\tword-spacing: normal;\n\tword-break: normal;\n\tword-wrap: normal;\n\tline-height: 1.5;\n\n\t-moz-tab-size: 4;\n\t-o-tab-size: 4;\n\ttab-size: 4;\n\n\t-webkit-hyphens: none;\n\t-moz-hyphens: none;\n\t-ms-hyphens: none;\n\thyphens: none;\n}\n\npre[class*="language-"]::-moz-selection, pre[class*="language-"] ::-moz-selection,\ncode[class*="language-"]::-moz-selection, code[class*="language-"] ::-moz-selection {\n\ttext-shadow: none;\n\tbackground: #b3d4fc;\n}\n\npre[class*="language-"]::selection, pre[class*="language-"] ::selection,\ncode[class*="language-"]::selection, code[class*="language-"] ::selection {\n\ttext-shadow: none;\n\tbackground: #b3d4fc;\n}\n\n@media print {\n\tcode[class*="language-"],\n\tpre[class*="language-"] {\n\t\ttext-shadow: none;\n\t}\n}\n\n/* Code blocks */\npre[class*="language-"] {\n\tpadding: 1em;\n\tmargin: .5em 0;\n\toverflow: auto;\n}\n\n:not(pre) > code[class*="language-"],\npre[class*="language-"] {\n\tbackground: #f5f2f0;\n}\n\n/* Inline code */\n:not(pre) > code[class*="language-"] {\n\tpadding: .1em;\n\tborder-radius: .3em;\n\twhite-space: normal;\n}\n\n.token.comment,\n.token.prolog,\n.token.doctype,\n.token.cdata {\n\tcolor: slategray;\n}\n\n.token.punctuation {\n\tcolor: #999;\n}\n\n.token.namespace {\n\topacity: .7;\n}\n\n.token.property,\n.token.tag,\n.token.boolean,\n.token.number,\n.token.constant,\n.token.symbol,\n.token.deleted {\n\tcolor: #905;\n}\n\n.token.selector,\n.token.attr-name,\n.token.string,\n.token.char,\n.token.builtin,\n.token.inserted {\n\tcolor: #690;\n}\n\n.token.operator,\n.token.entity,\n.token.url,\n.language-css .token.string,\n.style .token.string {\n\tcolor: #9a6e3a;\n\tbackground: hsla(0, 0%, 100%, .5);\n}\n\n.token.atrule,\n.token.attr-value,\n.token.keyword {\n\tcolor: #07a;\n}\n\n.token.function,\n.token.class-name {\n\tcolor: #DD4A68;\n}\n\n.token.regex,\n.token.important,\n.token.variable {\n\tcolor: #e90;\n}\n\n.token.important,\n.token.bold {\n\tfont-weight: bold;\n}\n.token.italic {\n\tfont-style: italic;\n}\n\n.token.entity {\n\tcursor: help;\n}\n';
+
+//   // Copyright 2018 The Distill Template Authors
+
+//   const T$4 = Template(
+//     "d-code",
+//     `
+// <style>
+
+// code {
+//   white-space: nowrap;
+//   background: rgba(0, 0, 0, 0.04);
+//   border-radius: 2px;
+//   padding: 4px 7px;
+//   font-size: 15px;
+//   color: rgba(0, 0, 0, 0.6);
+// }
+
+// pre code {
+//   display: block;
+//   border-left: 2px solid rgba(0, 0, 0, .1);
+//   padding: 0 0 0 36px;
+// }
+
+// ${css}
+// </style>
+
+// <code id="code-container"></code>
+
+// `,
+//   );
+
+  // class Code extends Mutating(T$4(HTMLElement)) {
+  //   renderContent() {
+  //     // check if language can be highlighted
+  //     this.languageName = this.getAttribute("language");
+  //     if (!this.languageName) {
+  //       console.warn(
+  //         'You need to provide a language attribute to your <d-code> block to let us know how to highlight your code; e.g.:\n <d-code language="python">zeros = np.zeros(shape)</d-code>.',
+  //       );
+  //       return;
+  //     }
+  //     const language = prism.languages[this.languageName];
+  //     if (language == undefined) {
+  //       console.warn(
+  //         `Distill does not yet support highlighting your code block in "${this.languageName}'.`,
+  //       );
+  //       return;
+  //     }
+
+  //     let content = this.textContent;
+  //     const codeTag = this.shadowRoot.querySelector("#code-container");
+
+  //     if (this.hasAttribute("block")) {
+  //       // normalize the tab indents
+  //       content = content.replace(/\n/, "");
+  //       const tabs = content.match(/\s*/);
+  //       content = content.replace(new RegExp("\n" + tabs, "g"), "\n");
+  //       content = content.trim();
+  //       // wrap code block in pre tag if needed
+  //       if (codeTag.parentNode instanceof ShadowRoot) {
+  //         const preTag = document.createElement("pre");
+  //         this.shadowRoot.removeChild(codeTag);
+  //         preTag.appendChild(codeTag);
+  //         this.shadowRoot.appendChild(preTag);
+  //       }
+  //     }
+
+  //     codeTag.className = `language-${this.languageName}`;
+  //     codeTag.innerHTML = prism.highlight(content, language);
+  //   }
+  // }
 
   // Copyright 2018 The Distill Template Authors
 
@@ -4297,7 +4609,7 @@ span {
   <span id="fn-" data-hover-ref=""></span>
 </sup>
 
-`
+`,
   );
 
   class Footnote extends T$5(HTMLElement) {
@@ -4372,7 +4684,7 @@ d-footnote-list a.footnote-backlink {
 <h3>Footnotes</h3>
 <ol></ol>
 `,
-    false
+    false,
   );
 
   class FootnoteList extends T$6(HTMLElement) {
@@ -4463,7 +4775,7 @@ d-footnote-list a.footnote-backlink {
     <slot></slot>
   </div>
 </div>
-`
+`,
   );
 
   class HoverBox extends T$7(HTMLElement) {
@@ -4495,7 +4807,7 @@ d-footnote-list a.footnote-backlink {
         (event) => {
           event.stopPropagation();
         },
-        { passive: true }
+        { passive: true },
       );
       // Close box when touching outside box
       document.body.addEventListener(
@@ -4503,7 +4815,7 @@ d-footnote-list a.footnote-backlink {
         () => {
           this.hide();
         },
-        { passive: true }
+        { passive: true },
       );
     }
 
@@ -4530,7 +4842,7 @@ d-footnote-list a.footnote-backlink {
           // Don't trigger body touchstart event when touching link
           event.stopPropagation();
         },
-        { passive: true }
+        { passive: true },
       );
     }
 
@@ -4598,7 +4910,7 @@ d-references {
 }
 </style>
 `,
-    false
+    false,
   );
 
   class References extends T$8(HTMLElement) {}
@@ -4669,7 +4981,8 @@ d-references {
       const title = el.textContent;
       const link = "#" + el.getAttribute("id");
 
-      let newLine = "<li>" + '<a href="' + link + '">' + title + "</a>" + "</li>";
+      let newLine =
+        "<li>" + '<a href="' + link + '">' + title + "</a>" + "</li>";
       if (el.tagName == "H3") {
         newLine = "<ul>" + newLine + "</ul>";
       } else {
@@ -4796,10 +5109,13 @@ d-references {
 
     static get directObserver() {
       if (!Figure._directObserver) {
-        Figure._directObserver = new IntersectionObserver(Figure.didObserveDirectIntersection, {
-          rootMargin: "0px",
-          threshold: [0, 1.0],
-        });
+        Figure._directObserver = new IntersectionObserver(
+          Figure.didObserveDirectIntersection,
+          {
+            rootMargin: "0px",
+            threshold: [0, 1.0],
+          },
+        );
       }
       return Figure._directObserver;
     }
@@ -4986,7 +5302,7 @@ p small {
     <p><small>Enter the password we shared with you as part of the review process to view the article.</small></p>
   </div>
 </div>
-`
+`,
   );
 
   class Interstitial extends T$9(HTMLElement) {
@@ -4994,7 +5310,9 @@ p small {
       if (this.shouldRemoveSelf()) {
         this.parentElement.removeChild(this);
       } else {
-        const passwordInput = this.root.querySelector("#interstitial-password-input");
+        const passwordInput = this.root.querySelector(
+          "#interstitial-password-input",
+        );
         passwordInput.oninput = (event) => this.passwordChanged(event);
       }
     }
@@ -5020,7 +5338,9 @@ p small {
       // should only have to enter password once
       if (typeof Storage !== "undefined") {
         if (localStorage.getItem(this.localStorageIdentifier()) === "true") {
-          console.log("Loaded that correct password was entered before; skipping interstitial.");
+          console.log(
+            "Loaded that correct password was entered before; skipping interstitial.",
+          );
           return true;
         }
       }
@@ -5075,7 +5395,14 @@ p small {
   var bisectRight = ascendingBisect.right;
 
   function range(start, stop, step) {
-    (start = +start), (stop = +stop), (step = (n = arguments.length) < 2 ? ((stop = start), (start = 0), 1) : n < 3 ? 1 : +step);
+    (start = +start),
+      (stop = +stop),
+      (step =
+        (n = arguments.length) < 2
+          ? ((stop = start), (start = 0), 1)
+          : n < 3
+            ? 1
+            : +step);
 
     var i = -1,
       n = Math.max(0, Math.ceil((stop - start) / step)) | 0,
@@ -5102,7 +5429,8 @@ p small {
     (stop = +stop), (start = +start), (count = +count);
     if (start === stop && count > 0) return [start];
     if ((reverse = stop < start)) (n = start), (start = stop), (stop = n);
-    if ((step = tickIncrement(start, stop, count)) === 0 || !isFinite(step)) return [];
+    if ((step = tickIncrement(start, stop, count)) === 0 || !isFinite(step))
+      return [];
 
     if (step > 0) {
       start = Math.ceil(start / step);
@@ -5126,8 +5454,10 @@ p small {
       power = Math.floor(Math.log(step) / Math.LN10),
       error = step / Math.pow(10, power);
     return power >= 0
-      ? (error >= e10 ? 10 : error >= e5 ? 5 : error >= e2 ? 2 : 1) * Math.pow(10, power)
-      : -Math.pow(10, -power) / (error >= e10 ? 10 : error >= e5 ? 5 : error >= e2 ? 2 : 1);
+      ? (error >= e10 ? 10 : error >= e5 ? 5 : error >= e2 ? 2 : 1) *
+          Math.pow(10, power)
+      : -Math.pow(10, -power) /
+          (error >= e10 ? 10 : error >= e5 ? 5 : error >= e2 ? 2 : 1);
   }
 
   function tickStep(start, stop, count) {
@@ -5367,25 +5697,45 @@ p small {
         l === 6
           ? rgbn(m) // #ff0000
           : l === 3
-            ? new Rgb(((m >> 8) & 0xf) | ((m >> 4) & 0xf0), ((m >> 4) & 0xf) | (m & 0xf0), ((m & 0xf) << 4) | (m & 0xf), 1) // #f00
+            ? new Rgb(
+                ((m >> 8) & 0xf) | ((m >> 4) & 0xf0),
+                ((m >> 4) & 0xf) | (m & 0xf0),
+                ((m & 0xf) << 4) | (m & 0xf),
+                1,
+              ) // #f00
             : l === 8
-              ? rgba((m >> 24) & 0xff, (m >> 16) & 0xff, (m >> 8) & 0xff, (m & 0xff) / 0xff) // #ff000000
+              ? rgba(
+                  (m >> 24) & 0xff,
+                  (m >> 16) & 0xff,
+                  (m >> 8) & 0xff,
+                  (m & 0xff) / 0xff,
+                ) // #ff000000
               : l === 4
                 ? rgba(
                     ((m >> 12) & 0xf) | ((m >> 8) & 0xf0),
                     ((m >> 8) & 0xf) | ((m >> 4) & 0xf0),
                     ((m >> 4) & 0xf) | (m & 0xf0),
-                    (((m & 0xf) << 4) | (m & 0xf)) / 0xff
+                    (((m & 0xf) << 4) | (m & 0xf)) / 0xff,
                   ) // #f000
                 : null) // invalid hex
       : (m = reRgbInteger.exec(format))
         ? new Rgb(m[1], m[2], m[3], 1) // rgb(255, 0, 0)
         : (m = reRgbPercent.exec(format))
-          ? new Rgb((m[1] * 255) / 100, (m[2] * 255) / 100, (m[3] * 255) / 100, 1) // rgb(100%, 0%, 0%)
+          ? new Rgb(
+              (m[1] * 255) / 100,
+              (m[2] * 255) / 100,
+              (m[3] * 255) / 100,
+              1,
+            ) // rgb(100%, 0%, 0%)
           : (m = reRgbaInteger.exec(format))
             ? rgba(m[1], m[2], m[3], m[4]) // rgba(255, 0, 0, 1)
             : (m = reRgbaPercent.exec(format))
-              ? rgba((m[1] * 255) / 100, (m[2] * 255) / 100, (m[3] * 255) / 100, m[4]) // rgb(100%, 0%, 0%, 1)
+              ? rgba(
+                  (m[1] * 255) / 100,
+                  (m[2] * 255) / 100,
+                  (m[3] * 255) / 100,
+                  m[4],
+                ) // rgb(100%, 0%, 0%, 1)
               : (m = reHslPercent.exec(format))
                 ? hsla(m[1], m[2] / 100, m[3] / 100, 1) // hsl(120, 50%, 50%)
                 : (m = reHslaPercent.exec(format))
@@ -5414,7 +5764,9 @@ p small {
   }
 
   function rgb(r, g, b, opacity) {
-    return arguments.length === 1 ? rgbConvert(r) : new Rgb(r, g, b, opacity == null ? 1 : opacity);
+    return arguments.length === 1
+      ? rgbConvert(r)
+      : new Rgb(r, g, b, opacity == null ? 1 : opacity);
   }
 
   function Rgb(r, g, b, opacity) {
@@ -5455,7 +5807,7 @@ p small {
       formatHex: rgb_formatHex,
       formatRgb: rgb_formatRgb,
       toString: rgb_formatRgb,
-    })
+    }),
   );
 
   function rgb_formatHex() {
@@ -5515,7 +5867,9 @@ p small {
   }
 
   function hsl(h, s, l, opacity) {
-    return arguments.length === 1 ? hslConvert(h) : new Hsl(h, s, l, opacity == null ? 1 : opacity);
+    return arguments.length === 1
+      ? hslConvert(h)
+      : new Hsl(h, s, l, opacity == null ? 1 : opacity);
   }
 
   function Hsl(h, s, l, opacity) {
@@ -5543,10 +5897,21 @@ p small {
           l = this.l,
           m2 = l + (l < 0.5 ? l : 1 - l) * s,
           m1 = 2 * l - m2;
-        return new Rgb(hsl2rgb(h >= 240 ? h - 240 : h + 120, m1, m2), hsl2rgb(h, m1, m2), hsl2rgb(h < 120 ? h + 240 : h - 120, m1, m2), this.opacity);
+        return new Rgb(
+          hsl2rgb(h >= 240 ? h - 240 : h + 120, m1, m2),
+          hsl2rgb(h, m1, m2),
+          hsl2rgb(h < 120 ? h + 240 : h - 120, m1, m2),
+          this.opacity,
+        );
       },
       displayable: function () {
-        return ((0 <= this.s && this.s <= 1) || isNaN(this.s)) && 0 <= this.l && this.l <= 1 && 0 <= this.opacity && this.opacity <= 1;
+        return (
+          ((0 <= this.s && this.s <= 1) || isNaN(this.s)) &&
+          0 <= this.l &&
+          this.l <= 1 &&
+          0 <= this.opacity &&
+          this.opacity <= 1
+        );
       },
       formatHsl: function () {
         var a = this.opacity;
@@ -5562,12 +5927,20 @@ p small {
           (a === 1 ? ")" : ", " + a + ")")
         );
       },
-    })
+    }),
   );
 
   /* From FvD 13.37, CSS Color Module Level 3 */
   function hsl2rgb(h, m1, m2) {
-    return (h < 60 ? m1 + ((m2 - m1) * h) / 60 : h < 180 ? m2 : h < 240 ? m1 + ((m2 - m1) * (240 - h)) / 60 : m1) * 255;
+    return (
+      (h < 60
+        ? m1 + ((m2 - m1) * h) / 60
+        : h < 180
+          ? m2
+          : h < 240
+            ? m1 + ((m2 - m1) * (240 - h)) / 60
+            : m1) * 255
+    );
   }
 
   var deg2rad = Math.PI / 180;
@@ -5602,7 +5975,9 @@ p small {
   }
 
   function lab(l, a, b, opacity) {
-    return arguments.length === 1 ? labConvert(l) : new Lab(l, a, b, opacity == null ? 1 : opacity);
+    return arguments.length === 1
+      ? labConvert(l)
+      : new Lab(l, a, b, opacity == null ? 1 : opacity);
   }
 
   function Lab(l, a, b, opacity) {
@@ -5617,10 +5992,20 @@ p small {
     lab,
     extend(Color, {
       brighter: function (k) {
-        return new Lab(this.l + K * (k == null ? 1 : k), this.a, this.b, this.opacity);
+        return new Lab(
+          this.l + K * (k == null ? 1 : k),
+          this.a,
+          this.b,
+          this.opacity,
+        );
       },
       darker: function (k) {
-        return new Lab(this.l - K * (k == null ? 1 : k), this.a, this.b, this.opacity);
+        return new Lab(
+          this.l - K * (k == null ? 1 : k),
+          this.a,
+          this.b,
+          this.opacity,
+        );
       },
       rgb: function () {
         var y = (this.l + 16) / 116,
@@ -5633,10 +6018,10 @@ p small {
           lrgb2rgb(3.1338561 * x - 1.6168667 * y - 0.4906146 * z),
           lrgb2rgb(-0.9787684 * x + 1.9161415 * y + 0.033454 * z),
           lrgb2rgb(0.0719453 * x - 0.2289914 * y + 1.4052427 * z),
-          this.opacity
+          this.opacity,
         );
       },
-    })
+    }),
   );
 
   function xyz2lab(t) {
@@ -5648,23 +6033,35 @@ p small {
   }
 
   function lrgb2rgb(x) {
-    return 255 * (x <= 0.0031308 ? 12.92 * x : 1.055 * Math.pow(x, 1 / 2.4) - 0.055);
+    return (
+      255 * (x <= 0.0031308 ? 12.92 * x : 1.055 * Math.pow(x, 1 / 2.4) - 0.055)
+    );
   }
 
   function rgb2lrgb(x) {
-    return (x /= 255) <= 0.04045 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4);
+    return (x /= 255) <= 0.04045
+      ? x / 12.92
+      : Math.pow((x + 0.055) / 1.055, 2.4);
   }
 
   function hclConvert(o) {
     if (o instanceof Hcl) return new Hcl(o.h, o.c, o.l, o.opacity);
     if (!(o instanceof Lab)) o = labConvert(o);
-    if (o.a === 0 && o.b === 0) return new Hcl(NaN, 0 < o.l && o.l < 100 ? 0 : NaN, o.l, o.opacity);
+    if (o.a === 0 && o.b === 0)
+      return new Hcl(NaN, 0 < o.l && o.l < 100 ? 0 : NaN, o.l, o.opacity);
     var h = Math.atan2(o.b, o.a) * rad2deg;
-    return new Hcl(h < 0 ? h + 360 : h, Math.sqrt(o.a * o.a + o.b * o.b), o.l, o.opacity);
+    return new Hcl(
+      h < 0 ? h + 360 : h,
+      Math.sqrt(o.a * o.a + o.b * o.b),
+      o.l,
+      o.opacity,
+    );
   }
 
   function hcl(h, c, l, opacity) {
-    return arguments.length === 1 ? hclConvert(h) : new Hcl(h, c, l, opacity == null ? 1 : opacity);
+    return arguments.length === 1
+      ? hclConvert(h)
+      : new Hcl(h, c, l, opacity == null ? 1 : opacity);
   }
 
   function Hcl(h, c, l, opacity) {
@@ -5685,15 +6082,25 @@ p small {
     hcl,
     extend(Color, {
       brighter: function (k) {
-        return new Hcl(this.h, this.c, this.l + K * (k == null ? 1 : k), this.opacity);
+        return new Hcl(
+          this.h,
+          this.c,
+          this.l + K * (k == null ? 1 : k),
+          this.opacity,
+        );
       },
       darker: function (k) {
-        return new Hcl(this.h, this.c, this.l - K * (k == null ? 1 : k), this.opacity);
+        return new Hcl(
+          this.h,
+          this.c,
+          this.l - K * (k == null ? 1 : k),
+          this.opacity,
+        );
       },
       rgb: function () {
         return hcl2lab(this).rgb();
       },
-    })
+    }),
   );
 
   var A = -0.14861,
@@ -5720,7 +6127,9 @@ p small {
   }
 
   function cubehelix(h, s, l, opacity) {
-    return arguments.length === 1 ? cubehelixConvert(h) : new Cubehelix(h, s, l, opacity == null ? 1 : opacity);
+    return arguments.length === 1
+      ? cubehelixConvert(h)
+      : new Cubehelix(h, s, l, opacity == null ? 1 : opacity);
   }
 
   function Cubehelix(h, s, l, opacity) {
@@ -5748,9 +6157,14 @@ p small {
           a = isNaN(this.s) ? 0 : this.s * l * (1 - l),
           cosh = Math.cos(h),
           sinh = Math.sin(h);
-        return new Rgb(255 * (l + a * (A * cosh + B * sinh)), 255 * (l + a * (C * cosh + D * sinh)), 255 * (l + a * (E * cosh)), this.opacity);
+        return new Rgb(
+          255 * (l + a * (A * cosh + B * sinh)),
+          255 * (l + a * (C * cosh + D * sinh)),
+          255 * (l + a * (E * cosh)),
+          this.opacity,
+        );
       },
-    })
+    }),
   );
 
   function constant(x) {
@@ -5917,12 +6331,14 @@ p small {
       if ((bs = bm.index) > bi) {
         // a string precedes the next number in b
         bs = b.slice(bi, bs);
-        if (s[i]) s[i] += bs; // coalesce with previous string
+        if (s[i])
+          s[i] += bs; // coalesce with previous string
         else s[++i] = bs;
       }
       if ((am = am[0]) === (bm = bm[0])) {
         // numbers in a & b match
-        if (s[i]) s[i] += bm; // coalesce with previous string
+        if (s[i])
+          s[i] += bm; // coalesce with previous string
         else s[++i] = bm;
       } else {
         // interpolate non-matching numbers
@@ -5935,7 +6351,8 @@ p small {
     // Add remains of b.
     if (bi < b.length) {
       bs = b.slice(bi);
-      if (s[i]) s[i] += bs; // coalesce with previous string
+      if (s[i])
+        s[i] += bs; // coalesce with previous string
       else s[++i] = bs;
     }
 
@@ -5971,7 +6388,9 @@ p small {
                   ? numberArray
                   : Array.isArray(b)
                     ? genericArray
-                    : (typeof b.valueOf !== "function" && typeof b.toString !== "function") || isNaN(b)
+                    : (typeof b.valueOf !== "function" &&
+                          typeof b.toString !== "function") ||
+                        isNaN(b)
                       ? object
                       : interpolateNumber)(a, b);
   }
@@ -6056,7 +6475,12 @@ p small {
   }
 
   function copy(source, target) {
-    return target.domain(source.domain()).range(source.range()).interpolate(source.interpolate()).clamp(source.clamp()).unknown(source.unknown());
+    return target
+      .domain(source.domain())
+      .range(source.range())
+      .interpolate(source.interpolate())
+      .clamp(source.clamp())
+      .unknown(source.unknown());
   }
 
   function transformer() {
@@ -6080,31 +6504,53 @@ p small {
     }
 
     function scale(x) {
-      return isNaN((x = +x)) ? unknown : (output || (output = piecewise(domain.map(transform), range, interpolate$1)))(transform(clamp(x)));
+      return isNaN((x = +x))
+        ? unknown
+        : (
+            output ||
+            (output = piecewise(domain.map(transform), range, interpolate$1))
+          )(transform(clamp(x)));
     }
 
     scale.invert = function (y) {
-      return clamp(untransform((input || (input = piecewise(range, domain.map(transform), interpolateNumber)))(y)));
+      return clamp(
+        untransform(
+          (
+            input ||
+            (input = piecewise(range, domain.map(transform), interpolateNumber))
+          )(y),
+        ),
+      );
     };
 
     scale.domain = function (_) {
-      return arguments.length ? ((domain = Array.from(_, number)), rescale()) : domain.slice();
+      return arguments.length
+        ? ((domain = Array.from(_, number)), rescale())
+        : domain.slice();
     };
 
     scale.range = function (_) {
-      return arguments.length ? ((range = Array.from(_)), rescale()) : range.slice();
+      return arguments.length
+        ? ((range = Array.from(_)), rescale())
+        : range.slice();
     };
 
     scale.rangeRound = function (_) {
-      return (range = Array.from(_)), (interpolate$1 = interpolateRound), rescale();
+      return (
+        (range = Array.from(_)), (interpolate$1 = interpolateRound), rescale()
+      );
     };
 
     scale.clamp = function (_) {
-      return arguments.length ? ((clamp = _ ? true : identity), rescale()) : clamp !== identity;
+      return arguments.length
+        ? ((clamp = _ ? true : identity), rescale())
+        : clamp !== identity;
     };
 
     scale.interpolate = function (_) {
-      return arguments.length ? ((interpolate$1 = _), rescale()) : interpolate$1;
+      return arguments.length
+        ? ((interpolate$1 = _), rescale())
+        : interpolate$1;
     };
 
     scale.unknown = function (_) {
@@ -6125,13 +6571,22 @@ p small {
   // significant digits p, where x is positive and p is in [1, 21] or undefined.
   // For example, formatDecimal(1.23) returns ["123", 0].
   function formatDecimal(x, p) {
-    if ((i = (x = p ? x.toExponential(p - 1) : x.toExponential()).indexOf("e")) < 0) return null; // NaN, ±Infinity
+    if (
+      (i = (x = p ? x.toExponential(p - 1) : x.toExponential()).indexOf("e")) <
+      0
+    )
+      return null; // NaN, ±Infinity
     var i,
       coefficient = x.slice(0, i);
 
     // The string returned by toExponential either has the form \d\.\d+e[-+]\d+
     // (e.g., 1.2e+3) or the form \de[-+]\d+ (e.g., 1e+3).
-    return [coefficient.length > 1 ? coefficient[0] + coefficient.slice(2) : coefficient, +x.slice(i + 1)];
+    return [
+      coefficient.length > 1
+        ? coefficient[0] + coefficient.slice(2)
+        : coefficient,
+      +x.slice(i + 1),
+    ];
   }
 
   function exponent(x) {
@@ -6166,10 +6621,12 @@ p small {
   }
 
   // [[fill]align][sign][symbol][0][width][,][.precision][~][type]
-  var re = /^(?:(.)?([<>=^]))?([+\-( ])?([$#])?(0)?(\d+)?(,)?(\.\d+)?(~)?([a-z%])?$/i;
+  var re =
+    /^(?:(.)?([<>=^]))?([+\-( ])?([$#])?(0)?(\d+)?(,)?(\.\d+)?(~)?([a-z%])?$/i;
 
   function formatSpecifier(specifier) {
-    if (!(match = re.exec(specifier))) throw new Error("invalid format: " + specifier);
+    if (!(match = re.exec(specifier)))
+      throw new Error("invalid format: " + specifier);
     var match;
     return new FormatSpecifier({
       fill: match[1],
@@ -6195,7 +6652,8 @@ p small {
     this.zero = !!specifier.zero;
     this.width = specifier.width === undefined ? undefined : +specifier.width;
     this.comma = !!specifier.comma;
-    this.precision = specifier.precision === undefined ? undefined : +specifier.precision;
+    this.precision =
+      specifier.precision === undefined ? undefined : +specifier.precision;
     this.trim = !!specifier.trim;
     this.type = specifier.type === undefined ? "" : specifier.type + "";
   }
@@ -6209,7 +6667,9 @@ p small {
       (this.zero ? "0" : "") +
       (this.width === undefined ? "" : Math.max(1, this.width | 0)) +
       (this.comma ? "," : "") +
-      (this.precision === undefined ? "" : "." + Math.max(0, this.precision | 0)) +
+      (this.precision === undefined
+        ? ""
+        : "." + Math.max(0, this.precision | 0)) +
       (this.trim ? "~" : "") +
       this.type
     );
@@ -6242,7 +6702,11 @@ p small {
     if (!d) return x + "";
     var coefficient = d[0],
       exponent = d[1],
-      i = exponent - (prefixExponent = Math.max(-8, Math.min(8, Math.floor(exponent / 3))) * 3) + 1,
+      i =
+        exponent -
+        (prefixExponent =
+          Math.max(-8, Math.min(8, Math.floor(exponent / 3))) * 3) +
+        1,
       n = coefficient.length;
     return i === n
       ? coefficient
@@ -6250,7 +6714,9 @@ p small {
         ? coefficient + new Array(i - n + 1).join("0")
         : i > 0
           ? coefficient.slice(0, i) + "." + coefficient.slice(i)
-          : "0." + new Array(1 - i).join("0") + formatDecimal(x, Math.max(0, p + i - 1))[0]; // less than 1y!
+          : "0." +
+            new Array(1 - i).join("0") +
+            formatDecimal(x, Math.max(0, p + i - 1))[0]; // less than 1y!
   }
 
   function formatRounded(x, p) {
@@ -6261,7 +6727,9 @@ p small {
     return exponent < 0
       ? "0." + new Array(-exponent).join("0") + coefficient
       : coefficient.length > exponent + 1
-        ? coefficient.slice(0, exponent + 1) + "." + coefficient.slice(exponent + 1)
+        ? coefficient.slice(0, exponent + 1) +
+          "." +
+          coefficient.slice(exponent + 1)
         : coefficient + new Array(exponent - coefficient.length + 2).join("0");
   }
 
@@ -6308,17 +6776,43 @@ p small {
   }
 
   var map = Array.prototype.map,
-    prefixes = ["y", "z", "a", "f", "p", "n", "µ", "m", "", "k", "M", "G", "T", "P", "E", "Z", "Y"];
+    prefixes = [
+      "y",
+      "z",
+      "a",
+      "f",
+      "p",
+      "n",
+      "µ",
+      "m",
+      "",
+      "k",
+      "M",
+      "G",
+      "T",
+      "P",
+      "E",
+      "Z",
+      "Y",
+    ];
 
   function formatLocale(locale) {
     var group =
         locale.grouping === undefined || locale.thousands === undefined
           ? identity$1
-          : formatGroup(map.call(locale.grouping, Number), locale.thousands + ""),
-      currencyPrefix = locale.currency === undefined ? "" : locale.currency[0] + "",
-      currencySuffix = locale.currency === undefined ? "" : locale.currency[1] + "",
+          : formatGroup(
+              map.call(locale.grouping, Number),
+              locale.thousands + "",
+            ),
+      currencyPrefix =
+        locale.currency === undefined ? "" : locale.currency[0] + "",
+      currencySuffix =
+        locale.currency === undefined ? "" : locale.currency[1] + "",
       decimal = locale.decimal === undefined ? "." : locale.decimal + "",
-      numerals = locale.numerals === undefined ? identity$1 : formatNumerals(map.call(locale.numerals, String)),
+      numerals =
+        locale.numerals === undefined
+          ? identity$1
+          : formatNumerals(map.call(locale.numerals, String)),
       percent = locale.percent === undefined ? "%" : locale.percent + "",
       minus = locale.minus === undefined ? "-" : locale.minus + "",
       nan = locale.nan === undefined ? "NaN" : locale.nan + "";
@@ -6340,15 +6834,25 @@ p small {
       // The "n" type is an alias for ",g".
       if (type === "n") (comma = true), (type = "g");
       // The "" type, and any invalid type, is an alias for ".12~g".
-      else if (!formatTypes[type]) precision === undefined && (precision = 12), (trim = true), (type = "g");
+      else if (!formatTypes[type])
+        precision === undefined && (precision = 12),
+          (trim = true),
+          (type = "g");
 
       // If zero fill is specified, padding goes after sign and before digits.
-      if (zero || (fill === "0" && align === "=")) (zero = true), (fill = "0"), (align = "=");
+      if (zero || (fill === "0" && align === "="))
+        (zero = true), (fill = "0"), (align = "=");
 
       // Compute the prefix and suffix.
       // For SI-prefix, the suffix is lazily computed.
-      var prefix = symbol === "$" ? currencyPrefix : symbol === "#" && /[boxX]/.test(type) ? "0" + type.toLowerCase() : "",
-        suffix = symbol === "$" ? currencySuffix : /[%p]/.test(type) ? percent : "";
+      var prefix =
+          symbol === "$"
+            ? currencyPrefix
+            : symbol === "#" && /[boxX]/.test(type)
+              ? "0" + type.toLowerCase()
+              : "",
+        suffix =
+          symbol === "$" ? currencySuffix : /[%p]/.test(type) ? percent : "";
 
       // What format function should we use?
       // Is this an integer type?
@@ -6360,7 +6864,12 @@ p small {
       // or clamp the specified precision to the supported range.
       // For significant precision, it must be in [1, 21].
       // For fixed precision, it must be in [0, 20].
-      precision = precision === undefined ? 6 : /[gprs]/.test(type) ? Math.max(1, Math.min(21, precision)) : Math.max(0, Math.min(20, precision));
+      precision =
+        precision === undefined
+          ? 6
+          : /[gprs]/.test(type)
+            ? Math.max(1, Math.min(21, precision))
+            : Math.max(0, Math.min(20, precision));
 
       function format(value) {
         var valuePrefix = prefix,
@@ -6385,11 +6894,22 @@ p small {
           if (trim) value = formatTrim(value);
 
           // If a negative value rounds to zero after formatting, and no explicit positive sign is requested, hide the sign.
-          if (valueNegative && +value === 0 && sign !== "+") valueNegative = false;
+          if (valueNegative && +value === 0 && sign !== "+")
+            valueNegative = false;
 
           // Compute the prefix and suffix.
-          valuePrefix = (valueNegative ? (sign === "(" ? sign : minus) : sign === "-" || sign === "(" ? "" : sign) + valuePrefix;
-          valueSuffix = (type === "s" ? prefixes[8 + prefixExponent / 3] : "") + valueSuffix + (valueNegative && sign === "(" ? ")" : "");
+          valuePrefix =
+            (valueNegative
+              ? sign === "("
+                ? sign
+                : minus
+              : sign === "-" || sign === "("
+                ? ""
+                : sign) + valuePrefix;
+          valueSuffix =
+            (type === "s" ? prefixes[8 + prefixExponent / 3] : "") +
+            valueSuffix +
+            (valueNegative && sign === "(" ? ")" : "");
 
           // Break the formatted value into the integer “value” part that can be
           // grouped, and fractional or exponential “suffix” part that is not.
@@ -6397,7 +6917,9 @@ p small {
             (i = -1), (n = value.length);
             while (++i < n) {
               if (((c = value.charCodeAt(i)), 48 > c || c > 57)) {
-                valueSuffix = (c === 46 ? decimal + value.slice(i + 1) : value.slice(i)) + valueSuffix;
+                valueSuffix =
+                  (c === 46 ? decimal + value.slice(i + 1) : value.slice(i)) +
+                  valueSuffix;
                 value = value.slice(0, i);
                 break;
               }
@@ -6410,10 +6932,16 @@ p small {
 
         // Compute the padding.
         var length = valuePrefix.length + value.length + valueSuffix.length,
-          padding = length < width ? new Array(width - length + 1).join(fill) : "";
+          padding =
+            length < width ? new Array(width - length + 1).join(fill) : "";
 
         // If the fill character is "0", grouping is applied after padding.
-        if (comma && zero) (value = group(padding + value, padding.length ? width - valueSuffix.length : Infinity)), (padding = "");
+        if (comma && zero)
+          (value = group(
+            padding + value,
+            padding.length ? width - valueSuffix.length : Infinity,
+          )),
+            (padding = "");
 
         // Reconstruct the final output based on the desired alignment.
         switch (align) {
@@ -6424,7 +6952,12 @@ p small {
             value = valuePrefix + padding + value + valueSuffix;
             break;
           case "^":
-            value = padding.slice(0, (length = padding.length >> 1)) + valuePrefix + value + valueSuffix + padding.slice(length);
+            value =
+              padding.slice(0, (length = padding.length >> 1)) +
+              valuePrefix +
+              value +
+              valueSuffix +
+              padding.slice(length);
             break;
           default:
             value = padding + valuePrefix + value + valueSuffix;
@@ -6442,7 +6975,11 @@ p small {
     }
 
     function formatPrefix(specifier, value) {
-      var f = newFormat(((specifier = formatSpecifier(specifier)), (specifier.type = "f"), specifier)),
+      var f = newFormat(
+          ((specifier = formatSpecifier(specifier)),
+          (specifier.type = "f"),
+          specifier),
+        ),
         e = Math.max(-8, Math.min(8, Math.floor(exponent(value) / 3))) * 3,
         k = Math.pow(10, -e),
         prefix = prefixes[8 + e / 3];
@@ -6481,7 +7018,11 @@ p small {
   }
 
   function precisionPrefix(step, value) {
-    return Math.max(0, Math.max(-8, Math.min(8, Math.floor(exponent(value) / 3))) * 3 - exponent(Math.abs(step)));
+    return Math.max(
+      0,
+      Math.max(-8, Math.min(8, Math.floor(exponent(value) / 3))) * 3 -
+        exponent(Math.abs(step)),
+    );
   }
 
   function precisionRound(step, max) {
@@ -6496,7 +7037,11 @@ p small {
     switch (specifier.type) {
       case "s": {
         var value = Math.max(Math.abs(start), Math.abs(stop));
-        if (specifier.precision == null && !isNaN((precision = precisionPrefix(step, value)))) specifier.precision = precision;
+        if (
+          specifier.precision == null &&
+          !isNaN((precision = precisionPrefix(step, value)))
+        )
+          specifier.precision = precision;
         return formatPrefix(specifier, value);
       }
       case "":
@@ -6504,13 +7049,25 @@ p small {
       case "g":
       case "p":
       case "r": {
-        if (specifier.precision == null && !isNaN((precision = precisionRound(step, Math.max(Math.abs(start), Math.abs(stop))))))
+        if (
+          specifier.precision == null &&
+          !isNaN(
+            (precision = precisionRound(
+              step,
+              Math.max(Math.abs(start), Math.abs(stop)),
+            )),
+          )
+        )
           specifier.precision = precision - (specifier.type === "e");
         break;
       }
       case "f":
       case "%": {
-        if (specifier.precision == null && !isNaN((precision = precisionFixed(step)))) specifier.precision = precision - (specifier.type === "%") * 2;
+        if (
+          specifier.precision == null &&
+          !isNaN((precision = precisionFixed(step)))
+        )
+          specifier.precision = precision - (specifier.type === "%") * 2;
         break;
       }
     }
@@ -6527,7 +7084,12 @@ p small {
 
     scale.tickFormat = function (count, specifier) {
       var d = domain();
-      return tickFormat(d[0], d[d.length - 1], count == null ? 10 : count, specifier);
+      return tickFormat(
+        d[0],
+        d[d.length - 1],
+        count == null ? 10 : count,
+        specifier,
+      );
     };
 
     scale.nice = function (count) {
@@ -6590,7 +7152,10 @@ p small {
 
   function newInterval(floori, offseti, count, field) {
     function interval(date) {
-      return floori((date = arguments.length === 0 ? new Date() : new Date(+date))), date;
+      return (
+        floori((date = arguments.length === 0 ? new Date() : new Date(+date))),
+        date
+      );
     }
 
     interval.floor = function (date) {
@@ -6598,7 +7163,12 @@ p small {
     };
 
     interval.ceil = function (date) {
-      return floori((date = new Date(date - 1))), offseti(date, 1), floori(date), date;
+      return (
+        floori((date = new Date(date - 1))),
+        offseti(date, 1),
+        floori(date),
+        date
+      );
     };
 
     interval.round = function (date) {
@@ -6608,7 +7178,10 @@ p small {
     };
 
     interval.offset = function (date, step) {
-      return offseti((date = new Date(+date)), step == null ? 1 : Math.floor(step)), date;
+      return (
+        offseti((date = new Date(+date)), step == null ? 1 : Math.floor(step)),
+        date
+      );
     };
 
     interval.range = function (start, stop, step) {
@@ -6617,7 +7190,10 @@ p small {
       start = interval.ceil(start);
       step = step == null ? 1 : Math.floor(step);
       if (!(start < stop) || !(step > 0)) return range; // also handles Invalid Date
-      do range.push((previous = new Date(+start))), offseti(start, step), floori(start);
+      do
+        range.push((previous = new Date(+start))),
+          offseti(start, step),
+          floori(start);
       while (previous < start && start < stop);
       return range;
     };
@@ -6625,7 +7201,8 @@ p small {
     interval.filter = function (test) {
       return newInterval(
         function (date) {
-          if (date >= date) while ((floori(date), !test(date))) date.setTime(date - 1);
+          if (date >= date)
+            while ((floori(date), !test(date))) date.setTime(date - 1);
         },
         function (date, step) {
           if (date >= date) {
@@ -6638,7 +7215,7 @@ p small {
                 while ((offseti(date, +1), !test(date))) {} // eslint-disable-line no-empty
               }
           }
-        }
+        },
       );
     };
 
@@ -6662,7 +7239,7 @@ p small {
                     }
                   : function (d) {
                       return interval.count(0, d) % step === 0;
-                    }
+                    },
               );
       };
     }
@@ -6679,7 +7256,7 @@ p small {
     },
     function (start, end) {
       return end - start;
-    }
+    },
   );
 
   // An optimized implementation for this simple case.
@@ -6696,7 +7273,7 @@ p small {
       },
       function (start, end) {
         return (end - start) / k;
-      }
+      },
     );
   };
 
@@ -6718,12 +7295,14 @@ p small {
     },
     function (date) {
       return date.getUTCSeconds();
-    }
+    },
   );
 
   var minute = newInterval(
     function (date) {
-      date.setTime(date - date.getMilliseconds() - date.getSeconds() * durationSecond);
+      date.setTime(
+        date - date.getMilliseconds() - date.getSeconds() * durationSecond,
+      );
     },
     function (date, step) {
       date.setTime(+date + step * durationMinute);
@@ -6733,12 +7312,17 @@ p small {
     },
     function (date) {
       return date.getMinutes();
-    }
+    },
   );
 
   var hour = newInterval(
     function (date) {
-      date.setTime(date - date.getMilliseconds() - date.getSeconds() * durationSecond - date.getMinutes() * durationMinute);
+      date.setTime(
+        date -
+          date.getMilliseconds() -
+          date.getSeconds() * durationSecond -
+          date.getMinutes() * durationMinute,
+      );
     },
     function (date, step) {
       date.setTime(+date + step * durationHour);
@@ -6748,7 +7332,7 @@ p small {
     },
     function (date) {
       return date.getHours();
-    }
+    },
   );
 
   var day = newInterval(
@@ -6759,11 +7343,17 @@ p small {
       date.setDate(date.getDate() + step);
     },
     function (start, end) {
-      return (end - start - (end.getTimezoneOffset() - start.getTimezoneOffset()) * durationMinute) / durationDay;
+      return (
+        (end -
+          start -
+          (end.getTimezoneOffset() - start.getTimezoneOffset()) *
+            durationMinute) /
+        durationDay
+      );
     },
     function (date) {
       return date.getDate() - 1;
-    }
+    },
   );
 
   function weekday(i) {
@@ -6776,8 +7366,14 @@ p small {
         date.setDate(date.getDate() + step * 7);
       },
       function (start, end) {
-        return (end - start - (end.getTimezoneOffset() - start.getTimezoneOffset()) * durationMinute) / durationWeek;
-      }
+        return (
+          (end -
+            start -
+            (end.getTimezoneOffset() - start.getTimezoneOffset()) *
+              durationMinute) /
+          durationWeek
+        );
+      },
     );
   }
 
@@ -6798,11 +7394,15 @@ p small {
       date.setMonth(date.getMonth() + step);
     },
     function (start, end) {
-      return end.getMonth() - start.getMonth() + (end.getFullYear() - start.getFullYear()) * 12;
+      return (
+        end.getMonth() -
+        start.getMonth() +
+        (end.getFullYear() - start.getFullYear()) * 12
+      );
     },
     function (date) {
       return date.getMonth();
-    }
+    },
   );
 
   var year = newInterval(
@@ -6818,7 +7418,7 @@ p small {
     },
     function (date) {
       return date.getFullYear();
-    }
+    },
   );
 
   // An optimized implementation for this simple case.
@@ -6833,7 +7433,7 @@ p small {
           },
           function (date, step) {
             date.setFullYear(date.getFullYear() + step * k);
-          }
+          },
         );
   };
 
@@ -6849,7 +7449,7 @@ p small {
     },
     function (date) {
       return date.getUTCMinutes();
-    }
+    },
   );
 
   var utcHour = newInterval(
@@ -6864,7 +7464,7 @@ p small {
     },
     function (date) {
       return date.getUTCHours();
-    }
+    },
   );
 
   var utcDay = newInterval(
@@ -6879,7 +7479,7 @@ p small {
     },
     function (date) {
       return date.getUTCDate() - 1;
-    }
+    },
   );
 
   function utcWeekday(i) {
@@ -6893,7 +7493,7 @@ p small {
       },
       function (start, end) {
         return (end - start) / durationWeek;
-      }
+      },
     );
   }
 
@@ -6914,11 +7514,15 @@ p small {
       date.setUTCMonth(date.getUTCMonth() + step);
     },
     function (start, end) {
-      return end.getUTCMonth() - start.getUTCMonth() + (end.getUTCFullYear() - start.getUTCFullYear()) * 12;
+      return (
+        end.getUTCMonth() -
+        start.getUTCMonth() +
+        (end.getUTCFullYear() - start.getUTCFullYear()) * 12
+      );
     },
     function (date) {
       return date.getUTCMonth();
-    }
+    },
   );
 
   var utcYear = newInterval(
@@ -6934,7 +7538,7 @@ p small {
     },
     function (date) {
       return date.getUTCFullYear();
-    }
+    },
   );
 
   // An optimized implementation for this simple case.
@@ -6949,7 +7553,7 @@ p small {
           },
           function (date, step) {
             date.setUTCFullYear(date.getUTCFullYear() + step * k);
-          }
+          },
         );
   };
 
@@ -7118,7 +7722,8 @@ p small {
         while (++i < n) {
           if (specifier.charCodeAt(i) === 37) {
             string.push(specifier.slice(j, i));
-            if ((pad = pads[(c = specifier.charAt(++i))]) != null) c = specifier.charAt(++i);
+            if ((pad = pads[(c = specifier.charAt(++i))]) != null)
+              c = specifier.charAt(++i);
             else pad = c === "e" ? " " : "0";
             if ((format = formats[c])) c = format(date, pad);
             string.push(c);
@@ -7158,7 +7763,8 @@ p small {
           if (!("w" in d)) d.w = 1;
           if ("Z" in d) {
             (week = utcDate(newDate(d.y, 0, 1))), (day$1 = week.getUTCDay());
-            week = day$1 > 4 || day$1 === 0 ? utcMonday.ceil(week) : utcMonday(week);
+            week =
+              day$1 > 4 || day$1 === 0 ? utcMonday.ceil(week) : utcMonday(week);
             week = utcDay.offset(week, (d.V - 1) * 7);
             d.y = week.getUTCFullYear();
             d.m = week.getUTCMonth();
@@ -7173,9 +7779,15 @@ p small {
           }
         } else if ("W" in d || "U" in d) {
           if (!("w" in d)) d.w = "u" in d ? d.u % 7 : "W" in d ? 1 : 0;
-          day$1 = "Z" in d ? utcDate(newDate(d.y, 0, 1)).getUTCDay() : localDate(newDate(d.y, 0, 1)).getDay();
+          day$1 =
+            "Z" in d
+              ? utcDate(newDate(d.y, 0, 1)).getUTCDay()
+              : localDate(newDate(d.y, 0, 1)).getDay();
           d.m = 0;
-          d.d = "W" in d ? ((d.w + 6) % 7) + d.W * 7 - ((day$1 + 5) % 7) : d.w + d.U * 7 - ((day$1 + 6) % 7);
+          d.d =
+            "W" in d
+              ? ((d.w + 6) % 7) + d.W * 7 - ((day$1 + 5) % 7)
+              : d.w + d.U * 7 - ((day$1 + 6) % 7);
         }
 
         // If a time zone is specified, all fields are interpreted as UTC and then
@@ -7215,27 +7827,37 @@ p small {
 
     function parsePeriod(d, string, i) {
       var n = periodRe.exec(string.slice(i));
-      return n ? ((d.p = periodLookup[n[0].toLowerCase()]), i + n[0].length) : -1;
+      return n
+        ? ((d.p = periodLookup[n[0].toLowerCase()]), i + n[0].length)
+        : -1;
     }
 
     function parseShortWeekday(d, string, i) {
       var n = shortWeekdayRe.exec(string.slice(i));
-      return n ? ((d.w = shortWeekdayLookup[n[0].toLowerCase()]), i + n[0].length) : -1;
+      return n
+        ? ((d.w = shortWeekdayLookup[n[0].toLowerCase()]), i + n[0].length)
+        : -1;
     }
 
     function parseWeekday(d, string, i) {
       var n = weekdayRe.exec(string.slice(i));
-      return n ? ((d.w = weekdayLookup[n[0].toLowerCase()]), i + n[0].length) : -1;
+      return n
+        ? ((d.w = weekdayLookup[n[0].toLowerCase()]), i + n[0].length)
+        : -1;
     }
 
     function parseShortMonth(d, string, i) {
       var n = shortMonthRe.exec(string.slice(i));
-      return n ? ((d.m = shortMonthLookup[n[0].toLowerCase()]), i + n[0].length) : -1;
+      return n
+        ? ((d.m = shortMonthLookup[n[0].toLowerCase()]), i + n[0].length)
+        : -1;
     }
 
     function parseMonth(d, string, i) {
       var n = monthRe.exec(string.slice(i));
-      return n ? ((d.m = monthLookup[n[0].toLowerCase()]), i + n[0].length) : -1;
+      return n
+        ? ((d.m = monthLookup[n[0].toLowerCase()]), i + n[0].length)
+        : -1;
     }
 
     function parseLocaleDateTime(d, string, i) {
@@ -7339,7 +7961,12 @@ p small {
     var sign = value < 0 ? "-" : "",
       string = (sign ? -value : value) + "",
       length = string.length;
-    return sign + (length < width ? new Array(width - length + 1).join(fill) + string : string);
+    return (
+      sign +
+      (length < width
+        ? new Array(width - length + 1).join(fill) + string
+        : string)
+    );
   }
 
   function requote(s) {
@@ -7390,12 +8017,16 @@ p small {
 
   function parseYear(d, string, i) {
     var n = numberRe.exec(string.slice(i, i + 2));
-    return n ? ((d.y = +n[0] + (+n[0] > 68 ? 1900 : 2000)), i + n[0].length) : -1;
+    return n
+      ? ((d.y = +n[0] + (+n[0] > 68 ? 1900 : 2000)), i + n[0].length)
+      : -1;
   }
 
   function parseZone(d, string, i) {
     var n = /^(Z)|([+-]\d\d)(?::?(\d\d))?/.exec(string.slice(i, i + 6));
-    return n ? ((d.Z = n[1] ? 0 : -(n[2] + (n[3] || "00"))), i + n[0].length) : -1;
+    return n
+      ? ((d.Z = n[1] ? 0 : -(n[2] + (n[3] || "00"))), i + n[0].length)
+      : -1;
   }
 
   function parseQuarter(d, string, i) {
@@ -7527,7 +8158,11 @@ p small {
 
   function formatZone(d) {
     var z = d.getTimezoneOffset();
-    return (z > 0 ? "-" : ((z *= -1), "+")) + pad((z / 60) | 0, "0", 2) + pad(z % 60, "0", 2);
+    return (
+      (z > 0 ? "-" : ((z *= -1), "+")) +
+      pad((z / 60) | 0, "0", 2) +
+      pad(z % 60, "0", 2)
+    );
   }
 
   function formatUTCDayOfMonth(d, p) {
@@ -7578,7 +8213,11 @@ p small {
   function formatUTCWeekNumberISO(d, p) {
     var day = d.getUTCDay();
     d = day >= 4 || day === 0 ? utcThursday(d) : utcThursday.ceil(d);
-    return pad(utcThursday.count(utcYear(d), d) + (utcYear(d).getUTCDay() === 4), p, 2);
+    return pad(
+      utcThursday.count(utcYear(d), d) + (utcYear(d).getUTCDay() === 4),
+      p,
+      2,
+    );
   }
 
   function formatUTCWeekdayNumberSunday(d) {
@@ -7624,10 +8263,44 @@ p small {
     date: "%-m/%-d/%Y",
     time: "%-I:%M:%S %p",
     periods: ["AM", "PM"],
-    days: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+    days: [
+      "Sunday",
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday",
+    ],
     shortDays: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
-    months: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
-    shortMonths: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+    months: [
+      "January",
+      "February",
+      "March",
+      "April",
+      "May",
+      "June",
+      "July",
+      "August",
+      "September",
+      "October",
+      "November",
+      "December",
+    ],
+    shortMonths: [
+      "Jan",
+      "Feb",
+      "Mar",
+      "Apr",
+      "May",
+      "Jun",
+      "Jul",
+      "Aug",
+      "Sep",
+      "Oct",
+      "Nov",
+      "Dec",
+    ],
   });
 
   function defaultLocale$1(definition) {
@@ -7645,20 +8318,25 @@ p small {
     return date.toISOString();
   }
 
-  var formatIso = Date.prototype.toISOString ? formatIsoNative : utcFormat(isoSpecifier);
+  var formatIso = Date.prototype.toISOString
+    ? formatIsoNative
+    : utcFormat(isoSpecifier);
 
   function parseIsoNative(string) {
     var date = new Date(string);
     return isNaN(date) ? null : date;
   }
 
-  var parseIso = +new Date("2000-01-01T00:00:00.000Z") ? parseIsoNative : utcParse(isoSpecifier);
+  var parseIso = +new Date("2000-01-01T00:00:00.000Z")
+    ? parseIsoNative
+    : utcParse(isoSpecifier);
 
   var noop = { value: function () {} };
 
   function dispatch() {
     for (var i = 0, n = arguments.length, _ = {}, t; i < n; ++i) {
-      if (!(t = arguments[i] + "") || t in _ || /[\s.]/.test(t)) throw new Error("illegal type: " + t);
+      if (!(t = arguments[i] + "") || t in _ || /[\s.]/.test(t))
+        throw new Error("illegal type: " + t);
       _[t] = [];
     }
     return new Dispatch(_);
@@ -7676,7 +8354,8 @@ p small {
         var name = "",
           i = t.indexOf(".");
         if (i >= 0) (name = t.slice(i + 1)), (t = t.slice(0, i));
-        if (t && !types.hasOwnProperty(t)) throw new Error("unknown type: " + t);
+        if (t && !types.hasOwnProperty(t))
+          throw new Error("unknown type: " + t);
         return { type: t, name: name };
       });
   }
@@ -7692,16 +8371,21 @@ p small {
 
       // If no callback was specified, return the callback of the given type and name.
       if (arguments.length < 2) {
-        while (++i < n) if ((t = (typename = T[i]).type) && (t = get(_[t], typename.name))) return t;
+        while (++i < n)
+          if ((t = (typename = T[i]).type) && (t = get(_[t], typename.name)))
+            return t;
         return;
       }
 
       // If a type was specified, set the callback for the given type and name.
       // Otherwise, if a null callback was specified, remove callbacks of the given name.
-      if (callback != null && typeof callback !== "function") throw new Error("invalid callback: " + callback);
+      if (callback != null && typeof callback !== "function")
+        throw new Error("invalid callback: " + callback);
       while (++i < n) {
-        if ((t = (typename = T[i]).type)) _[t] = set(_[t], typename.name, callback);
-        else if (callback == null) for (t in _) _[t] = set(_[t], typename.name, null);
+        if ((t = (typename = T[i]).type))
+          _[t] = set(_[t], typename.name, callback);
+        else if (callback == null)
+          for (t in _) _[t] = set(_[t], typename.name, null);
       }
 
       return this;
@@ -7713,13 +8397,19 @@ p small {
       return new Dispatch(copy);
     },
     call: function (type, that) {
-      if ((n = arguments.length - 2) > 0) for (var args = new Array(n), i = 0, n, t; i < n; ++i) args[i] = arguments[i + 2];
-      if (!this._.hasOwnProperty(type)) throw new Error("unknown type: " + type);
-      for (t = this._[type], i = 0, n = t.length; i < n; ++i) t[i].value.apply(that, args);
+      if ((n = arguments.length - 2) > 0)
+        for (var args = new Array(n), i = 0, n, t; i < n; ++i)
+          args[i] = arguments[i + 2];
+      if (!this._.hasOwnProperty(type))
+        throw new Error("unknown type: " + type);
+      for (t = this._[type], i = 0, n = t.length; i < n; ++i)
+        t[i].value.apply(that, args);
     },
     apply: function (type, that, args) {
-      if (!this._.hasOwnProperty(type)) throw new Error("unknown type: " + type);
-      for (var t = this._[type], i = 0, n = t.length; i < n; ++i) t[i].value.apply(that, args);
+      if (!this._.hasOwnProperty(type))
+        throw new Error("unknown type: " + type);
+      for (var t = this._[type], i = 0, n = t.length; i < n; ++i)
+        t[i].value.apply(that, args);
     },
   };
 
@@ -7755,15 +8445,20 @@ p small {
   function namespace(name) {
     var prefix = (name += ""),
       i = prefix.indexOf(":");
-    if (i >= 0 && (prefix = name.slice(0, i)) !== "xmlns") name = name.slice(i + 1);
-    return namespaces.hasOwnProperty(prefix) ? { space: namespaces[prefix], local: name } : name;
+    if (i >= 0 && (prefix = name.slice(0, i)) !== "xmlns")
+      name = name.slice(i + 1);
+    return namespaces.hasOwnProperty(prefix)
+      ? { space: namespaces[prefix], local: name }
+      : name;
   }
 
   function creatorInherit(name) {
     return function () {
       var document = this.ownerDocument,
         uri = this.namespaceURI;
-      return uri === xhtml && document.documentElement.namespaceURI === xhtml ? document.createElement(name) : document.createElementNS(uri, name);
+      return uri === xhtml && document.documentElement.namespaceURI === xhtml
+        ? document.createElement(name)
+        : document.createElementNS(uri, name);
     };
   }
 
@@ -7791,9 +8486,28 @@ p small {
   function selection_select(select) {
     if (typeof select !== "function") select = selector(select);
 
-    for (var groups = this._groups, m = groups.length, subgroups = new Array(m), j = 0; j < m; ++j) {
-      for (var group = groups[j], n = group.length, subgroup = (subgroups[j] = new Array(n)), node, subnode, i = 0; i < n; ++i) {
-        if ((node = group[i]) && (subnode = select.call(node, node.__data__, i, group))) {
+    for (
+      var groups = this._groups,
+        m = groups.length,
+        subgroups = new Array(m),
+        j = 0;
+      j < m;
+      ++j
+    ) {
+      for (
+        var group = groups[j],
+          n = group.length,
+          subgroup = (subgroups[j] = new Array(n)),
+          node,
+          subnode,
+          i = 0;
+        i < n;
+        ++i
+      ) {
+        if (
+          (node = group[i]) &&
+          (subnode = select.call(node, node.__data__, i, group))
+        ) {
           if ("__data__" in node) subnode.__data__ = node.__data__;
           subgroup[i] = subnode;
         }
@@ -7818,7 +8532,15 @@ p small {
   function selection_selectAll(select) {
     if (typeof select !== "function") select = selectorAll(select);
 
-    for (var groups = this._groups, m = groups.length, subgroups = [], parents = [], j = 0; j < m; ++j) {
+    for (
+      var groups = this._groups,
+        m = groups.length,
+        subgroups = [],
+        parents = [],
+        j = 0;
+      j < m;
+      ++j
+    ) {
       for (var group = groups[j], n = group.length, node, i = 0; i < n; ++i) {
         if ((node = group[i])) {
           subgroups.push(select.call(node, node.__data__, i, group));
@@ -7839,8 +8561,23 @@ p small {
   function selection_filter(match) {
     if (typeof match !== "function") match = matcher(match);
 
-    for (var groups = this._groups, m = groups.length, subgroups = new Array(m), j = 0; j < m; ++j) {
-      for (var group = groups[j], n = group.length, subgroup = (subgroups[j] = []), node, i = 0; i < n; ++i) {
+    for (
+      var groups = this._groups,
+        m = groups.length,
+        subgroups = new Array(m),
+        j = 0;
+      j < m;
+      ++j
+    ) {
+      for (
+        var group = groups[j],
+          n = group.length,
+          subgroup = (subgroups[j] = []),
+          node,
+          i = 0;
+        i < n;
+        ++i
+      ) {
         if ((node = group[i]) && match.call(node, node.__data__, i, group)) {
           subgroup.push(node);
         }
@@ -7855,7 +8592,10 @@ p small {
   }
 
   function selection_enter() {
-    return new Selection(this._enter || this._groups.map(sparse), this._parents);
+    return new Selection(
+      this._enter || this._groups.map(sparse),
+      this._parents,
+    );
   }
 
   function EnterNode(parent, datum) {
@@ -7929,7 +8669,8 @@ p small {
     // If multiple nodes have the same key, the duplicates are added to exit.
     for (i = 0; i < groupLength; ++i) {
       if ((node = group[i])) {
-        keyValues[i] = keyValue = keyPrefix + key.call(node, node.__data__, i, group);
+        keyValues[i] = keyValue =
+          keyPrefix + key.call(node, node.__data__, i, group);
         if (keyValue in nodeByKeyValue) {
           exit[i] = node;
         } else {
@@ -7975,7 +8716,15 @@ p small {
 
     if (typeof value !== "function") value = constant$2(value);
 
-    for (var m = groups.length, update = new Array(m), enter = new Array(m), exit = new Array(m), j = 0; j < m; ++j) {
+    for (
+      var m = groups.length,
+        update = new Array(m),
+        enter = new Array(m),
+        exit = new Array(m),
+        j = 0;
+      j < m;
+      ++j
+    ) {
       var parent = parents[j],
         group = groups[j],
         groupLength = group.length,
@@ -8013,7 +8762,10 @@ p small {
     var enter = this.enter(),
       update = this,
       exit = this.exit();
-    enter = typeof onenter === "function" ? onenter(enter) : enter.append(onenter + "");
+    enter =
+      typeof onenter === "function"
+        ? onenter(enter)
+        : enter.append(onenter + "");
     if (onupdate != null) update = onupdate(update);
     if (onexit == null) exit.remove();
     else onexit(exit);
@@ -8032,7 +8784,16 @@ p small {
       j < m;
       ++j
     ) {
-      for (var group0 = groups0[j], group1 = groups1[j], n = group0.length, merge = (merges[j] = new Array(n)), node, i = 0; i < n; ++i) {
+      for (
+        var group0 = groups0[j],
+          group1 = groups1[j],
+          n = group0.length,
+          merge = (merges[j] = new Array(n)),
+          node,
+          i = 0;
+        i < n;
+        ++i
+      ) {
         if ((node = group0[i] || group1[i])) {
           merge[i] = node;
         }
@@ -8048,9 +8809,14 @@ p small {
 
   function selection_order() {
     for (var groups = this._groups, j = -1, m = groups.length; ++j < m; ) {
-      for (var group = groups[j], i = group.length - 1, next = group[i], node; --i >= 0; ) {
+      for (
+        var group = groups[j], i = group.length - 1, next = group[i], node;
+        --i >= 0;
+
+      ) {
         if ((node = group[i])) {
-          if (next && node.compareDocumentPosition(next) ^ 4) next.parentNode.insertBefore(node, next);
+          if (next && node.compareDocumentPosition(next) ^ 4)
+            next.parentNode.insertBefore(node, next);
           next = node;
         }
       }
@@ -8066,8 +8832,23 @@ p small {
       return a && b ? compare(a.__data__, b.__data__) : !a - !b;
     }
 
-    for (var groups = this._groups, m = groups.length, sortgroups = new Array(m), j = 0; j < m; ++j) {
-      for (var group = groups[j], n = group.length, sortgroup = (sortgroups[j] = new Array(n)), node, i = 0; i < n; ++i) {
+    for (
+      var groups = this._groups,
+        m = groups.length,
+        sortgroups = new Array(m),
+        j = 0;
+      j < m;
+      ++j
+    ) {
+      for (
+        var group = groups[j],
+          n = group.length,
+          sortgroup = (sortgroups[j] = new Array(n)),
+          node,
+          i = 0;
+        i < n;
+        ++i
+      ) {
         if ((node = group[i])) {
           sortgroup[i] = node;
         }
@@ -8176,7 +8957,9 @@ p small {
 
     if (arguments.length < 2) {
       var node = this.node();
-      return fullname.local ? node.getAttributeNS(fullname.space, fullname.local) : node.getAttribute(fullname);
+      return fullname.local
+        ? node.getAttributeNS(fullname.space, fullname.local)
+        : node.getAttribute(fullname);
     }
 
     return this.each(
@@ -8190,7 +8973,7 @@ p small {
             : attrFunction
           : fullname.local
             ? attrConstantNS
-            : attrConstant)(fullname, value)
+            : attrConstant)(fullname, value),
     );
   }
 
@@ -8225,13 +9008,20 @@ p small {
   function selection_style(name, value, priority) {
     return arguments.length > 1
       ? this.each(
-          (value == null ? styleRemove : typeof value === "function" ? styleFunction : styleConstant)(name, value, priority == null ? "" : priority)
+          (value == null
+            ? styleRemove
+            : typeof value === "function"
+              ? styleFunction
+              : styleConstant)(name, value, priority == null ? "" : priority),
         )
       : styleValue(this.node(), name);
   }
 
   function styleValue(node, name) {
-    return node.style.getPropertyValue(name) || defaultView(node).getComputedStyle(node, null).getPropertyValue(name);
+    return (
+      node.style.getPropertyValue(name) ||
+      defaultView(node).getComputedStyle(node, null).getPropertyValue(name)
+    );
   }
 
   function propertyRemove(name) {
@@ -8256,7 +9046,13 @@ p small {
 
   function selection_property(name, value) {
     return arguments.length > 1
-      ? this.each((value == null ? propertyRemove : typeof value === "function" ? propertyFunction : propertyConstant)(name, value))
+      ? this.each(
+          (value == null
+            ? propertyRemove
+            : typeof value === "function"
+              ? propertyFunction
+              : propertyConstant)(name, value),
+        )
       : this.node()[name];
   }
 
@@ -8336,7 +9132,13 @@ p small {
       return true;
     }
 
-    return this.each((typeof value === "function" ? classedFunction : value ? classedTrue : classedFalse)(names, value));
+    return this.each(
+      (typeof value === "function"
+        ? classedFunction
+        : value
+          ? classedTrue
+          : classedFalse)(names, value),
+    );
   }
 
   function textRemove() {
@@ -8358,7 +9160,13 @@ p small {
 
   function selection_text(value) {
     return arguments.length
-      ? this.each(value == null ? textRemove : (typeof value === "function" ? textFunction : textConstant)(value))
+      ? this.each(
+          value == null
+            ? textRemove
+            : (typeof value === "function" ? textFunction : textConstant)(
+                value,
+              ),
+        )
       : this.node().textContent;
   }
 
@@ -8381,7 +9189,13 @@ p small {
 
   function selection_html(value) {
     return arguments.length
-      ? this.each(value == null ? htmlRemove : (typeof value === "function" ? htmlFunction : htmlConstant)(value))
+      ? this.each(
+          value == null
+            ? htmlRemove
+            : (typeof value === "function" ? htmlFunction : htmlConstant)(
+                value,
+              ),
+        )
       : this.node().innerHTML;
   }
 
@@ -8394,7 +9208,8 @@ p small {
   }
 
   function lower() {
-    if (this.previousSibling) this.parentNode.insertBefore(this, this.parentNode.firstChild);
+    if (this.previousSibling)
+      this.parentNode.insertBefore(this, this.parentNode.firstChild);
   }
 
   function selection_lower() {
@@ -8414,9 +9229,17 @@ p small {
 
   function selection_insert(name, before) {
     var create = typeof name === "function" ? name : creator(name),
-      select = before == null ? constantNull : typeof before === "function" ? before : selector(before);
+      select =
+        before == null
+          ? constantNull
+          : typeof before === "function"
+            ? before
+            : selector(before);
     return this.select(function () {
-      return this.insertBefore(create.apply(this, arguments), select.apply(this, arguments) || null);
+      return this.insertBefore(
+        create.apply(this, arguments),
+        select.apply(this, arguments) || null,
+      );
     });
   }
 
@@ -8446,7 +9269,9 @@ p small {
   }
 
   function selection_datum(value) {
-    return arguments.length ? this.property("__data__", value) : this.node().__data__;
+    return arguments.length
+      ? this.property("__data__", value)
+      : this.node().__data__;
   }
 
   var filterEvents = {};
@@ -8464,7 +9289,10 @@ p small {
     listener = contextListener(listener, index, group);
     return function (event) {
       var related = event.relatedTarget;
-      if (!related || (related !== this && !(related.compareDocumentPosition(this) & 8))) {
+      if (
+        !related ||
+        (related !== this && !(related.compareDocumentPosition(this) & 8))
+      ) {
         listener.call(this, event);
       }
     };
@@ -8499,7 +9327,11 @@ p small {
       var on = this.__on;
       if (!on) return;
       for (var j = 0, i = -1, m = on.length, o; j < m; ++j) {
-        if (((o = on[j]), (!typename.type || o.type === typename.type) && o.name === typename.name)) {
+        if (
+          ((o = on[j]),
+          (!typename.type || o.type === typename.type) &&
+            o.name === typename.name)
+        ) {
           this.removeEventListener(o.type, o.listener, o.capture);
         } else {
           on[++i] = o;
@@ -8511,7 +9343,9 @@ p small {
   }
 
   function onAdd(typename, value, capture) {
-    var wrap = filterEvents.hasOwnProperty(typename.type) ? filterContextListener : contextListener;
+    var wrap = filterEvents.hasOwnProperty(typename.type)
+      ? filterContextListener
+      : contextListener;
     return function (d, i, group) {
       var on = this.__on,
         o,
@@ -8520,7 +9354,11 @@ p small {
         for (var j = 0, m = on.length; j < m; ++j) {
           if ((o = on[j]).type === typename.type && o.name === typename.name) {
             this.removeEventListener(o.type, o.listener, o.capture);
-            this.addEventListener(o.type, (o.listener = listener), (o.capture = capture));
+            this.addEventListener(
+              o.type,
+              (o.listener = listener),
+              (o.capture = capture),
+            );
             o.value = value;
             return;
           }
@@ -8582,7 +9420,9 @@ p small {
       event = new event(type, params);
     } else {
       event = window.document.createEvent("Event");
-      if (params) event.initEvent(type, params.bubbles, params.cancelable), (event.detail = params.detail);
+      if (params)
+        event.initEvent(type, params.bubbles, params.cancelable),
+          (event.detail = params.detail);
       else event.initEvent(type, false, false);
     }
 
@@ -8602,7 +9442,12 @@ p small {
   }
 
   function selection_dispatch(type, params) {
-    return this.each((typeof params === "function" ? dispatchFunction : dispatchConstant)(type, params));
+    return this.each(
+      (typeof params === "function" ? dispatchFunction : dispatchConstant)(
+        type,
+        params,
+      ),
+    );
   }
 
   var root = [null];
@@ -8653,7 +9498,10 @@ p small {
 
   function select(selector) {
     return typeof selector === "string"
-      ? new Selection([[document.querySelector(selector)]], [document.documentElement])
+      ? new Selection(
+          [[document.querySelector(selector)]],
+          [document.documentElement],
+        )
       : new Selection([[selector]], root);
   }
 
@@ -8675,7 +9523,10 @@ p small {
     }
 
     var rect = node.getBoundingClientRect();
-    return [event.clientX - rect.left - node.clientLeft, event.clientY - rect.top - node.clientTop];
+    return [
+      event.clientX - rect.left - node.clientLeft,
+      event.clientY - rect.top - node.clientTop,
+    ];
   }
 
   function mouse(node) {
@@ -8685,7 +9536,8 @@ p small {
   }
 
   function touch(node, touches, identifier) {
-    if (arguments.length < 3) (identifier = touches), (touches = sourceEvent().changedTouches);
+    if (arguments.length < 3)
+      (identifier = touches), (touches = sourceEvent().changedTouches);
 
     for (var i = 0, n = touches ? touches.length : 0, touch; i < n; ++i) {
       if ((touch = touches[i]).identifier === identifier) {
@@ -8739,7 +9591,18 @@ p small {
     };
   }
 
-  function DragEvent(target, type, subject, id, active, x, y, dx, dy, dispatch) {
+  function DragEvent(
+    target,
+    type,
+    subject,
+    id,
+    active,
+    x,
+    y,
+    dx,
+    dy,
+    dispatch,
+  ) {
     this.target = target;
     this.type = type;
     this.subject = subject;
@@ -8801,9 +9664,17 @@ p small {
 
     function mousedowned() {
       if (touchending || !filter.apply(this, arguments)) return;
-      var gesture = beforestart("mouse", container.apply(this, arguments), mouse, this, arguments);
+      var gesture = beforestart(
+        "mouse",
+        container.apply(this, arguments),
+        mouse,
+        this,
+        arguments,
+      );
       if (!gesture) return;
-      select(event.view).on("mousemove.drag", mousemoved, true).on("mouseup.drag", mouseupped, true);
+      select(event.view)
+        .on("mousemove.drag", mousemoved, true)
+        .on("mouseup.drag", mouseupped, true);
       nodrag(event.view);
       nopropagation();
       mousemoving = false;
@@ -8838,7 +9709,15 @@ p small {
         gesture;
 
       for (i = 0; i < n; ++i) {
-        if ((gesture = beforestart(touches[i].identifier, c, touch, this, arguments))) {
+        if (
+          (gesture = beforestart(
+            touches[i].identifier,
+            c,
+            touch,
+            this,
+            arguments,
+          ))
+        ) {
           nopropagation();
           gesture("start");
         }
@@ -8885,12 +9764,27 @@ p small {
         sublisteners = listeners.copy();
 
       if (
-        !customEvent(new DragEvent(drag, "beforestart", s, id, active, p[0], p[1], 0, 0, sublisteners), function () {
-          if ((event.subject = s = subject.apply(that, args)) == null) return false;
-          dx = s.x - p[0] || 0;
-          dy = s.y - p[1] || 0;
-          return true;
-        })
+        !customEvent(
+          new DragEvent(
+            drag,
+            "beforestart",
+            s,
+            id,
+            active,
+            p[0],
+            p[1],
+            0,
+            0,
+            sublisteners,
+          ),
+          function () {
+            if ((event.subject = s = subject.apply(that, args)) == null)
+              return false;
+            dx = s.x - p[0] || 0;
+            dy = s.y - p[1] || 0;
+            return true;
+          },
+        )
       )
         return;
 
@@ -8908,28 +9802,47 @@ p small {
             break;
         }
         customEvent(
-          new DragEvent(drag, type, s, id, n, p[0] + dx, p[1] + dy, p[0] - p0[0], p[1] - p0[1], sublisteners),
+          new DragEvent(
+            drag,
+            type,
+            s,
+            id,
+            n,
+            p[0] + dx,
+            p[1] + dy,
+            p[0] - p0[0],
+            p[1] - p0[1],
+            sublisteners,
+          ),
           sublisteners.apply,
           sublisteners,
-          [type, that, args]
+          [type, that, args],
         );
       };
     }
 
     drag.filter = function (_) {
-      return arguments.length ? ((filter = typeof _ === "function" ? _ : constant$3(!!_)), drag) : filter;
+      return arguments.length
+        ? ((filter = typeof _ === "function" ? _ : constant$3(!!_)), drag)
+        : filter;
     };
 
     drag.container = function (_) {
-      return arguments.length ? ((container = typeof _ === "function" ? _ : constant$3(_)), drag) : container;
+      return arguments.length
+        ? ((container = typeof _ === "function" ? _ : constant$3(_)), drag)
+        : container;
     };
 
     drag.subject = function (_) {
-      return arguments.length ? ((subject = typeof _ === "function" ? _ : constant$3(_)), drag) : subject;
+      return arguments.length
+        ? ((subject = typeof _ === "function" ? _ : constant$3(_)), drag)
+        : subject;
     };
 
     drag.touchable = function (_) {
-      return arguments.length ? ((touchable = typeof _ === "function" ? _ : constant$3(!!_)), drag) : touchable;
+      return arguments.length
+        ? ((touchable = typeof _ === "function" ? _ : constant$3(!!_)), drag)
+        : touchable;
     };
 
     drag.on = function () {
@@ -8938,7 +9851,9 @@ p small {
     };
 
     drag.clickDistance = function (_) {
-      return arguments.length ? ((clickDistance2 = (_ = +_) * _), drag) : Math.sqrt(clickDistance2);
+      return arguments.length
+        ? ((clickDistance2 = (_ = +_) * _), drag)
+        : Math.sqrt(clickDistance2);
     };
 
     return drag;
@@ -9043,7 +9958,7 @@ p small {
     </div>
     <div class='ticks'></div>
   </div>
-`
+`,
   );
 
   // ARIA
@@ -9082,7 +9997,10 @@ p small {
       // Default values for attributes
       this.min = this.min ? this.min : 0;
       this.max = this.max ? this.max : 100;
-      this.scale = linear$1().domain([this.min, this.max]).range([0, 1]).clamp(true);
+      this.scale = linear$1()
+        .domain([this.min, this.max])
+        .range([0, 1])
+        .clamp(true);
 
       this.origin = this.origin !== undefined ? this.origin : this.min;
       this.step = this.step ? this.step : 1;
@@ -9123,11 +10041,21 @@ p small {
     }
 
     static get observedAttributes() {
-      return ["min", "max", "value", "step", "ticks", "origin", "tickValues", "tickLabels"];
+      return [
+        "min",
+        "max",
+        "value",
+        "step",
+        "ticks",
+        "origin",
+        "tickValues",
+        "tickLabels",
+      ];
     }
 
     attributeChangedCallback(attr, oldValue, newValue) {
-      if (isNaN(newValue) || newValue === undefined || newValue === null) return;
+      if (isNaN(newValue) || newValue === undefined || newValue === null)
+        return;
       if (attr == "min") {
         this.min = +newValue;
         this.setAttribute("aria-valuemin", this.min);
@@ -9216,8 +10144,10 @@ p small {
       v = this.validateValueRange(this.min, this.max, v);
       if (this.connected) {
         this.knob.style.left = this.scale(v) * 100 + "%";
-        this.trackFill.style.width = this.scale(this.min + Math.abs(v - this.origin)) * 100 + "%";
-        this.trackFill.style.left = this.scale(Math.min(v, this.origin)) * 100 + "%";
+        this.trackFill.style.width =
+          this.scale(this.min + Math.abs(v - this.origin)) * 100 + "%";
+        this.trackFill.style.left =
+          this.scale(Math.min(v, this.origin)) * 100 + "%";
       }
       if (this.value !== v) {
         this.value = v;
@@ -9514,7 +10444,9 @@ distill-header .nav a {
 
     /* 1. Flag that we're being loaded */
     if ("distill" in window && window.distill.templateIsLoading) {
-      throw new Error("Runlevel 1: Distill Template is getting loaded more than once, aborting!");
+      throw new Error(
+        "Runlevel 1: Distill Template is getting loaded more than once, aborting!",
+      );
     } else {
       window.distill.templateIsLoading = true;
       console.debug("Runlevel 1: Distill Template has started loading.");
@@ -9528,7 +10460,9 @@ distill-header .nav a {
 
     /* 3. Register Controller listener functions */
     /* Needs to happen before components to their connected callbacks have a controller to talk to. */
-    for (const [functionName, callback] of Object.entries(Controller.listeners)) {
+    for (const [functionName, callback] of Object.entries(
+      Controller.listeners,
+    )) {
       if (typeof callback === "function") {
         document.addEventListener(functionName, callback);
       } else {
@@ -9573,7 +10507,9 @@ distill-header .nav a {
       customElements.define(component.is, component);
     }
 
-    console.debug("Runlevel 3: Distill Template finished registering custom elements.");
+    console.debug(
+      "Runlevel 3: Distill Template finished registering custom elements.",
+    );
     console.debug("Runlevel 3->4.");
     window.distill.runlevel += 1;
 
