@@ -19,7 +19,9 @@ I'm a third-year Computing Science student at the University of Alberta, and I'v
 
 Growing up, I ended up far from what I had imagined for my life. I was studying something completely unrelated to computers and games. But then, something hit me, and it brought me back to this path. That’s how I ended up immigrating to Canada.
 
-The whole process and all the changes in my life weren't easy or romantic. Starting over in a foreign country alone was really tough. But here, I've worked hard to build a strong foundation from scratch. As I move forward toward my dream, I see every obstacle in my life as just another problem to solve. My problem-solving journey is `To Be Continued...`
+The whole process and all the changes in my life weren't easy or romantic. Starting over in a foreign country alone was really tough. But here, I've worked hard to build a strong foundation from scratch. As I move forward toward my dream, I see every obstacle in my life as just another problem to solve. 
+
+My problem-solving journey is `To Be Continued...`
 
 <!-- Write your biography here. Tell the world about yourself. Link to your favorite [subreddit](http://reddit.com). You can put a picture in, too. The code is already in, just name your picture `prof_pic.jpg` and put it in the `img/` folder.
 
