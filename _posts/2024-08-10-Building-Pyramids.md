@@ -289,8 +289,7 @@ $$
 
 {% details Click here to Simple code %}
 
-<!-- ```c++ -->
-{% highlight c++ linenos %}
+```c++
 #include <iostream>
 int main()
 {
@@ -318,8 +317,7 @@ int main()
   std::cout << layer << std::endl;
   return 0;
 }
-{% endhighlight %}
-<!-- ``` -->
+```
 
 {% enddetails %}
 
