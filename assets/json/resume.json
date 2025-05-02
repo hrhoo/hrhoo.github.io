@@ -68,6 +68,13 @@
   ],
   "awards": [
     {
+      "title": "Smoothest Development Practices Award",
+      "date": "2025-04-30",
+      "awarder": "University of Alberta",
+      "url": "https://www.linkedin.com/posts/hrho_gamedev-indiedev-proceduralgeneration-activity-7323886006640742401-Qret?utm_source=share&utm_medium=member_desktop&rcm=ACoAAEa1kPsBdIEqE_LXRUvsSrfFG6cAJqkNmlA",
+      "summary": ""
+    },
+    {
       "title": "Dean's Honor Roll",
       "date": "2024-06-01",
       "awarder": "University of Alberta",
@@ -161,7 +168,7 @@
       "name": "Computing Science",
       "level": "",
       "icon": "fa-solid fa-hashtag",
-      "keywords": ["C", "C++", "C#", "Python", "R", "SQL", "MongoDB", "Unity", "Tableau"]
+      "keywords": ["C", "C++", "C#", "Python", "R", "SQL", "MongoDB", "Unity", "Unreal", "Tableau"]
     }
   ],
   "languages": [
@@ -202,15 +209,23 @@
   // ],
   "projects": [
     {
+      "name": "Test Zero - Unity Game",
+      "summary": "implemented procedurally generated maps and weapons, enhancing replayability and gameplay variety through dynamic content.",
+      "highlights": ["C#", "PCG", "Unity"],
+      "startDate": "2025-01-06",
+      "endDate": "2025-04-30",
+      "url": "https://hrhoo.itch.io/testzero"
+    },
+    {
       "name": "StarCraft II Bot",
-      "summary": "Developed a professional‑level Starcraft 2 bot using C++ and the Blizzard Starcraft 2 API, implementing strategic decision‑making, resource management,andcombattactics.",
+      "summary": "Developed a professional‑level Starcraft 2 bot using C++ and the Blizzard Starcraft 2 API, implementing strategic decision‑making, resource management, and combat tactics.",
       "highlights": ["C++", "Strategic Planning"],
       "startDate": "2024-09-01",
       "endDate": "2024-12-31",
       "url": "https://github.com/Team-UED/UEDBot"
     },
     {
-      "name": "Unity Game Development",
+      "name": "Missing or Dead - Unity Game",
       "summary": "Developed an immersive adventure, narrative, and interactive game using Unity and C# during CMPUT 250 course.",
       "highlights": ["Unity", "Narrative"],
       "startDate": "2024-01-01",
