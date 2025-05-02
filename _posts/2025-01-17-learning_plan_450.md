@@ -426,9 +426,9 @@ I wanted to make sure that the player faces to the right before starting the gam
 
 I also experimented with `Light2D` and `ParticleSystem`. Because we have this ricochet effect when the bullet hits the wall, I wanted to add `Light2D` and `ParticleSystem` to it.
 
-I have researched how to add `Light2D` and `ParticleSystem`. After spending some time, I figured out that `Light2D` is not compatible with `ParticleSystem`, and it seems like [Unity is not planning to support `Light2D` with `ParticleSystem`.](https://discussions.unity.com/t/lwrp-using-2d-lights-in-a-particle-system-emitter/752498/45). The last comment was from 2023. I am using Unity 6 which is the newest version of Unity in 2025. This is still not delt with.
+I have researched how to add `Light2D` and `ParticleSystem`. After spending some time, I figured out that `Light2D` is not compatible with `ParticleSystem`, and it seems like [Unity is not planning to support `Light2D` with `ParticleSystem`](https://discussions.unity.com/t/lwrp-using-2d-lights-in-a-particle-system-emitter/752498/45). The last comment was from 2023. I am using Unity 6 which is the newest version of Unity in 2025. This is still not delt with.
 
-I thought I might be able to use [3D objects and 2D objects in the same scene.](https://discussions.unity.com/t/how-using-3d-lights-on-2d-sprites/1525044). However, it seems like that is only possible when my project is a 3D project. I tried to use different shaders and custom shaders to make it work, but it did not work. I assume this is related to the rendering pipeline.
+I thought I might be able to use [3D objects and 2D objects in the same scene](https://discussions.unity.com/t/how-using-3d-lights-on-2d-sprites/1525044). However, it seems like that is only possible when my project is a 3D project. I tried to use different shaders and custom shaders to make it work, but it did not work. I assume this is related to the rendering pipeline.
 
 I had to find another way to add `Light2D` to the bullet.
 
