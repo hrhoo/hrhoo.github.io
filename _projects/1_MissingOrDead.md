@@ -19,7 +19,7 @@ category: ""
     </div>
 </div>
 
-This is a game I worked on with a team of 5 people during CMPUT 250 at the University of Alberta.
+This is a game I worked on with a team of 5 people during CMPUT 250 at the University of Alberta. This game is available on [itch.io](https://liamhouston.itch.io/missing-or-dead).
 
 Programming
 - Implemented core gameplay mechanics including perspective transition and interactions using the singleton pattern
