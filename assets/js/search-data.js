@@ -16,6 +16,13 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/blog/";
           },
+        },{id: "nav-projects",
+          title: "projects",
+          description: "",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/projects/";
+          },
         },{id: "nav-repositories",
           title: "repositories",
           description: "",
@@ -149,7 +156,12 @@ ninja.data = [{
           section: "News",},{id: "news-smoothest-development-practices-award-during-intd450-sparkles",
           title: 'Smoothest Development Practices Award during INTD450 :sparkles:',
           description: "",
-          section: "News",},{
+          section: "News",},{id: "projects-missing-or-dead",
+          title: 'Missing Or Dead',
+          description: "2024",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/1_MissingOrDead/";
+            },},{
         id: 'social-email',
         title: 'email',
         section: 'Socials',
