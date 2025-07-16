@@ -6,7 +6,7 @@ subtitle: You can only <a href='https://www.youtube.com/watch?v=UF8uR6Z6KLc&ab_c
 
 profile:
   align: right
-  image: prof_pic.jpg
+  image: profile_pic.jpg
   image_circular: false # crops the image to make it circular
   more_info: >
 
