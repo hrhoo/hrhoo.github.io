@@ -158,9 +158,14 @@ ninja.data = [{
           description: "",
           section: "News",},{id: "projects-missing-or-dead",
           title: 'Missing Or Dead',
-          description: "2024",
+          description: "Adventure, narrative &amp; interactive Unity game  2024",
           section: "Projects",handler: () => {
               window.location.href = "/projects/1_MissingOrDead/";
+            },},{id: "projects-ued-bot",
+          title: 'UED Bot',
+          description: "Starcraft 2 Bot  2024",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/2_UEDBot/";
             },},{
         id: 'social-email',
         title: 'email',
@@ -180,7 +185,7 @@ ninja.data = [{
         title: 'LinkedIn',
         section: 'Socials',
         handler: () => {
-          window.open("https://www.linkedin.com/in/hrhoo", "_blank");
+          window.open("https://www.linkedin.com/in/hrho", "_blank");
         },
       },{
       id: 'light-theme',
