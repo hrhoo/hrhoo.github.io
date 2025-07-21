@@ -163,9 +163,14 @@ ninja.data = [{
               window.location.href = "/projects/1_MissingOrDead/";
             },},{id: "projects-ued-bot",
           title: 'UED Bot',
-          description: "Starcraft 2 Bot  2024",
+          description: "Starcraft 2 Bot with C++  2024",
           section: "Projects",handler: () => {
               window.location.href = "/projects/2_UEDBot/";
+            },},{id: "projects-test-zero",
+          title: 'Test Zero',
+          description: "2D Roguelite, cyberpunk, shooter-platformer Unity game  2025",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/3_TestZero/";
             },},{
         id: 'social-email',
         title: 'email',
