@@ -11,7 +11,7 @@ toc:
   - name: Key Features
   - name: Strategy Deep Dive
     subsections:
-      - name: 1 1 1 Terran Strategy
+      - name: 1-1-1 Terran Strategy
       - name: Scout
       - name: Simcity & Defense
       - name: Kiting
@@ -30,7 +30,7 @@ toc:
 
 ## Project Overview
 
-The UED Bot implements various game strategies to make intelligent decisions in real-time. The bot handles resource management, unit production, combat tactics, and strategic planning - all crucial aspects of competitive Starcraft 2 gameplay. [UEDBot](https://github.com/Team-UED/UEDBot) is an **undefeated champion**, securing 1st place in a tournament of 11 StarCraft 2 bots with an impressive record of 57 wins, 3 draws, and 0 losses.
+The UED Bot implements various game strategies to make intelligent decisions in real-time. The bot handles resource management, unit production, combat tactics, and strategic planning - all crucial aspects of competitive Starcraft 2 gameplay. [UED Bot](https://github.com/Team-UED/UEDBot) is an **undefeated champion**, securing 1st place in a tournament of 11 StarCraft 2 bots with an impressive record of 57 wins, 3 draws, and 0 losses.
 
 ## Key Features
 
@@ -66,11 +66,11 @@ Anticipating that many teams would adopt similar approaches, we considered two o
 
 Our team's pick was the latter, leading us to create a defensive but powerful mid game strategy that could withstand early cheese rushes while still being capable of launching a strong counterattack.
 
-### 1 1 1 Terran Strategy
+### 1-1-1 Terran Strategy
 
-[Terran](https://liquipedia.net/starcraft2/Terran) is renowned for its strong defensive play and formidable firepower enabled by advanced technology. The [1/1/1 Terran strategy](https://liquipedia.net/starcraft2/1Rax_1Fact_1Port) focuses on rapidly advancing the tech tree by constructing one Barracks, one Factory, and one Starport early in the game. This approach provides our bot with flexibility, allowing for a balanced and adaptable army composition. It supports solid defensive setups while enabling swift transitions to powerful counterattacks using advanced units and tactics.
+[Terran](https://liquipedia.net/starcraft2/Terran) is renowned for its strong defensive play and formidable firepower enabled by advanced technology. The [1-1-1 Terran strategy](https://liquipedia.net/starcraft2/1Rax_1Fact_1Port) focuses on rapidly advancing the tech tree by constructing one Barracks, one Factory, and one Starport early in the game. This approach provides our bot with flexibility, allowing for a balanced and adaptable army composition. It supports solid defensive setups while enabling swift transitions to powerful counterattacks using advanced units and tactics.
 
-Terran's 1/1/1 strategy was well-suited for what we wanted to achieve. It allowed us to build a strong defense against early cheese rushes while also preparing for a powerful mid-game counterattack. The strategy's flexibility meant we could adapt our unit composition based on the opponent's actions, making it a perfect fit for our bot's design.
+Terran's 1-1-1 strategy was well-suited for what we wanted to achieve. It allowed us to build a strong defense against early cheese rushes while also preparing for a powerful mid-game counterattack. The strategy's flexibility meant we could adapt our unit composition based on the opponent's actions, making it a perfect fit for our bot's design.
 
 All the videos below were recorded to showcase the UED Bot's performance in various scenarios, demonstrating its capabilities and strategies in action.
 
@@ -145,11 +145,11 @@ The UED Bot's end game strategy centers on executing a decisive push with Battle
 
 ## My Contributions
 
-I researched the requirements for implementing the [1/1/1 Terran strategy](https://liquipedia.net/starcraft2/1Rax_1Fact_1Port) by studying professional Starcraft 2 players and analyzing other bots. Based on this analysis, I proposed adopting the 1/1/1 Terran strategy for the UED Bot.
+I researched the requirements for implementing the [1-1-1 Terran strategy](https://liquipedia.net/starcraft2/1Rax_1Fact_1Port) by studying professional Starcraft 2 players and analyzing other bots. Based on this analysis, I proposed adopting the 1-1-1 Terran strategy for the UED Bot.
 
 ### Resource Management
 
-In Starcraft 2, optimized resource management is crucial for maintaining a competitive edge. Even if a strategy is suboptimal, a strong economy can allow a player to outproduce and overwhelm opponents. The game features two primary resources: [minerals and gas](https://liquipedia.net/starcraft2/Resources). The [1/1/1 Terran strategy](https://liquipedia.net/starcraft2/1Rax_1Fact_1Port) is particularly gas-intensive, as advanced units like Siege Tanks and Battlecruisers require significant gas investment. Balancing mineral and gas collection was a key challenge, as it directly affected the timing of unit production and tech advancement.
+In Starcraft 2, optimized resource management is crucial for maintaining a competitive edge. Even if a strategy is suboptimal, a strong economy can allow a player to outproduce and overwhelm opponents. The game features two primary resources: [minerals and gas](https://liquipedia.net/starcraft2/Resources). The [1-1-1 Terran strategy](https://liquipedia.net/starcraft2/1Rax_1Fact_1Port) is particularly gas-intensive, as advanced units like Siege Tanks and Battlecruisers require significant gas investment. Balancing mineral and gas collection was a key challenge, as it directly affected the timing of unit production and tech advancement.
 
 ### Timing Management
 
