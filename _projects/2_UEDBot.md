@@ -32,7 +32,7 @@ toc:
 
 The UED Bot implements various game strategies to make intelligent decisions in real-time. The bot handles resource management, unit production, combat tactics, and strategic planning - all crucial aspects of competitive Starcraft 2 gameplay. [UED Bot](https://github.com/Team-UED/UEDBot) is an **undefeated champion**, securing 1st place in a tournament of 11 StarCraft 2 bots with an impressive record of 57 wins, 3 draws, and 0 losses.
 
-[UED Bot] is available on [GitHub](https://github.com/Team-UED/UEDBot).
+UED Bot is available on [GitHub](https://github.com/Team-UED/UEDBot).
 
 ## Key Features
 
