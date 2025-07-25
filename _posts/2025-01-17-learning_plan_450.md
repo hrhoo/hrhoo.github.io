@@ -1,88 +1,87 @@
 ---
-layout: distill
+layout: post
 title: INTD 450 Game Development Learning Plan
 date: 2025-01-17 10:25:00
 description: 2025 Jan - Apr
 tags: gamedev
 categories: gamedev
+related_posts: false
 featured: true
 
 toc:
-  # sidebar: left
-  - name: Learning Plan
-  - name: Week of Jan 13
-  - name: Week of Jan 20
-  - name: Week of Jan 27
-  - name: Week of Feb 3
-  - name: Week of Feb 10
-  - name: Week of Feb 17
-    subsections:
-      - name: BulletTime with FMOD Pitch change
-      - name: timeScale bug
-  - name: Week of Feb 24
-    subsections:
-      - name: Issue with Drone
-  - name: Week of Mar 3
-    subsections:
-      - name: Simple way with InputManager
-      - name: Another way with InputManager
-      - name: When to check holdTime
-  - name: Week of Mar 10
-    subsections:
-      - name: Drone passing through walls Bug
-      - name: CineMachine Virtual Camera Transition
-      - name: Revisiting new Input System
-      - name: Light2D and ParticleSystem
-  - name: Week of Mar 17
-    subsections:
-      - name: The need of optimization (Light2D and ParticleSystem)
-      - name: Previous spark VFX
-      - name: Avg spark VFX
-      - name: Lava Shader
-  - name: Week of Mar 24
-    subsections:
-      - name: Lava with Raft
-      - name: Adding visual effect to Environment
-      - name: FMOD discrete parameter bug
-  - name: Week of Mar 31
-    subsections:
-      - name: (Revisited) FMOD discrete parameter bug
-      - name: Camera Transition with Lava
-      - name: SpotLight asset
-  - name: Week of Apr 7
-    subsections:
-      - name: Portal VFS SFX
-      - name: Heal VFS SFX
-      - name: Final touch VFS SFX
+  sidebar: left
+#   - name: Learning Plan
+#   - name: Week of Jan 13
+#   - name: Week of Jan 20
+#   - name: Week of Jan 27
+#   - name: Week of Feb 3
+#   - name: Week of Feb 10
+#   - name: Week of Feb 17
+#     subsections:
+#       - name: BulletTime with FMOD Pitch change
+#       - name: timeScale bug
+#   - name: Week of Feb 24
+#     subsections:
+#       - name: Issue with Drone
+#   - name: Week of Mar 3
+#     subsections:
+#       - name: Simple way with InputManager
+#       - name: Another way with InputManager
+#       - name: When to check holdTime
+#   - name: Week of Mar 10
+#     subsections:
+#       - name: Drone passing through walls Bug
+#       - name: CineMachine Virtual Camera Transition
+#       - name: Revisiting new Input System
+#       - name: Light2D and ParticleSystem
+#   - name: Week of Mar 17
+#     subsections:
+#       - name: The need of optimization (Light2D and ParticleSystem)
+#       - name: Previous spark VFX
+#       - name: Avg spark VFX
+#       - name: Lava Shader
+#   - name: Week of Mar 24
+#     subsections:
+#       - name: Lava with Raft
+#       - name: Adding visual effect to Environment
+#       - name: FMOD discrete parameter bug
+#   - name: Week of Mar 31
+#     subsections:
+#       - name: (Revisited) FMOD discrete parameter bug
+#       - name: Camera Transition with Lava
+#       - name: SpotLight asset
+#   - name: Week of Apr 7
+#     subsections:
+#       - name: Portal VFS SFX
+#       - name: Heal VFS SFX
+#       - name: Final touch VFS SFX
 ---
 
 ## Learning Plan
 
-### 1. **Researching Procedural Content Generation**
+- **Researching Procedural Content Generation**
 
 I only have a little understanding of PCG from some class, but I am interested in learning more about it. Possibly PCG is a good way to create a lot of content for a game with a small team. I want to learn how to implement PCG in Unity and how to use it to create interesting levels and game mechanics.
 
-### 2. **Improving my understanding of projectile physics in Unity with Linear algebra**
+- **Improving my understanding of projectile physics in Unity with Linear algebra**
 
 I am taking a graphics class this semester, and I want to apply what I learn to my game. Since our project is a 2D shooter game, It would be a good opportunity to practice my understanding of linear algebra to implement projectile physics in Unity.
 
-### 3. **Improving my collaboration and leadership skills by working on a team project**
+- **Improving my collaboration and leadership skills by working on a team project**
 
 When I was in CMPUT250, it was not easy to work as a team. Sometimes, someone has to say "No" to the team to make the project successful. However, everyone was too nice to say something like that. That is needed from time to time to make sure the project is on track. I am going to try to improve my leadership and communication skills by communicating with my team members effectively and clearly. For example, I am going to use this project management tool called "Plane" to organize our project and make sure everyone is on the same page. I am also going to try to communicate with my team members as soon as possible to make sure we are on the same page instead of waiting for others to bring up issues.
 
-### 4. **Improving my understanding of Audio system in Unity and better music experience with FMOD**
+- **Improving my understanding of Audio system in Unity and better music experience with FMOD**
 
 I have never used FMOD before, but I heard it is a powerful tool for implementing sound in games. I want to learn how to use FMOD to implement sound effects and background music for our game. The knowledge I acquired from MUSIC 245 (for example, stero audio, various plug-ins such as EQ) will be helpful to make our game more immersive and enjoyable.
 
-## Weekly Journal
-
-### **Week of Jan 13**
+## **Week of Jan 13**
 
 Our team members are not confirmed yet. I visited Eric and asked him about concerns about our team project (short of team members). After that, I shared some sample games on our discord server to explore ideas for our game projects. We are not sure what view we are going to use for our game. More likely to be Top-down view.
 
 ---
 
-### **Week of Jan 20**
+## **Week of Jan 20**
 
 I researched a variety of project management tools and DAWs (for music). "Plane" has become our choice for a project management tool. I tried to organize our project with Plane. I expect the quality of our project to be better than the last project I worked on with Plane and my approach to communication.
 
@@ -90,13 +89,13 @@ I would have to study more about FMOD and Unity's new input system to implement 
 
 ---
 
-### **Week of Jan 27**
+## **Week of Jan 27**
 
 I had to spend some time studying FMOD and Unity's new input system to implement the sound and input system for our game. I also had to spend some time studying the Plane project management tool to organize our project. I also had to spend some time studying the DAWs to implement sound for our game.
 
 ---
 
-### **Week of Feb 3**
+## **Week of Feb 3**
 
 I was sick this week, so I couldn't do much. I ended up spending a lot of time searching appropriate sound effects for our game. I also had to spend many hours dealing with merge conflicts from FMOD and new Input system in our project.
 
@@ -104,7 +103,7 @@ Our input system and sound system are ready to be used in our game. In the follo
 
 ---
 
-### **Week of Feb 10**
+## **Week of Feb 10**
 
 I have added my new learning objective, which is about FMOD after talking to Eric. I am trying to add variations of sound effects such as jumpGroan, footstep for our game. I am also working on the background music as well as small details such as landing sound effects from the jump.
 
@@ -112,11 +111,11 @@ I was supposed to work on environment sounds or some background music in the wee
 
 ---
 
-### **Week of Feb 17**
+## **Week of Feb 17**
 
 Based on what other members have done, I have added parameters and replaced some sound effects with FMOD so that we can have more control over the sound effects. We have this BulletTime feature in our game, which slows down the time. When the BulletTime is activated, all the sound is also slowed down (with pitch shift).
 
-##### **BulletTime with FMOD Pitch change**
+### **BulletTime with FMOD Pitch change**
 
 ```c#
 IEnumerator ActivateBulletTime()
@@ -154,7 +153,7 @@ masterChannelGroup.setPitch(pitch);
 }
 ```
 
-##### **timeScale bug**
+### **timeScale bug**
 
 When `SetPitch(float pitch)` is called, The master bus and channel group from FMOD are acquired, and the pitch of the channel group is set to the pitch value. Any sound coming from the master bus will be affected by the pitch value.
 
@@ -172,11 +171,11 @@ We have more parameters controling sounds but I would have to discuss with other
 
 ---
 
-### **Week of Feb 24**
+## **Week of Feb 24**
 
 I added an in_game debug console. It would be useful for debugging our game in build since I notice that our game behaves differently in build and editor (for example, it seems like FMOD has less cache memory in build).
 
-##### **Issue with Drone**
+### **Issue with Drone**
 
 I also added a sound effect for enemies drone (flying sound), and wanted to play the sound at their location. However, I ran into a problem because I have so many drones in the scene.
 
@@ -234,7 +233,7 @@ Thanks to CMPUT 411 (computer graphics), I was able to recognize the problem and
 
 ---
 
-### **Week of Mar 3**
+## **Week of Mar 3**
 
 I have produced different SFXs for rarity of weapons. After the Demo, one of the feedbacks was control is a bit stif. Esepcailly, it is not responsive when the player tries to use the shop.
 
@@ -242,7 +241,7 @@ One of the reasons is that we were using `Update()` to track the player's input 
 
 We were using `Update()` to check if the player is in the range of the shop and timing how long the player has been pressing the button.
 
-##### **Simple way with InputManager**
+### **Simple way with InputManager**
 
 ```c#
 // From InputManager.cs
@@ -256,7 +255,7 @@ private void Update()
 
 This way, I could easily check if `F` key was pressed this frame. I noticed that I can't track how long the player has been pressing the button. There is another function called `IsPressed()` that returns `true` if the button is pressed. Even with this function, I have to track how long the player has been pressing the button from `Update()`.
 
-##### **Another way with InputManager**
+### **Another way with InputManager**
 
 ```c#
 public bool FInput { get; private set; } = false;
@@ -293,7 +292,7 @@ Basically, I subscribe to the `performed` and `canceled` event of the `F` key. W
 
 All I have to do is to check if the shop is ready to take the player's input (Checking if the animation is done `stateInfo.IsName("opened")` with `OnTriggerEnter2D()`).
 
-##### **When to check holdTime**
+### **When to check holdTime**
 
 ```c#
 IEnumerator GenerateMultipleGuns()
@@ -327,9 +326,9 @@ Within `GenerateMultipleGuns()`, I handle creating single or multiple guns based
 
 ---
 
-### **Week of Mar 10**
+## **Week of Mar 10**
 
-##### **Drone passing through walls Bug**
+### **Drone passing through walls Bug**
 
 <div class="col-sm mt-3 mt-md-0">
         {% include figure.liquid path="assets/img/INTD450/drone_no_shoot1.png" title="your image title" class="img-fluid rounded z-depth-1" %}
@@ -337,7 +336,7 @@ Within `GenerateMultipleGuns()`, I handle creating single or multiple guns based
 
 I thought this bug was fixed since I made sure that all objects are aligned with the player. However, I found that the drone was still passing through walls. I had to investigate the problem again.
 
-##### **Old ChangeDirection()**
+### **Old ChangeDirection()**
 
 ```c#
 private void ChangeDirection()
@@ -360,7 +359,7 @@ private void ChangeDirection()
 
 This code is supposed to change the direction of each drone (random direction). This was problematice because there are two cases where the drone changes its direction. One is when the drone hits the wall, and the other is when the drone spends some time with the facing direction.
 
-##### **OnTriggerEnter2D()**
+### **OnTriggerEnter2D()**
 
 ```c#
 private void OnTriggerEnter2D(Collider2D other)
@@ -382,7 +381,7 @@ private void OnTriggerEnter2D(Collider2D other)
 
 When the drone hits the wall, `ChangeDirection()` is called. Let's say the drone is facing right. When the drone hits the wall, the drone is supposed to change its direction to the left. However, the drone's next direction depends on `randomX = Random.Range(-1f, 1f);`. This can cause the drone to face right again (to the wall) after hitting the wall, and `ChangeDirection()` is called again. This can cause the drone to pass through the wall.
 
-##### **New ChangeDirection()**
+### **New ChangeDirection()**
 
 ```c#
 private void ChangeDirection(bool collisonHappen = default(bool))
@@ -402,7 +401,7 @@ private void ChangeDirection(bool collisonHappen = default(bool))
 
 I added a parameter to `ChangeDirection()` to check if the drone hits the wall. If the drone hits the wall, the drone's direction is set to the opposite direction of the wall (not random). This way, the drone will not pass through the wall.
 
-##### **CineMachine Virtual Camera Transition**
+### **CineMachine Virtual Camera Transition**
 
 <div class="row mt-3">
     <div class="col-sm mt-3 mt-md-0">
@@ -412,11 +411,11 @@ I added a parameter to `ChangeDirection()` to check if the drone hits the wall. 
 
 I wanted to add some camera transition from the starting menu so people could see the character closer and the whole room after the transition. I used CineMachine to create this transition.
 
-##### **Revisiting new Input System**
+### **Revisiting new Input System**
 
 I wanted to make sure that the player faces to the right before starting the game. However, the default value for InputManager was making the player face to the left. I thought I could disable input (in `Start()` or `Awake()`) until the player clicks the start button. The order of function calls was `Awake() -> OnEnable() -> Start()`. My solution was to set some condition in `OnEnable()` to enable input when conditions are met or I could use `public void EnableInput()` which subscribes input events.
 
-##### **Light2D and ParticleSystem**
+### **Light2D and ParticleSystem**
 
 <div class="row mt-3">
     <div class="col-sm mt-3 mt-md-0">
@@ -434,9 +433,9 @@ I had to find another way to add `Light2D` to the bullet.
 
 ---
 
-### **Week of Mar 17**
+## **Week of Mar 17**
 
-##### **The need of optimization (Light2D and ParticleSystem)**
+### **The need of optimization (Light2D and ParticleSystem)**
 
 <div class="row mt-3">
     <div class="col-sm mt-3 mt-md-0">
@@ -446,7 +445,7 @@ I had to find another way to add `Light2D` to the bullet.
 
 As you can see, it requires a lot of computation to render `Light2D` and `ParticleSystem`.
 
-##### **Previous spark VFX**
+### **Previous spark VFX**
 
 ```c#
 void LateUpdate()
@@ -479,7 +478,7 @@ What happens with `Particle System` (Spark) is that it creates a random number o
 
 The previous approach is accurate because it attaches the `Light2D` to every single particle and updates positio. However, it requires a lot of computation to render `Light2D` and `ParticleSystem`. Simply, it means that I need to track of every single particle system \* P! (almost factorial the max number of particles).
 
-##### **Avg spark VFX**
+### **Avg spark VFX**
 
 ```c#
 void LateUpdate()
@@ -522,7 +521,7 @@ void LateUpdate()
 
 The new approach is to calculate the average position of all particles and set one `Light2D` to that position. This way, I can reduce the number of `Light2D` objects to 1. I also added a light intensity based on the remaining lifetime of the particles.
 
-##### **Lava Shader**
+### **Lava Shader**
 
 <div class="col-sm mt-3 mt-md-0">
         {% include video.liquid path="assets/video/INTD450/lavaShader.mp4" class="img-fluid rounded z-depth-1" controls=true autoplay=true loop=true %}
@@ -537,11 +536,11 @@ I also experimented with a lava shader. We are planning to add some raft so that
 
 ---
 
-### **Week of Mar 24**
+## **Week of Mar 24**
 
 I have mixed and added extra SFXs (missileLaunch, Lava, bouncePad and etc) for our game. Although more adjustments are needed, I added lava and shader before QA day.
 
-##### **Lava with Raft**
+### **Lava with Raft**
 
 <div class="row mt-3">
     <div class="col-sm mt-3 mt-md-0">
@@ -553,7 +552,7 @@ There are only two scenes in our games. However, these two scenes are frequently
 
 In any new scene, Player object is not destroyed. However, other objects should be able to refer to the original player object (which was created from a previous scene). `SceneManager.sceneLoaded += OnSceneLoaded;` is called in `Awake()` and `OnSceneLoaded()` is called when a new scene is loaded. I had to make sure that the original player object is not destroyed when a new scene is loaded.
 
-##### **Adding visual effect to Environment**
+### **Adding visual effect to Environment**
 
 <div class="col-sm mt-3 mt-md-0">
     {% include figure.liquid path="assets/img/INTD450/RoomStartLight.png" class="img-fluid rounded z-depth-1" controls=true %}
@@ -565,7 +564,7 @@ In any new scene, Player object is not destroyed. However, other objects should 
 
 I added `Light2D` to one of our map segments. Plus, I added some `ParticleSystem` to one of our interacable objects. Our map tile was not complete yet so I could not add more visual effects to the environment. However, I wanted to make sure that we have some visual effects before QA day.
 
-##### **FMOD discrete parameter bug**
+### **FMOD discrete parameter bug**
 
 <div class="col-sm mt-3 mt-md-0">
     {% include figure.liquid path="assets/img/INTD450/DiscreteParameterFMOD.png" class="img-fluid rounded z-depth-1" controls=true %}
@@ -575,9 +574,9 @@ In FMOD, I could manage SFXs with parameters. As you can see, I have a parameter
 
 ---
 
-### **Week of Mar 31**
+## **Week of Mar 31**
 
-##### **(Revisited) FMOD discrete parameter bug**
+### **(Revisited) FMOD discrete parameter bug**
 
 <div class="col-sm mt-3 mt-md-0">
     {% include figure.liquid path="assets/img/INTD450/NestedEventFMOD.png" class="img-fluid rounded z-depth-1" controls=true %}
@@ -602,7 +601,7 @@ The idea is that I need to put discrete parameters in a nested event. As you can
 
 In the nested parameter, it can track the global parameter value and set the nested parameter value to the global parameter value using automation. This way, I can prevent retriggering the sound when the parameter value is changed.
 
-##### **Camera Transition with Lava**
+### **Camera Transition with Lava**
 
 <div class="row mt-3">
     <div class="col-sm mt-3 mt-md-0">
@@ -612,7 +611,7 @@ In the nested parameter, it can track the global parameter value and set the nes
 
 I added a camera transition by chaning camera priority. This was from one of the feedbacks from QA day. With this camera transition, it would provide the player a better visual experience.
 
-##### **SpotLight asset**
+### **SpotLight asset**
 
 I requested Youngwoo to add this spotlight asset. I hope this would help to improve the visual experience of our game.
 
@@ -669,9 +668,9 @@ I use `Coroutine` to rotate the light head instead of using `Update()`, which is
 
 ---
 
-### **Week of Apr 7**
+## **Week of Apr 7**
 
-##### **Portal VFS SFX**
+### **Portal VFS SFX**
 
 <div class="row mt-3">
     <div class="col-sm mt-3 mt-md-0">
@@ -725,7 +724,7 @@ private IEnumerator ChangeLightColor(Light2D light, Color startColor, Color endC
 
 With script, I update the position of the portal and the light effect. Blue light means the portal is ready to be used. When the player enters the portal, the light effect is changed to red and the portal is not ready yet. When the color changes, not only light but also particles change. The SFX for portal is played where player comes out of the portal.
 
-##### **Heal VFS SFX**
+### **Heal VFS SFX**
 
 <div class="row mt-3">
     <div class="col-sm mt-3 mt-md-0">
@@ -735,7 +734,7 @@ With script, I update the position of the portal and the light effect. Blue ligh
 
 Previously, healing effect was to flash the whole screen with green. It seemed too much so I decided to come up with a better solution. It was created with `ParticleSystem`, and I had to recreate the healing SFX mixing different waves to match the healing VFX.
 
-##### **Final touch VFS SFX**
+### **Final touch VFS SFX**
 
 Right before the final submission, I made sure I added all the SFXs and VFXs so that our game is ready to be submitted. I wish I had more time to decorate the environment. However, I think it is good enough for the final submission because it has all weapon SFXs and basic VFXs for the environment. Especially, LaserSweep SFX came out really well.
 

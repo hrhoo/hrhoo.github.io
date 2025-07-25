@@ -1,23 +1,25 @@
 ---
-layout: distill
+layout: post
 title: UED Bot
 description: Starcraft 2 Bot with C++ <br> 2024
 img: assets/img/projects/UEDBot/UEDBotLogo.jpg
 importance: 2
+related_posts: false
 category: ""
 
 toc:
-  - name: Project Overview
-  - name: Key Features
-  - name: Strategy Deep Dive
-    subsections:
-      - name: 1-1-1 Terran Strategy
-      - name: Scout
-      - name: Simcity & Defense
-      - name: Kiting
-      - name: End Game
-  - name: My Contributions
-  - name: Resources and Documentation
+  sidebar: left
+#   - name: Project Overview
+#   - name: Key Features
+#   - name: Strategy Deep Dive
+#     subsections:
+#       - name: 1-1-1 Terran Strategy
+#       - name: Scout
+#       - name: Simcity & Defense
+#       - name: Kiting
+#       - name: End Game
+#   - name: My Contributions
+#   - name: Resources and Documentation
 ---
 
 <div class="row">
@@ -28,11 +30,15 @@ toc:
 
 [Starcraft 2](https://starcraft2.blizzard.com/en-us/) is one of the most loved real-time strategy games from Blizzard Entertainment. The UED Bot is a project that aims to create a Terran AI bot capable of playing Starcraft 2 at a competitive level. This project is built using C++ and leverages the [Starcraft 2 API](https://github.com/Blizzard/s2client-api) to interact with the game.
 
+---
+
 ## Project Overview
 
 The UED Bot implements various game strategies to make intelligent decisions in real-time. The bot handles resource management, unit production, combat tactics, and strategic planning - all crucial aspects of competitive Starcraft 2 gameplay. [UED Bot](https://github.com/Team-UED/UEDBot) is an **undefeated champion**, securing 1st place in a tournament of 11 StarCraft 2 bots with an impressive record of 57 wins, 3 draws, and 0 losses.
 
 UED Bot is available on [GitHub](https://github.com/Team-UED/UEDBot).
+
+---
 
 ## Key Features
 
@@ -45,6 +51,8 @@ UED Bot is available on [GitHub](https://github.com/Team-UED/UEDBot).
 - **Rapid Rush Attack Strategy**: Executes a powerful early-game offensive using Battlecruiser teleportation before the 5:30 mark, followed by Marine and Siege Tank reinforcements.
 
 - **Multi-layered Defense System**: Deploys a combination of Marines, Siege Tanks, and Missile Turrets to create a robust defense while expanding territory.
+
+---
 
 ## Strategy Deep Dive
 
@@ -68,7 +76,7 @@ Anticipating that many teams would adopt similar approaches, we considered two o
 
 Our team's pick was the latter, leading us to create a defensive but powerful mid game strategy that could withstand early cheese rushes while still being capable of launching a strong counterattack.
 
-### 1-1-1 Terran Strategy
+### One-One-One Terran Strategy
 
 [Terran](https://liquipedia.net/starcraft2/Terran) is renowned for its strong defensive play and formidable firepower enabled by advanced technology. The [1-1-1 Terran strategy](https://liquipedia.net/starcraft2/1Rax_1Fact_1Port) focuses on rapidly advancing the tech tree by constructing one Barracks, one Factory, and one Starport early in the game. This approach provides our bot with flexibility, allowing for a balanced and adaptable army composition. It supports solid defensive setups while enabling swift transitions to powerful counterattacks using advanced units and tactics.
 
@@ -145,6 +153,8 @@ The UED Bot implements advanced kiting techniques, particularly with Marines and
 
 The UED Bot's end game strategy centers on executing a decisive push with Battlecruisers, leveraging their ability to teleport directly into the enemy base around the 5:30 mark. This aggressive maneuver is immediately supported by reinforcements of Marines and Siege Tanks, enabling sustained pressure and territorial expansion. The core objective is to survive and defend effectively during the early and mid game, buying enough time for the first Battlecruiser to be produced and deployed for a game-ending assault.
 
+---
+
 ## My Contributions
 
 I researched the requirements for implementing the [1-1-1 Terran strategy](https://liquipedia.net/starcraft2/1Rax_1Fact_1Port) by studying professional Starcraft 2 players and analyzing other bots. Based on this analysis, I proposed adopting the 1-1-1 Terran strategy for the UED Bot.
@@ -194,6 +204,8 @@ To implement the "Simcity" strategy effectively, I needed to identify the specif
 ### Testing and Code Quality
 
 When all the components of UED bot were implemented, I tested our bot in various scenarios to ensure that it performed as expected. This involved running our bot against different opponents and myself, analyzing its performance, and making adjustments as needed. I also worked on improving our bot's code quality, ensuring that it was well-structured, maintainable, and efficient.
+
+---
 
 ## Resources and Documentation
 
