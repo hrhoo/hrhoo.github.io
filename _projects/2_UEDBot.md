@@ -9,17 +9,6 @@ category: ""
 
 toc:
   sidebar: left
-#   - name: Project Overview
-#   - name: Key Features
-#   - name: Strategy Deep Dive
-#     subsections:
-#       - name: 1-1-1 Terran Strategy
-#       - name: Scout
-#       - name: Simcity & Defense
-#       - name: Kiting
-#       - name: End Game
-#   - name: My Contributions
-#   - name: Resources and Documentation
 ---
 
 <div class="row">
