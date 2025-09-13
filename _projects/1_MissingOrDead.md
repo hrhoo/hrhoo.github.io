@@ -3,7 +3,7 @@ layout: page
 title: Missing Or Dead
 description: Adventure, narrative & interactive Unity game <br> 2024
 img: assets/img/projects/MissingOrDead/cover.png
-importance: 3
+importance: 4
 category: ""
 ---
 

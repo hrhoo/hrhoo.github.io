@@ -3,7 +3,7 @@ layout: post
 title: UED Bot
 description: Starcraft 2 Bot with C++ <br> 2024
 img: assets/img/projects/UEDBot/UEDBotLogo.jpg
-importance: 2
+importance: 3
 related_posts: false
 category: ""
 
