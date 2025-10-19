@@ -176,6 +176,16 @@ ninja.data = [{
           description: "Restoration of the demolished site developed in Unity",
           section: "Projects",handler: () => {
               window.location.href = "/projects/4_ToeiStudioVR/";
+            },},{id: "projects-sound-heist",
+          title: 'Sound Heist',
+          description: "Alberta Game Jam 2025",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/5_SoundHeist/";
+            },},{id: "projects-urban-explorer",
+          title: 'Urban Explorer',
+          description: "Scream Jam 2025",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/6_UrbanExplorer/";
             },},{
         id: 'social-email',
         title: 'email',
