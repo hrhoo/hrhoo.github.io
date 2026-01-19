@@ -21,8 +21,8 @@ git subtree add --prefix=<prefix> <remote-name> <branch> --squash
 # it is updated from the main repository
 # push to subtree repository
 
-git subtree push --prefix=src/subtree subtree(repo name) master(remote)
+git subtree push --prefix=src/subtree <remote-name/url> main(remote branch)
 
 # update from subtree repository
-git subtree pull --prefix=src/subtree subtree(repo name) master(remote) --squash
+git subtree pull --prefix=src/subtree <remote-name> main(remote branch) --squash
 ```
