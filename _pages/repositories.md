@@ -1,9 +1,9 @@
 ---
 layout: page
-permalink: /repositories/
+# permalink: /repositories/
 title: repositories
 description:
-nav: true
+nav: false
 nav_order: 4
 ---
 
