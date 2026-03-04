@@ -157,11 +157,11 @@ ninja.data = [{
           description: "2D Roguelite, cyberpunk, shooter-platformer Unity game  2025",
           section: "Projects",handler: () => {
               window.location.href = "/projects/3_TestZero/";
-            },},{id: "projects-toei-kyoto-studio-park-vr-project",
-          title: 'Toei Kyoto Studio Park VR Project',
+            },},{id: "projects-toei-kyoto-studio-park-project",
+          title: 'Toei Kyoto Studio Park Project',
           description: "Restoration of the demolished site developed in Unity",
           section: "Projects",handler: () => {
-              window.location.href = "/projects/4_ToeiStudioVR/";
+              window.location.href = "/projects/4_ToeiStudio/";
             },},{id: "projects-sound-heist",
           title: 'Sound Heist',
           description: "Alberta Game Jam 2025",
