@@ -5,7 +5,7 @@ description: 2D Roguelite, cyberpunk, shooter-platformer Unity game <br> 2025
 img: assets/img/projects/TestZero/SteamPage/library_logo.png
 importance: 2
 related_posts: false
-category: ""
+category: "Completed"
 
 ---
 

@@ -5,7 +5,7 @@ permalink: /projects/
 description:
 nav: true
 nav_order: 3
-display_categories: ["", "Game Jam"]
+display_categories: ["Ongoing", "Completed", "Game Jam"]
 horizontal: false
 ---
 

@@ -5,7 +5,7 @@ description: Starcraft 2 Bot with C++ <br> 2024
 img: assets/img/projects/UEDBot/UEDBotLogo.jpg
 importance: 3
 related_posts: false
-category: ""
+category: "Completed"
 
 toc:
   sidebar: left
