@@ -23,7 +23,18 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/projects/";
           },
-        },{id: "post-how-to-use-subtree",
+        },{id: "post-half-life-animation",
+        
+          title: "half-life animation",
+        
+        description: "Exploring animation in Blender",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/half-life-animation/";
+          
+        },
+      },{id: "post-how-to-use-subtree",
         
           title: "how to use subtree",
         
@@ -172,6 +183,11 @@ ninja.data = [{
           description: "Scream Jam 2025",
           section: "Projects",handler: () => {
               window.location.href = "/projects/6_UrbanExplorer/";
+            },},{id: "projects-just-purchased-a-farm-but",
+          title: 'Just Purchased a Farm But...',
+          description: "PlayDate Development with C",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/7_JPFB/";
             },},{
         id: 'social-email',
         title: 'email',
