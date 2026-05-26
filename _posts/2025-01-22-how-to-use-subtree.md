@@ -11,8 +11,6 @@ categories: git
 
 ## How to use git subtree
 
-### 1. Add a new repository as a subtree
-
 ```bash
 # Example
 # Add a new repository as a subtree

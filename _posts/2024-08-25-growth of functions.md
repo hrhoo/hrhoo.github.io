@@ -5,7 +5,7 @@ date: 2024-08-25
 description:
 tags: math cal algo
 categories: study
-featured: true
+featured: false
 ---
 
 ```
