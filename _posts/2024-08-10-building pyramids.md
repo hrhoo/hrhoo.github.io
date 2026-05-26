@@ -6,7 +6,7 @@ tags: math coding interview c++ cal ML
 giscus_comments: false
 related_posts: false
 date: 2024-08-10
-featured: true
+featured: false
 thumbnail: assets/img/pyramids.png
 
 toc:
