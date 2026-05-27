@@ -155,39 +155,44 @@ ninja.data = [{
           description: "",
           section: "News",},{id: "projects-missing-or-dead",
           title: 'Missing Or Dead',
-          description: "Adventure, narrative &amp; interactive Unity game  2024",
+          description: "Adventure, narrative &amp; interactive Unity game - 2024",
           section: "Projects",handler: () => {
               window.location.href = "/projects/1_MissingOrDead/";
             },},{id: "projects-ued-bot",
           title: 'UED Bot',
-          description: "Starcraft 2 Bot with C++  2024",
+          description: "Starcraft 2 Bot with C++ - 2024",
           section: "Projects",handler: () => {
               window.location.href = "/projects/2_UEDBot/";
             },},{id: "projects-test-zero",
           title: 'Test Zero',
-          description: "2D Roguelite, cyberpunk, shooter-platformer Unity game  2025",
+          description: "2D Roguelite, cyberpunk, shooter-platformer Unity game - 2025",
           section: "Projects",handler: () => {
               window.location.href = "/projects/3_TestZero/";
             },},{id: "projects-toei-kyoto-studio-park-project",
           title: 'Toei Kyoto Studio Park Project',
-          description: "Restoration of the demolished site developed in Unity  2025 - Ongoing",
+          description: "Restoration of the demolished site developed in Unity 2025 - Ongoing",
           section: "Projects",handler: () => {
               window.location.href = "/projects/4_ToeiStudio/";
             },},{id: "projects-sound-heist",
           title: 'Sound Heist',
-          description: "Alberta Game Jam 2025",
+          description: "Alberta Game Jam - 2025",
           section: "Projects",handler: () => {
               window.location.href = "/projects/5_SoundHeist/";
             },},{id: "projects-urban-explorer",
           title: 'Urban Explorer',
-          description: "Scream Jam 2025",
+          description: "Scream Jam - 2025",
           section: "Projects",handler: () => {
               window.location.href = "/projects/6_UrbanExplorer/";
             },},{id: "projects-just-purchased-a-farm-but",
           title: 'Just Purchased a Farm But...',
-          description: "PlayDate Development with C",
+          description: "PlayDate Development with C - 2026",
           section: "Projects",handler: () => {
               window.location.href = "/projects/7_JPFB/";
+            },},{id: "projects-crowd-simulation-csim",
+          title: 'Crowd Simulation (CSIM)',
+          description: "Exploring GPU-accelerated crowd simulation using Position-Based Dynamics (PBD) and a novel density-driven Level-of-Detail (LOD) system - 2026",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/8_CSIM/";
             },},{
         id: 'social-email',
         title: 'email',
