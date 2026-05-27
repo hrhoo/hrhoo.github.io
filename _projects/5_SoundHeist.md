@@ -1,7 +1,7 @@
 ---
 layout: page
 title: Sound Heist
-description: Alberta Game Jam 2025
+description: Alberta Game Jam - 2025
 img: assets/img/projects/SoundHeist/SH.png
 importance: 10
 category: Game Jam

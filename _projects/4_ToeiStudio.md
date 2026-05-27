@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Toei Kyoto Studio Park Project
-description: Restoration of the demolished site developed in Unity <br> 2025 - Ongoing
+description: Restoration of the demolished site developed in Unity 2025 - Ongoing
 img:
 importance: 1
 related_posts: false

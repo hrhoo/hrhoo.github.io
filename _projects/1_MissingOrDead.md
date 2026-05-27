@@ -1,7 +1,7 @@
 ---
 layout: page
 title: Missing Or Dead
-description: Adventure, narrative & interactive Unity game <br> 2024
+description: Adventure, narrative & interactive Unity game - 2024
 img: assets/img/projects/MissingOrDead/cover.png
 importance: 4
 category: "Completed"
@@ -30,10 +30,12 @@ This is a game I worked on with a team of 5 people during CMPUT 250 at the Unive
 ### My Contributions
 
 #### Programming
+
 - Implemented core gameplay mechanics including perspective transition and interactions using the singleton pattern
 - Created environmental triggers and feedback systems
 - Developed smooth scene transitions and integrated post-processing effects
 
 #### Project Management
+
 - Coordinated with artists to ensure assets were integrated correctly
 - Managed version control and build processes

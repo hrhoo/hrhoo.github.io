@@ -1,9 +1,9 @@
 ---
 layout: page
 title: Just Purchased a Farm But...
-description: PlayDate Development with C
+description: PlayDate Development with C - 2026
 img: assets/img/projects/JPFB/cover.png
-importance: 0
+importance: 1
 category: Completed
 ---
 

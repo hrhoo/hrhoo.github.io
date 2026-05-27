@@ -1,28 +1,48 @@
-<!-- ---
+---
 layout: page
-title: Urban Explorer
-description: Scream Jam 2025
+title: Crowd Simulation (CSIM)
+description: Exploring GPU-accelerated crowd simulation using Position-Based Dynamics (PBD) and a novel density-driven Level-of-Detail (LOD) system - 2026
 img:
 importance: 0
 category: Completed
 ---
 
-It was a great experience to teach myself more about Unreal Engine. In particular, I became much more familiar with State Trees.
+## Project Overview
 
-The main idea behind our game was to capture the feeling of Resident Evil 1, Silent Hill, and the classic PSX era. I’m really happy with how it turned out — thanks to the amazing team!
+Crowd Simulation (CSIM) is a project focused on developing a GPU-accelerated crowd simulation system using Position-Based Dynamics (PBD) and a novel density-driven Level-of-Detail (LOD) system. I explored various techniques to optimize the simulation of large crowds, including spatial partitioning and parallel processing on the GPU. The project aimed to explore different approaches, including force-based method and position-based method, to create a scalable and efficient crowd simulation system.
 
-The game is available to play on [itch.io](https://charcle.itch.io/urban-explorer).
+Check the repo [here](https://github.com/tjong03/Csim-prj-2026)
 
 ### My Contributions
 
-It was the first time using sub levels in Unreal Engine, which was a great learning experience. Also, I took this opportunity to learn more about State Trees for AI behaviors. Managing state transitions and debugging them was a challenge at first, but I got the hang of it eventually. Timelines were also new to me, and I used them to create a level transition effect similar to Resident Evil 1.
-
 #### Programming
-- Implemented core gameplay mechanics such as fixed camera, interaction with objects and camera flash.
-- Improved Game Logic and flow so player can progress with proper feedback from the game.
-- Developed AI simple behaviors using State Trees.
-- Developed an Resident Evil 1 style level transition.
 
-#### Project Management
-- Managing Version control using Perforce.
-- Coordinating tasks using a project board in ClickUp. -->
+- Built a force-based solver.
+- Built multithreaded CPU versions of both the force-based and position-based solvers.
+- Built a GPU-accelerated versions of both solvers using compute shaders for large-scale, real-time crowd simulation.
+
+<div class="row mt-6">
+    <div class="col-sm mt-3 mt-md-0">
+        <ul class="nav nav-tabs" id="myTab" role="tablist">
+            <li class="nav-item" role="rationale">
+                <button class="nav-link active" id="documentation-tab" data-bs-toggle="tab" data-bs-target="#documentation" type="button" role="tab" aria-controls="documentation" aria-selected="true">Project Report</button>
+            </li>
+        </ul>
+        <div class="tab-content" id="myTabContent">
+            <div class="tab-pane fade show active" id="documentation" role="tabpanel" aria-labelledby="documentation-tab">
+                <div class="ratio ratio-16x9">
+                    <iframe 
+                        src="/assets/pdf/projects/CSIM/report.pdf#toolbar=0" 
+                        width="100%" 
+                        height="500px" 
+                        frameborder="0" 
+                        scrolling="no">
+                    </iframe>
+                </div>
+                <div class="caption">
+                    CSIM - Project Report
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
