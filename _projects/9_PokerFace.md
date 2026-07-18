@@ -3,7 +3,7 @@ layout: page
 title: Poker Face
 description: Global Game Jam - 2026
 img: assets/img/projects/PokerFace/PF.png
-importance: 11
+importance: 0
 category: Game Jam
 ---
 

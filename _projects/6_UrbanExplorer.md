@@ -3,7 +3,7 @@ layout: page
 title: Urban Explorer
 description: Scream Jam - 2025
 img: assets/img/projects/UrbanExplorer/UE.png
-importance: 0
+importance: 1
 category: Game Jam
 ---
 
