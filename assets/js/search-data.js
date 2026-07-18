@@ -193,6 +193,11 @@ ninja.data = [{
           description: "Exploring GPU-accelerated crowd simulation using Position-Based Dynamics (PBD) and a novel density-driven Level-of-Detail (LOD) system - 2026",
           section: "Projects",handler: () => {
               window.location.href = "/projects/8_CSIM/";
+            },},{id: "projects-poker-face",
+          title: 'Poker Face',
+          description: "Global Game Jam - 2026",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/9_PokerFace/";
             },},{
         id: 'social-email',
         title: 'email',
