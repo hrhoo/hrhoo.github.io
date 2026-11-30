@@ -48,18 +48,16 @@ UED Bot is available on [GitHub](https://github.com/Team-UED/UEDBot).
 Professional Starcraft 2 gameplay is typically divided into three phases:
 
 - **Early Game**: First ~5 minutes
-  
 - **Mid Game**: 5–10 minutes
-  
 - **Late Game**: Beyond 10 minutes
 
 Since some team members were new to Starcraft 2 and tournament matches usually lasted around 10 minutes, we prioritized developing robust early and mid game strategies. This focus allowed us to maximize our competitive edge during the most impactful phases of each match.
 
-After analyzing previous tournament games, we observed that most bots employed [Cheese Rush](https://liquipedia.net/starcraft2/Cheese) strategies—aggressive tactics designed to end the game quickly. 
+After analyzing previous tournament games, we observed that most bots employed [Cheese Rush](https://liquipedia.net/starcraft2/Cheese) strategies—aggressive tactics designed to end the game quickly.
 
-Anticipating that many teams would adopt similar approaches, we considered two options: 
+Anticipating that many teams would adopt similar approaches, we considered two options:
 
-- develop an even stronger cheese rush strategy, or 
+- develop an even stronger cheese rush strategy, or
 
 - design countermeasures to effectively defend against these early-game attacks.
 
@@ -87,7 +85,7 @@ All the videos below were recorded to showcase the UED Bot's performance in vari
 In Starcraft 2, scouting is crucial for gathering information about the opponent's strategy and adapting accordingly. The UED Bot employs a dedicated SCV to scout the enemy base early in the game. This scout provides valuable insights. Especially for the UED Bot, the location of the enemy's base is critical for planning our defense and counterattacks.
 
 ### Simcity & Defense
-  
+
 ["Simcity"](https://liquipedia.net/starcraft/Sim-City) is a term used in Starcraft to describe the strategic placement of buildings to create a defensive structure. The UED Bot uses this concept to build a strong defense around its base, utilizing Supply Depots and Barracks to block key chokepoints. This techtic provides strong advantage to overcome outnumber units against early cheese rushes.
 
 <div class="row">
@@ -157,6 +155,7 @@ In Starcraft 2, optimized resource management is crucial for maintaining a compe
 Timing Management is a critical aspect of Starcraft 2 gameplay, directly tied to resource management. The timing of constructing buildings and producing units depends on resource availability, but also on strategic priorities. Since every action—whether building, training, or researching—takes time, optimizing when these actions occur is essential for maintaining momentum and gaining an advantage. The goal is to minimize idle time for all units and production facilities, ensuring that resources are constantly being converted into strategic value. Achieving this requires careful planning and precise coordination, as even small delays can impact the effectiveness of a build order or response to the opponent.
 
 For example, effective timing management in Starcraft 2 involves making strategic decisions such as:
+
 - When to construct key buildings like Supply Depots, Barracks, Factory, or Starport
 - When to expand to a new base to increase resource income
 - When to initiate research for upgrades to gain a technological edge

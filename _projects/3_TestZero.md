@@ -6,7 +6,6 @@ img: assets/img/projects/TestZero/SteamPage/library_logo.png
 importance: 2
 related_posts: false
 category: "Completed"
-
 ---
 
 <div class="row">
