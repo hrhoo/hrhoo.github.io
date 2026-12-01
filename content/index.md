@@ -1,6 +1,6 @@
 ---
-title: Home
-description: Game development, graphics, and computing projects by Hyunsung Rho.
+title: Home - Rocky
+description:
 quartz-properties: false
 ---
 
@@ -8,7 +8,7 @@ quartz-properties: false
 
 <img class="intro-portrait" src="/assets/img/profile_pic.jpg" alt="Hyunsung Rho" width="200">
 
-I’m a Computing Science student at the University of Alberta, and I’ve always had a passion for computers and games. My journey into this world started when I was a kid, completely captivated by the amazing worlds in the games I played. Seeing the impressive systems behind these games made me want to create my own.
+I’m a Computing Science graduate, and I’ve always had a passion for computers and games. My journey into this world started when I was a kid, completely captivated by the amazing worlds in the games I played. Seeing the impressive systems behind these games made me want to create my own.
 
 Growing up, I ended up far from what I had imagined for my life. I was studying something completely unrelated to computers and games. But then, something hit me, and it brought me back to this path. That’s how I ended up immigrating to Canada.
 
