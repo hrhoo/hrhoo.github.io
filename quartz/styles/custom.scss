@@ -1,3 +1,26 @@
 @use "./variables.scss" as *;
 
-// put your custom CSS here!
+.intro-portrait {
+  float: right;
+  width: min(200px, 36%);
+  height: auto;
+  margin: 0.25rem 0 1rem 1.5rem;
+  border-radius: 0.3rem;
+}
+
+.intro-links {
+  clear: both;
+  padding-top: 1rem;
+  text-align: center;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+@media all and ($mobile) {
+  .intro-portrait {
+    float: none;
+    display: block;
+    width: min(200px, 70%);
+    margin: 0 auto 1.25rem;
+  }
+}
