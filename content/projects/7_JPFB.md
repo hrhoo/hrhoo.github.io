@@ -1,5 +1,7 @@
 ---
 title: Just Purchased a Farm But...
+created: 2026-05-26
+modified: 2026-05-26
 ---
 
 <img src="/assets/img/projects/JPFB/card.png" alt="" loading="lazy">

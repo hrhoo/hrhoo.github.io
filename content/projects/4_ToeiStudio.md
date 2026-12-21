@@ -1,5 +1,7 @@
 ---
 title: Toei Kyoto Studio Park Project
+created: 2025-09-13
+modified: 2025-09-13
 ---
 
 ### My Contributions
