@@ -1,5 +1,6 @@
 ---
 title: UED Bot
+aliases: [projects/2_uedbot]
 created: 2024-12-16
 modified: 2024-12-16
 ---

@@ -1,6 +1,6 @@
 ---
 title: Sound Heist
-aliases: [projects/5_soundheist]
+aliases: [projects/5_soundheist, projects/game-jams/5_soundheist]
 created: 2025-09-28
 modified: 2025-09-28
 ---

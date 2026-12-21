@@ -1,5 +1,6 @@
 ---
 title: Toei Kyoto Studio Park Project
+aliases: [projects/4_toeistudio]
 created: 2025-09-13
 modified: 2025-09-13
 ---

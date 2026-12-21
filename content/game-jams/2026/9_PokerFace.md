@@ -1,6 +1,6 @@
 ---
 title: Poker Face
-aliases: [projects/9_pokerface]
+aliases: [projects/9_pokerface, projects/game-jams/9_pokerface]
 created: 2026-02-01
 modified: 2026-02-01
 ---

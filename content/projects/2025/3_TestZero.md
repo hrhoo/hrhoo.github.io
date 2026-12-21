@@ -1,5 +1,6 @@
 ---
 title: Test Zero
+aliases: [projects/3_testzero]
 created: 2025-04-30
 modified: 2025-04-30
 ---
