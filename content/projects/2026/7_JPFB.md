@@ -1,5 +1,6 @@
 ---
 title: Just Purchased a Farm But...
+aliases: [projects/7_jpfb]
 created: 2026-05-26
 modified: 2026-05-26
 ---

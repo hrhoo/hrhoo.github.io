@@ -1,6 +1,6 @@
 ---
 title: Urban Explorer
-aliases: [projects/6_urbanexplorer]
+aliases: [projects/6_urbanexplorer, projects/game-jams/6_urbanexplorer]
 created: 2025-10-19
 modified: 2025-10-19
 ---

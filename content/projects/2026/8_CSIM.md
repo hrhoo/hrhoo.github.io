@@ -1,5 +1,6 @@
 ---
 title: Crowd Simulation (CSIM)
+aliases: [projects/8_csim]
 created: 2026-05-26
 modified: 2026-05-26
 ---
