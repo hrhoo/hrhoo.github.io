@@ -38,6 +38,46 @@
   }
 }
 
+.archive {
+  h2 {
+    margin: 1.6rem 0 0.7rem;
+  }
+
+  h3 {
+    margin: 1.15rem 0 0.25rem;
+  }
+
+  a.internal {
+    background: transparent;
+    padding: 0;
+    overflow-wrap: anywhere;
+  }
+
+  time,
+  small {
+    color: var(--darkgray);
+    font-size: 0.9rem;
+  }
+}
+
+.archive-update {
+  border-left: 3px solid var(--tertiary);
+  padding: 0.25rem 1rem;
+  background: var(--highlight);
+  line-height: 1.55;
+
+  small {
+    display: block;
+  }
+}
+
+.archive-entry {
+  display: grid;
+  grid-template-columns: 4.6rem 1fr;
+  align-items: baseline;
+  padding: 0.32rem 0;
+}
+
 .featured-project {
   padding: 1.25rem;
   border: 1px solid var(--lightgray);

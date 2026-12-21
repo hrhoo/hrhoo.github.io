@@ -31,10 +31,10 @@ My problem-solving journey is `To Be Continued...`
 ## Featured Projects
 
 <article class="featured-project">
-  <h3>Hollywood Kyoto <span>Ongoing</span></h3>
-  <p><strong>Sole Unity Developer</strong> · Unity, Unreal Engine 5</p>
+  <h3>Hollywood Kyoto <span>Ongoing <a href="/projects/2025/4_hollywoodkyoto"></span></h3>
+  <p><strong>Sole Unity Developer</strong> · Unity, Interactive media</p>
   <p>I’m building a browser-based tour of Toei Kyoto Studio Park’s original film sets with researchers at the University of Alberta and Ritsumeikan University.</p>
-  <p><a href="/projects/2025/4_toeistudio">View project</a> · <a href="https://www.arts.ualberta.ca/toeiparkproject/en/virtual-tour/">Explore the virtual tour</a></p>
+  <p><a href="/projects/2025/4_toeistudio"> Featured in The Quad</a> · <a href="https://www.arts.ualberta.ca/toeiparkproject/en/virtual-tour/">Explore the virtual tour</a></p>
 </article>
 
 [View all projects](/projects/)
