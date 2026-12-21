@@ -1,5 +1,7 @@
 ---
 title: Test Zero
+created: 2025-04-30
+modified: 2025-04-30
 ---
 
 <img src="/assets/img/projects/TestZero/SteamPage/library_header.jpg" alt="" loading="lazy">

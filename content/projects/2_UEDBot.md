@@ -1,5 +1,7 @@
 ---
 title: UED Bot
+created: 2024-12-16
+modified: 2024-12-16
 ---
 
 <img src="/assets/img/projects/UEDBot/logo.avif" alt="" loading="lazy">

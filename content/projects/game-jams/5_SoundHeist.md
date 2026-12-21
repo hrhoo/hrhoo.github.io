@@ -1,5 +1,8 @@
 ---
 title: Sound Heist
+aliases: [projects/5_soundheist]
+created: 2025-09-28
+modified: 2025-09-28
 ---
 
 This is my first Game Jam Project. It was great experience working with a team of local developers. It was also my first time using Unreal Engine in a 3D environment.

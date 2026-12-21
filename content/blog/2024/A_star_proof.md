@@ -12,7 +12,7 @@ tags:
 
 ---
 
-**(a) Prove that optimal heuristics (i.e. \(h^*(n)\)) are consistent**
+**(a) Prove that optimal heuristics (i.e. $h^*(n)$) are consistent**
 
 To show that optimal heuristics are consistent,
 
@@ -21,24 +21,27 @@ I need to show two things:
 
 
 $$
-\begin{align} &h^*(G) = 0 &&\text {for goal node G} \tag 1\ &h^*(n) \leq cost(n, n') + h(n') \tag 2\ \end{align}
+\begin{aligned}
+h^*(G) &= 0 \quad \text{for goal node } G && (1) \\
+h^*(n) &\leq \operatorname{cost}(n, n') + h^*(n') && (2)
+\end{aligned}
 $$
 
 
 
 I am already at the goal state, so the cost to reach the goal from the goal is `0`. This satisfies the first condition.
 
-now I am considering \(h^*(n) \leq cost(n, n') + h^*(n')\)
+now I am considering $h^*(n) \leq cost(n, n') + h^*(n')$
 
-If \(h^*(n) \gt cost(n, n') + h^*(n')\), then it implies that there is a path (n -> n’ -> G), which is less than \(h^*(n)\).
+If $h^*(n) \gt cost(n, n') + h^*(n')$, then it implies that there is a path (n -> n’ -> G), which is less than $h^*(n)$.
 
-This contradicts the assumption that \(h^*(n)\) is the optimal heuristic.
+This contradicts the assumption that $h^*(n)$ is the optimal heuristic.
 
 ---
 
-**(b) Prove: If \(h_1(n), ..., h_k(n)\) are admissible, so is \(h(n) = max(h_1(n), ..., h_k(n))\)**
+**(b) Prove: If $h_1(n), ..., h_k(n)$ are admissible, so is $h(n) = max(h_1(n), ..., h_k(n))$**
 
-\(h(n) = max(h_1(n), ..., h_k(n))\) is admissible if the following condition is satisfied:
+$h(n) = max(h_1(n), ..., h_k(n))$ is admissible if the following condition is satisfied:
 
 
 
@@ -48,7 +51,7 @@ $$
 
 
 
-Because each of \(h_1(n), ..., h_k(n)\) is admissible, I can write:
+Because each of $h_1(n), ..., h_k(n)$ is admissible, I can write:
 
 
 
@@ -72,9 +75,9 @@ Thus, the maximum of admissible heuristics is admissible.
 
 ---
 
-**(c) Prove: If \(h_1(n), ..., h_k(n)\) are consistent, so is \(h(n) = max(h_1(n), ..., h_k(n))\)**
+**(c) Prove: If $h_1(n), ..., h_k(n)$ are consistent, so is $h(n) = max(h_1(n), ..., h_k(n))$**
 
-\(h(n) = max(h_1(n), ..., h_k(n))\) is consistent if the following condition is satisfied:
+$h(n) = max(h_1(n), ..., h_k(n))$ is consistent if the following condition is satisfied:
 
 
 
@@ -84,7 +87,7 @@ $$
 
 
 
-Because each of \(h_1(n), ..., h_k(n)\) is consistent, I can write:
+Because each of $h_1(n), ..., h_k(n)$ is consistent, I can write:
 
 
 
@@ -118,9 +121,9 @@ Thus, the maximum of consistent heuristics is consistent.
 
 ---
 
-**(d) Prove or disprove: If \(h_1(n), ..., h_k(n)\) are admissible, so is \(h(n) = h_1(n) + ... + h_k(n)\)**
+**(d) Prove or disprove: If $h_1(n), ..., h_k(n)$ are admissible, so is $h(n) = h_1(n) + ... + h_k(n)$**
 
-Because each of \(h_1(n), ..., h_k(n)\) is admissible, I can write:
+Because each of $h_1(n), ..., h_k(n)$ is admissible, I can write:
 
 
 
@@ -140,11 +143,11 @@ $$
 
 
 
-When \(k = 1\), \(h(n) = h_1(n)\), which is admissible.
+When $k = 1$, $h(n) = h_1(n)$, which is admissible.
 
-When \(k \gt 1\), \(h(n) = h_1(n) + ... + h_k(n)\) is not necessarily admissible.
+When $k \gt 1$, $h(n) = h_1(n) + ... + h_k(n)$ is not necessarily admissible.
 
-When \(k \gt 1\), \(h(n)\) can be greater than \(h^*(n)\).
+When $k \gt 1$, $h(n)$ can be greater than $h^*(n)$.
 
 I would have this equation:
 
@@ -156,13 +159,13 @@ $$
 
 
 
-This shows that \(h(n) \le k \cdot h^*(n)\), but it does not show that \(h(n) \le h^*(n)\).
+This shows that $h(n) \le k \cdot h^*(n)$, but it does not show that $h(n) \le h^*(n)$.
 
 ---
 
-**(e) Prove or disprove: If \(h_1(n), ..., h_k(n)\) are admissible, so is \(h(n) = \frac{(h_1(n) + ... + h_k(n))}{k}\)**
+**(e) Prove or disprove: If $h_1(n), ..., h_k(n)$ are admissible, so is $h(n) = \frac{(h_1(n) + ... + h_k(n))}{k}$**
 
-Because each of \(h_1(n), ..., h_k(n)\) is admissible, I can write:
+Because each of $h_1(n), ..., h_k(n)$ is admissible, I can write:
 
 
 
@@ -184,7 +187,7 @@ $$
 
 
 
-Thus, \(h(n) = \frac{(h_1(n) + ... + h_k(n))}{k}\) is admissible.
+Thus, $h(n) = \frac{(h_1(n) + ... + h_k(n))}{k}$ is admissible.
 
 
 

@@ -1,5 +1,8 @@
 ---
 title: Poker Face
+aliases: [projects/9_pokerface]
+created: 2026-02-01
+modified: 2026-02-01
 ---
 
 The game is available to play on [itch.io](https://samquist.itch.io/poker-face).
