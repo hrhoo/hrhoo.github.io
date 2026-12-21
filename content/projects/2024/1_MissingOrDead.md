@@ -3,7 +3,10 @@ title: Missing Or Dead
 aliases: [projects/1_missingordead]
 created: 2024-04-25
 modified: 2024-04-25
+quartz-properties: false
 ---
+
+**Technologies** · Unity
 
 <img src="/assets/img/projects/MissingOrDead/banner.jpg" alt="" loading="lazy">
 

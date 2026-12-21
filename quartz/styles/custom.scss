@@ -38,6 +38,32 @@
   }
 }
 
+.featured-project {
+  padding: 1.25rem;
+  border: 1px solid var(--lightgray);
+  border-radius: 0.5rem;
+
+  h3 {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
+  }
+
+  h3 span {
+    padding: 0.2rem 0.6rem;
+    border-radius: 1rem;
+    background: var(--highlight);
+    color: var(--secondary);
+    font-size: 0.85rem;
+  }
+
+  p:last-child {
+    margin-bottom: 0;
+  }
+}
+
 @media all and ($mobile) {
   .intro-portrait {
     float: none;

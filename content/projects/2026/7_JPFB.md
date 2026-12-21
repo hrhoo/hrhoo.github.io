@@ -3,7 +3,10 @@ title: Just Purchased a Farm But...
 aliases: [projects/7_jpfb]
 created: 2026-05-26
 modified: 2026-05-26
+quartz-properties: false
 ---
+
+**Technologies** · C, Playdate
 
 <img src="/assets/img/projects/JPFB/card.png" alt="" loading="lazy">
 
