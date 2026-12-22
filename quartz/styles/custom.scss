@@ -60,6 +60,17 @@
   }
 }
 
+.keyword-index {
+  columns: 14rem;
+  list-style: none;
+  padding: 0;
+
+  li {
+    break-inside: avoid;
+    padding-block: 0.25rem;
+  }
+}
+
 .archive-update {
   border-left: 3px solid var(--tertiary);
   padding: 0.25rem 1rem;

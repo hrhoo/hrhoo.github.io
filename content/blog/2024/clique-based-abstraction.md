@@ -1,12 +1,8 @@
 ---
 title: clique-based abstraction
 date: '2024-10-12'
-tags:
-- algo,
-- proof,
-- A*,
-- PRA*,
-- math
+tags: [algo, proof, math]
+keywords: [A* Search, PRA*, Pathfinding, Clique-Based Abstraction]
 ---
 
 ## PRA* (clique-based abstraction) mapping

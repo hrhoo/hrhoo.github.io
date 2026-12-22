@@ -4,9 +4,9 @@ aliases: [projects/6_urbanexplorer, projects/game-jams/6_urbanexplorer]
 created: 2025-10-19
 modified: 2025-10-19
 quartz-properties: false
+tags: [gamedev, jam, ai]
+keywords: [Unreal Engine, StateTree, Game AI, Fixed Camera, Level Transitions]
 ---
-
-**Technologies** · Unreal Engine, StateTree
 
 It was a great experience to teach myself more about Unreal Engine. In particular, I became much more familiar with State Trees.
 

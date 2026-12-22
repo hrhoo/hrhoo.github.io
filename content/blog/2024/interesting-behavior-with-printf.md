@@ -1,9 +1,8 @@
 ---
 title: char* c = 'abc' and interesting behavior with printf
 date: '2024-07-19'
-tags:
-- pointer
-- c
+tags: [c]
+keywords: [C, Pointers, printf]
 ---
 
 [chat* C = ‘abc’](https://www.reddit.com/r/programminghorror/comments/181j00z/you_think_you_know_c_explain_this/)

@@ -4,9 +4,9 @@ aliases: [projects/8_csim]
 created: 2026-05-26
 modified: 2026-05-26
 quartz-properties: false
+tags: [gamedev, gpu]
+keywords: [Unity, Compute Shaders, GPU Programming, Position-Based Dynamics, Level of Detail]
 ---
-
-**Technologies** · Unity, compute shaders
 
 ## Project Overview
 

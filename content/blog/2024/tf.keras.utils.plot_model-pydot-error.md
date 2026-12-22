@@ -1,10 +1,8 @@
 ---
 title: tf.keras.utils.plot_model Module 'pydot' has no attribute 'InvocationException'
 date: '2024-07-11'
-tags:
-- tensorflow
-- ML
-- AI
+tags: [tensorflow, ml, ai]
+keywords: [TensorFlow, Keras, pydot]
 ---
 
 pip install pydot==2.0.0

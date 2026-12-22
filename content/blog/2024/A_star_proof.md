@@ -1,11 +1,8 @@
 ---
 title: A* search proof
 date: '2024-10-05'
-tags:
-- algo,
-- proof,
-- A*,
-- math
+tags: [algo, proof, math]
+keywords: [A* Search, Pathfinding]
 ---
 
 # A* search proof

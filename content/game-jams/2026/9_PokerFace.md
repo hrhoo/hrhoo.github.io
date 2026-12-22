@@ -4,9 +4,9 @@ aliases: [projects/9_pokerface, projects/game-jams/9_pokerface]
 created: 2026-02-01
 modified: 2026-02-01
 quartz-properties: false
+tags: [gamedev, jam]
+keywords: [Unreal Engine, MetaHuman, Control Rig, Character Animation]
 ---
-
-**Technologies** · Unreal Engine, MetaHuman, Control Rig
 
 The game is available to play on [itch.io](https://samquist.itch.io/poker-face).
 

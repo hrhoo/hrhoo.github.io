@@ -4,9 +4,9 @@ aliases: [projects/3_testzero]
 created: 2025-04-30
 modified: 2025-04-30
 quartz-properties: false
+tags: [gamedev, audio]
+keywords: [Unity, FMOD, Visual Effects, Sound Design, Shaders]
 ---
-
-**Technologies** · Unity, FMOD
 
 <img src="/assets/img/projects/TestZero/SteamPage/library_header.jpg" alt="" loading="lazy">
 

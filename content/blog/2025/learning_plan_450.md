@@ -1,8 +1,8 @@
 ---
 title: INTD 450 Game Development Learning Plan
 date: '2025-01-17'
-tags:
-- gamedev
+tags: [gamedev]
+keywords: [Procedural Generation, Unity]
 ---
 
 ## Learning Plan

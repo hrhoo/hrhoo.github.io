@@ -4,9 +4,9 @@ aliases: [projects/5_soundheist, projects/game-jams/5_soundheist]
 created: 2025-09-28
 modified: 2025-09-28
 quartz-properties: false
+tags: [gamedev, jam]
+keywords: [Unreal Engine, Blueprint, Game AI, Stealth Mechanics]
 ---
-
-**Technologies** · Unreal Engine, Blueprint
 
 This is my first Game Jam Project. It was great experience working with a team of local developers. It was also my first time using Unreal Engine in a 3D environment.
 

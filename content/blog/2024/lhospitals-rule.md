@@ -1,9 +1,8 @@
 ---
 title: l'hospital's rule
 date: '2024-08-23'
-tags:
-- math
-- cal
+tags: [math, cal]
+keywords: [L’Hôpital’s Rule]
 ---
 
 

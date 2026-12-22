@@ -1,10 +1,8 @@
 ---
 title: growth of functions
 date: '2024-08-25'
-tags:
-- math
-- cal
-- algo
+tags: [math, cal, algo]
+keywords: [Growth of Functions]
 ---
 
 ~~~~plaintext

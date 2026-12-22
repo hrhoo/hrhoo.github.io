@@ -1,6 +1,8 @@
 ---
 title: building pyramids - kattis
 date: '2024-08-10'
+tags: [algo, math]
+keywords: [Gradient Descent, Newton’s Method]
 ---
 
 Attemp to mathematically approach to the question

@@ -4,9 +4,9 @@ aliases: [projects/2_uedbot]
 created: 2024-12-16
 modified: 2024-12-16
 quartz-properties: false
+tags: [gamedev, ai]
+keywords: [C++, StarCraft II API, Game AI, Real-Time Strategy]
 ---
-
-**Technologies** · C++, StarCraft II API
 
 <img src="/assets/img/projects/UEDBot/logo.avif" alt="" loading="lazy">
 

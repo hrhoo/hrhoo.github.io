@@ -2,6 +2,7 @@ import { render } from "preact-render-to-string"
 import { QuartzComponent, QuartzComponentProps } from "./types"
 import BodyConstructor from "./Body"
 import { Archive } from "./Archive"
+import { Keywords } from "./Keywords"
 import { siteBasePath } from "../util/basePath"
 import {
   CSSResource,
@@ -468,7 +469,7 @@ export function renderPage(
                 componentData,
                 head: Head,
                 header,
-                beforeBody,
+                beforeBody: [...beforeBody, Keywords],
                 pageBody: slug === "projects/index" || slug === "blog/index" ? Archive : Content,
                 afterBody,
                 left,

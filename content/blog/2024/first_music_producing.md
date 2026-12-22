@@ -1,8 +1,8 @@
 ---
 title: first music producing
 date: '2024-12-12'
-tags:
-- soundEffect
+tags: [sound]
+keywords: [Sound Design]
 ---
 
 ## Rocky’s Room

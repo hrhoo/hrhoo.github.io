@@ -1,9 +1,8 @@
 ---
 title: how to use subtree
 date: '2025-01-22'
-tags:
-- git
-- subtree
+tags: [git, subtree]
+keywords: [Git Subtree]
 ---
 
 # still working on it

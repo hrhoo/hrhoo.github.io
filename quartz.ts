@@ -1,4 +1,5 @@
 import { Explorer } from "./.quartz/plugins"
+import { KeywordPages } from "./quartz/components/Keywords"
 import { loadQuartzConfig, loadQuartzLayout } from "./quartz/plugins/loader/config-loader"
 
 Explorer({
@@ -16,5 +17,6 @@ Explorer({
 })
 
 const config = await loadQuartzConfig()
+config.plugins.pageTypes?.push(KeywordPages)
 export default config
 export const layout = await loadQuartzLayout()

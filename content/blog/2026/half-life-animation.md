@@ -1,8 +1,8 @@
 ---
 title: half-life animation
 date: '2026-05-26'
-tags:
-- blender
+tags: [blender]
+keywords: [Blender, Character Animation]
 ---
 
 I thought myselft to do some animation in blender, and I put half life assets in it. This is supposed to be a fun and small project, but I ended up learning a lot about rigging, retargetting, and animation in blender.
