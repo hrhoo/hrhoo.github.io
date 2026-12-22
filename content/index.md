@@ -16,6 +16,17 @@ The whole process and all the changes in my life weren’t easy or romantic. Sta
 
 My problem-solving journey is `To Be Continued...`
 
+## Featured Projects
+
+<article class="featured-project">
+  <h3><a href="/projects/2025/4_hollywoodkyoto">Hollywood Kyoto</a> <span>Ongoing</span></h3>
+  <p><strong>Sole Unity Developer</strong> · Unity, Interactive media</p>
+  <p>I’m building a browser-based tour of Toei Kyoto Studio Park’s original film sets with researchers at the University of Alberta and Ritsumeikan University.</p>
+  <p><a href="https://www.ualberta.ca/en/the-quad/2026/05/from-backlot-tours-to-backing-up-hard-drives.html"> Featured in The Quad</a> · <a href="https://www.arts.ualberta.ca/toeiparkproject/en/virtual-tour/">Explore the virtual tour</a></p>
+</article>
+
+[View all projects](/projects/)
+
 <p class="intro-links">
   <a href="mailto:hrhoo94@gmail.com" aria-label="Email">
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 3h18a3 3 0 0 1 3 3v.5l-10.8 8.1a2 2 0 0 1-2.4 0L0 6.5V6a3 3 0 0 1 3-3zm21 6v9a3 3 0 0 1-3 3H3a3 3 0 0 1-3-3V9l9.6 7.2a4 4 0 0 0 4.8 0z"/></svg>
@@ -27,14 +38,3 @@ My problem-solving journey is `To Be Continued...`
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.35V9h3.42v1.56h.05a3.74 3.74 0 0 1 3.37-1.85c3.6 0 4.26 2.37 4.26 5.45zM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14zm1.78 13.02H3.56V9h3.56zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
   </a>
 </p>
-
-## Featured Projects
-
-<article class="featured-project">
-  <h3><a href="/projects/2025/4_hollywoodkyoto">Hollywood Kyoto</a> <span>Ongoing</span></h3>
-  <p><strong>Sole Unity Developer</strong> · Unity, Interactive media</p>
-  <p>I’m building a browser-based tour of Toei Kyoto Studio Park’s original film sets with researchers at the University of Alberta and Ritsumeikan University.</p>
-  <p><a href="https://www.ualberta.ca/en/the-quad/2026/05/from-backlot-tours-to-backing-up-hard-drives.html"> Featured in The Quad</a> · <a href="https://www.arts.ualberta.ca/toeiparkproject/en/virtual-tour/">Explore the virtual tour</a></p>
-</article>
-
-[View all projects](/projects/)
