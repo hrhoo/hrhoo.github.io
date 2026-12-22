@@ -5,8 +5,8 @@ import type { QuartzComponentProps } from "./types"
 
 export function Archive({ fileData, allFiles, cfg }: QuartzComponentProps) {
   const slug = fileData.slug!
-  const projects = slug === "projects/index"
-  const prefix = projects ? "projects/" : "blog/"
+  const projects = slug !== "blog/index"
+  const prefix = slug.slice(0, slug.lastIndexOf("/") + 1)
   const entries = allFiles
     .flatMap((file) => {
       if (!file.slug?.startsWith(prefix) || file.slug.endsWith("/index") || file.unlisted) return []
@@ -47,7 +47,7 @@ export function Archive({ fileData, allFiles, cfg }: QuartzComponentProps) {
           ))}
         </>
       )}
-      {projects && <h2>All Projects</h2>}
+      {projects && <h2>All {fileData.frontmatter?.title}</h2>}
       {entries.map(({ date, link }, i) => (
         <>
           {date.getFullYear() !== entries[i - 1]?.date.getFullYear() && (

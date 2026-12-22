@@ -470,7 +470,9 @@ export function renderPage(
                 head: Head,
                 header,
                 beforeBody: [...beforeBody, Keywords],
-                pageBody: slug === "projects/index" || slug === "blog/index" ? Archive : Content,
+                pageBody: ["projects/index", "game-jams/index", "blog/index"].includes(slug)
+                  ? Archive
+                  : Content,
                 afterBody,
                 left,
                 right,
