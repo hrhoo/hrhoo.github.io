@@ -51,6 +51,30 @@ export const KeywordPages: QuartzPageTypePluginInstance = {
   },
 }
 
+export function KeywordLink({ fileData }: QuartzComponentProps) {
+  return (
+    <a
+      class="internal keyword-link"
+      href={resolveRelative(fileData.slug!, "keywords/index" as FullSlug)}
+      aria-label="Browse by Keyword"
+    >
+      <svg
+        width="18"
+        height="18"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        aria-hidden="true"
+      >
+        <path d="M3 3h9l9 9-9 9-9-9Z" stroke-linejoin="round" />
+        <circle cx="8" cy="8" r="1" />
+      </svg>
+      <span>Browse by Keyword</span>
+    </a>
+  )
+}
+
 export function Keywords({ fileData }: QuartzComponentProps) {
   const slug = fileData.slug!
   if (Object.keys(sections).some((section) => slug === `${section}/index`)) {

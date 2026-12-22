@@ -60,6 +60,39 @@
   }
 }
 
+a.internal.keyword-link {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0 0.5rem;
+  background: transparent;
+  font-size: 0.9rem;
+  font-weight: 400;
+
+  @media all and ($mobile) {
+    min-height: 2.5rem;
+
+    span {
+      display: none;
+    }
+  }
+}
+
+@media all and (max-width: 480px) {
+  #quartz-root .sidebar.left:has(.keyword-link) {
+    flex-wrap: wrap;
+    row-gap: 0.75rem;
+
+    .page-title {
+      flex: 1 0 75%;
+    }
+
+    .flex-component {
+      flex-grow: 1;
+    }
+  }
+}
+
 .keyword-index {
   columns: 14rem;
   list-style: none;
